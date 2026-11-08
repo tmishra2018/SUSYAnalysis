@@ -1,4 +1,5 @@
 #!/bin/bash
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
 ############################################
 # Configuration
@@ -19,7 +20,7 @@ doPTScan=false
 FIT_MODE=${FIT_MODE:-fast}
 NTOYS=${NTOYS:-1000}      # toys 0..NTOYS-1; toy 0 is the nominal fit
 
-output_dir="/eos/uscms/store/user/tmishra/VGamma"
+output_dir="${ANA_EOS}/VGamma"
 
 MAX_PARALLEL_JOBS=30
 

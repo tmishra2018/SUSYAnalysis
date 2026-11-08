@@ -10,6 +10,7 @@
 #   analysis_ISR     -> resTree_ISR_data_{mg|egamma}_{year}{era}.root
 #   analysis_ISRMC   -> resTree_ISR_{sample}_{mg|egamma}_{year}{vfp}.root
 #   analysis_Hadron  -> plot_hadron_ISR_{mg|egamma}_{year}{era}.root
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
 set -euo pipefail
 
@@ -31,7 +32,7 @@ declare -a isr_runs_2017_egOnly=("B" "C")
 declare -a mc_samples=("TTGJets" "WWG" "WZG" "TTJets" "ZGToLLG")
 declare -a channels=("mg" "egamma")
 
-ISRDIR=/eos/uscms/store/user/tmishra/ISRweighting
+ISRDIR=${ANA_EOS}/ISRweighting
 
 # ---- Sanity checks ---------------------------------------------------------
 if ! command -v root-config >/dev/null 2>&1; then

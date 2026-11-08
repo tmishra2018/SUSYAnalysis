@@ -157,7 +157,7 @@ void plot_SignalContam_vs_MET(int channelType = 1, int RunYear = 2018, bool preV
 
     const char *treeName = (channelType == 1) ? "egTree" : "mgTree";
 
-    const TString baseDir = "/eos/uscms/store/user/tmishra/VGamma/";
+    const TString baseDir = anaEosDir() + "/VGamma/";
     std::vector<SampleDef> samples = {
         {"TTJets",     "t#bar{t}+jets",        "#3f90da"},
         {"TTGJets",    "t#bar{t}#gamma+jets",  "#ffa90e"},
@@ -174,7 +174,7 @@ void plot_SignalContam_vs_MET(int channelType = 1, int RunYear = 2018, bool preV
 	{"WJetsToLNu", "W+Jets (l#nu)",             "#3288bd"}
     };
 
-    const TString signalBaseDir = "/uscms/home/tmishra/nobackup/signal_trees/";
+    const TString signalBaseDir = anaSignalTreeDir() + "/";
     // MET comes from the premade 1D histograms (confirmed working source).
     std::vector<SignalDef> signals = {
         {"TChiWg(800)",      Form("%sTree_TChiWG_%d%s.root", signalBaseDir.Data(), RunYear, whichVFP.c_str()), "p_tchiwg_MET_signal",         kRed+1,   1},

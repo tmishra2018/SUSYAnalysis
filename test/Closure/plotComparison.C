@@ -1,3 +1,4 @@
+#include "../../include/analysis_paths.h"
 #include <iostream>
 #include <TFile.h>
 #include <TH1D.h>
@@ -13,18 +14,18 @@ void plotComparison() {
 
     // File paths for eγ (electron + photon) channel
     TString files_eg[4] = {
-        "/eos/uscms/store/user/tmishra/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_eg_2016postVFP.root",
-        "/eos/uscms/store/user/tmishra/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_eg_2016preVFP.root",
-        "/eos/uscms/store/user/tmishra/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_eg_2017.root",
-        "/eos/uscms/store/user/tmishra/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_eg_2018.root"
+        (anaEosDir() + "/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_eg_2016postVFP.root").c_str(),
+        (anaEosDir() + "/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_eg_2016preVFP.root").c_str(),
+        (anaEosDir() + "/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_eg_2017.root").c_str(),
+        (anaEosDir() + "/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_eg_2018.root").c_str()
     };
 
     // File paths for μγ (muon + photon) channel
     TString files_mg[4] = {
-        "/eos/uscms/store/user/tmishra/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_mg_2016postVFP.root",
-        "/eos/uscms/store/user/tmishra/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_mg_2016preVFP.root",
-        "/eos/uscms/store/user/tmishra/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_mg_2017.root",
-        "/eos/uscms/store/user/tmishra/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_mg_2018.root"
+        (anaEosDir() + "/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_mg_2016postVFP.root").c_str(),
+        (anaEosDir() + "/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_mg_2016preVFP.root").c_str(),
+        (anaEosDir() + "/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_mg_2017.root").c_str(),
+        (anaEosDir() + "/elefakepho/Closure/Ele_fake_pho_Direct-Simulation_mg_2018.root").c_str()
     };
 
     // Histogram names and corresponding X-axis labels

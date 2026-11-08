@@ -39,6 +39,7 @@
 //   g++ `root-config --cflags --libs` closure_eleBkg.C -o closure_eleBkg.exe
 //   ./closure_eleBkg.exe 2018 0 1
 
+#include "../../include/analysis_paths.h"
 #include <string>
 #include <iostream>
 #include <fstream>
@@ -352,7 +353,7 @@ void closure_eleBkg(int RunYear=2018, int preVFP_int=0, int channelType=1)
     else               whichVFP = "";
 
     std::string chTag = (channelType==1) ? "eg" : "mg";
-    std::string dataDir = Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s",
+    std::string dataDir = Form("%s/elefakepho/DATAResult%d%s", anaEosDir().c_str(),
                                RunYear, whichVFP.c_str());
 
     // ── 1. Load fake-rate parameters ──────────────────────────────────────
@@ -418,11 +419,11 @@ void closure_eleBkg(int RunYear=2018, int preVFP_int=0, int channelType=1)
     // ── 2. Open proxyTree ─────────────────────────────────────────────────
     TChain* proxy = new TChain("proxyTree");
     if (channelType==1)
-        proxy->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/"
-                        "resTree_egsignal_DoubleEG_%d%s.root", RunYear, whichVFP.c_str()));
+        proxy->Add(Form("%s/eg_mg_treesData/"
+                        "resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
     else
-        proxy->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/"
-                        "resTree_mgsignal_MuonEG_%d%s.root", RunYear, whichVFP.c_str()));
+        proxy->Add(Form("%s/eg_mg_treesData/"
+                        "resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
 
     float phoEt(0), phoEta(0), lepPt(0), sigMET(0), sigMT(0), HT(0);
     int   nVertex(0), nBJet(0);

@@ -85,8 +85,8 @@ void closure_jetfakelep(int ichannel, int RunYear, bool ISpreVFP){
 	// from QCD simulation
 	// Inputs from ./QCD/analysis_egMC.C
 	TChain *sigtree = new TChain("signalTree");
-	if(channelType==1)sigtree->Add(Form("/eos/uscms/store/user/tmishra/fakeLep/fakelep_egsignal_QCD_%d%s.root",RunYear,whichVFP.c_str()));
-	if(channelType==2)sigtree->Add(Form("/eos/uscms/store/user/tmishra/fakeLep/fakelep_mgsignal_QCD_%d%s.root",RunYear,whichVFP.c_str())); // looks correct from stat
+	if(channelType==1)sigtree->Add(Form("%s/fakeLep/fakelep_egsignal_QCD_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(channelType==2)sigtree->Add(Form("%s/fakeLep/fakelep_mgsignal_QCD_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str())); // looks correct from stat
 	float phoEt(0);
 	float phoEta(0);
 	float phoPhi(0);
@@ -166,8 +166,8 @@ void closure_jetfakelep(int ichannel, int RunYear, bool ISpreVFP){
 	//************ Proxy Tree **********************//
 	// proxy events enriched in fake leptons from data
 	TChain *proxytree = new TChain("fakeLepTree");
-        if(channelType==1)proxytree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
-        if(channelType==2)proxytree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+        if(channelType==1)proxytree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        if(channelType==2)proxytree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	float proxyphoEt(0);
 	float proxyphoEta(0);
@@ -251,8 +251,8 @@ void closure_jetfakelep(int ichannel, int RunYear, bool ISpreVFP){
 	//************ Proxy Tree **********************//
 	TChain *mcproxytree = new TChain("fakeLepTree");
 	// proxy events enriched in fake leptons from MC
-	if(channelType==1)	mcproxytree->Add(Form("/eos/uscms/store/user/tmishra/fakeLep/fakelep_egsignal_QCD_%d%s.root",RunYear,whichVFP.c_str()));
-	if(channelType==2)	mcproxytree->Add(Form("/eos/uscms/store/user/tmishra/fakeLep/fakelep_mgsignal_QCD_%d%s.root",RunYear,whichVFP.c_str()));
+	if(channelType==1)	mcproxytree->Add(Form("%s/fakeLep/fakelep_egsignal_QCD_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(channelType==2)	mcproxytree->Add(Form("%s/fakeLep/fakelep_mgsignal_QCD_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	float mcproxyphoEt(0);
 	float mcproxyphoEta(0);
@@ -375,8 +375,8 @@ void closure_jetfakelep(int ichannel, int RunYear, bool ISpreVFP){
 
 
 
-	if (channelType == 1) c_dphi->SaveAs(Form("/eos/uscms/store/user/tmishra/fakeLep/Closure/closure_jetfakelep_dPhi_eg_%d%s.pdf", RunYear, whichVFP.c_str()));
-	if (channelType == 2) c_dphi->SaveAs(Form("/eos/uscms/store/user/tmishra/fakeLep/Closure/closure_jetfakelep_dPhi_mg_%d%s.pdf", RunYear, whichVFP.c_str()));
+	if (channelType == 1) c_dphi->SaveAs(Form("%s/fakeLep/Closure/closure_jetfakelep_dPhi_eg_%d%s.pdf", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+	if (channelType == 2) c_dphi->SaveAs(Form("%s/fakeLep/Closure/closure_jetfakelep_dPhi_mg_%d%s.pdf", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
 
 
 	// ******** MET ************************//
@@ -412,8 +412,8 @@ void closure_jetfakelep(int ichannel, int RunYear, bool ISpreVFP){
 	latex->DrawLatex(0.63, 0.91, Form("#chi^{2} p-value = %.3f", chi2_pval));
 	latex->DrawLatex(0.63, 0.88, Form("KS p-value = %.3f", ks_pval));
 
-	if (channelType == 1) c_met->SaveAs(Form("/eos/uscms/store/user/tmishra/fakeLep/Closure/closure_jetfakelep_MET_eg_%d%s.pdf", RunYear, whichVFP.c_str()));
-	if (channelType == 2) c_met->SaveAs(Form("/eos/uscms/store/user/tmishra/fakeLep/Closure/closure_jetfakelep_MET_mg_%d%s.pdf", RunYear, whichVFP.c_str()));
+	if (channelType == 1) c_met->SaveAs(Form("%s/fakeLep/Closure/closure_jetfakelep_MET_eg_%d%s.pdf", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+	if (channelType == 2) c_met->SaveAs(Form("%s/fakeLep/Closure/closure_jetfakelep_MET_mg_%d%s.pdf", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
 
 	// ******** Mt ************************//
 	gStyle->SetOptStat(0);
@@ -443,8 +443,8 @@ void closure_jetfakelep(int ichannel, int RunYear, bool ISpreVFP){
 	latex->DrawLatex(0.63, 0.91, Form("#chi^{2} p-value = %.3f", chi2_pval));
 	latex->DrawLatex(0.63, 0.88, Form("KS p-value = %.3f", ks_pval));
 
-	if(channelType==1) c_mt->SaveAs(Form("/eos/uscms/store/user/tmishra/fakeLep/Closure/closure_jetfakelep_MT_eg_%d%s.pdf",RunYear,whichVFP.c_str()));
-	if(channelType==2) c_mt->SaveAs(Form("/eos/uscms/store/user/tmishra/fakeLep/Closure/closure_jetfakelep_MT_mg_%d%s.pdf",RunYear,whichVFP.c_str()));
+	if(channelType==1) c_mt->SaveAs(Form("%s/fakeLep/Closure/closure_jetfakelep_MT_eg_%d%s.pdf", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(channelType==2) c_mt->SaveAs(Form("%s/fakeLep/Closure/closure_jetfakelep_MT_mg_%d%s.pdf", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	// ******** HT ************************//
 	gStyle->SetOptStat(0);
@@ -472,8 +472,8 @@ void closure_jetfakelep(int ichannel, int RunYear, bool ISpreVFP){
 	latex->DrawLatex(0.63, 0.91, Form("#chi^{2} p-value = %.3f", chi2_pval));
 	latex->DrawLatex(0.63, 0.88, Form("KS p-value = %.3f", ks_pval));
 
-	if(channelType==1) c_HT->SaveAs(Form("/eos/uscms/store/user/tmishra/fakeLep/Closure/closure_jetfakelep_HT_eg_%d%s.pdf",RunYear,whichVFP.c_str()));
-	if(channelType==2) c_HT->SaveAs(Form("/eos/uscms/store/user/tmishra/fakeLep/Closure/closure_jetfakelep_HT_mg_%d%s.pdf",RunYear,whichVFP.c_str()));
+	if(channelType==1) c_HT->SaveAs(Form("%s/fakeLep/Closure/closure_jetfakelep_HT_eg_%d%s.pdf", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(channelType==2) c_HT->SaveAs(Form("%s/fakeLep/Closure/closure_jetfakelep_HT_mg_%d%s.pdf", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	// ******** LepPt ************************//
 	p_LepPt->Sumw2();
@@ -587,11 +587,11 @@ latexFile << "\\end{table}\n";
 latexFile.close();
 std::cout << "LaTeX table saved as ratio_LepPt_table.tex" << std::endl;
 
-	if(channelType==1) c_LepPt->SaveAs(Form("/eos/uscms/store/user/tmishra/fakeLep/Closure/closure_jetfakelep_LepPt_eg_%d%s.pdf",RunYear,whichVFP.c_str()));
-	if(channelType==2) c_LepPt->SaveAs(Form("/eos/uscms/store/user/tmishra/fakeLep/Closure/closure_jetfakelep_LepPt_mg_%d%s.pdf",RunYear,whichVFP.c_str()));
+	if(channelType==1) c_LepPt->SaveAs(Form("%s/fakeLep/Closure/closure_jetfakelep_LepPt_eg_%d%s.pdf", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(channelType==2) c_LepPt->SaveAs(Form("%s/fakeLep/Closure/closure_jetfakelep_LepPt_mg_%d%s.pdf", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	TFile *outputfile;
-	if(channelType==1)  outputfile = TFile::Open(Form("/eos/uscms/store/user/tmishra/fakeLep/qcd_eg_scale_%d%s.root",RunYear,whichVFP.c_str()),"RECREATE");
-	if(channelType==2)  outputfile = TFile::Open(Form("/eos/uscms/store/user/tmishra/fakeLep/qcd_mg_scale_%d%s.root",RunYear,whichVFP.c_str()),"RECREATE");
+	if(channelType==1)  outputfile = TFile::Open(Form("%s/fakeLep/qcd_eg_scale_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()),"RECREATE");
+	if(channelType==2)  outputfile = TFile::Open(Form("%s/fakeLep/qcd_mg_scale_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()),"RECREATE");
 	// this scale factor is to correct the electron proxy sample, as described in section 4.3.3 AN
 	outputfile->cd();
 	ratio_LepPt->Write();

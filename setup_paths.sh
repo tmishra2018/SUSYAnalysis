@@ -11,11 +11,13 @@ if [ -d /eos/uscms/store ]; then
 	export ANA_EOS=/eos/uscms/store/user/tmishra
 	export ANA_OUT=/uscms_data/d3/tmishra/Output
 	export ANA_SIGTREES=/uscms/home/tmishra/nobackup/signal_trees
+	export ANA_WORK=/uscms_data/d3/tmishra
 else
 	# lxplus
 	export LPC_NTUPLE=root://cmseos.fnal.gov//store/group/lpcsusyphotons/SoftPhoton/Tribeni
 	export LPC_MC=root://cmseos.fnal.gov//store/user/tmishra/InputFilesMC
 	export ANA_EOS=/eos/cms/store/group/phys_susy/Tribeni/SUSYAnalysis
-	export ANA_OUT=/eos/user/t/trmishra/SUSYAnalysis/Output
+	export ANA_WORK=/eos/user/t/trmishra/SUSYAnalysis
+	export ANA_OUT=$ANA_WORK/Output
 	export ANA_SIGTREES=$ANA_EOS/signal_trees
 fi

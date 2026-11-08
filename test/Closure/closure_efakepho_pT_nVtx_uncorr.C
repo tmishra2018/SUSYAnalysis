@@ -70,7 +70,7 @@
 			return pow(arg, index);
 		};
 
-		std::string elefakeBaseName = Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DrellYan-ByPtVtx-EB",Year,whichVFP.c_str());
+		std::string elefakeBaseName = Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DrellYan-ByPtVtx-EB", anaEosDir().c_str(),Year,whichVFP.c_str());
 
 		// Inclusive fit: used as the fallback pT curve + scalefactor for any
 		// event whose nVtx slice fit didn't converge (same fallback fit script
@@ -182,7 +182,7 @@
 		// way rather than depending on whatever eta table is (separately, and
 		// possibly stale) hardcoded inside analysis_fakes.h's mcfakerate_func.
 		std::ifstream Eta_file;
-		Eta_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DYResult%d%s/EleFakeRate-DY-Bw-ker-eta-60-120.txt",Year,whichVFP.c_str()));
+		Eta_file.open(Form("%s/elefakepho/DYResult%d%s/EleFakeRate-DY-Bw-ker-eta-60-120.txt", anaEosDir().c_str(),Year,whichVFP.c_str()));
 		unsigned nEtaBins(0);
 		{
 			std::string line;
@@ -246,7 +246,7 @@
 
 		TF3 *h_toymc_fakerate[NTOY];
 		std::ostringstream funcname;
-		std::ifstream elefake_toyfile(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/ToyFakeRate_DrellYan_EB.txt",Year,whichVFP.c_str()));
+		std::ifstream elefake_toyfile(Form("%s/elefakepho/DrellYanResult%d%s/ToyFakeRate_DrellYan_EB.txt", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 		// toy fake rate byPtVtx estimated from DrellYan (old inclusive scheme, placeholder -- see NOTE above)
 
@@ -268,7 +268,7 @@
 		// old inclusive-model toys (ToyFakeRate_DrellYan_EB.txt, degenerate pT slope/constant), so it covered the canvas.
 		std::vector<std::array<double,15> > toySlicePar;
 		if(USE_VTX_BY_PT_SLICE){
-			std::ifstream toySliceFile(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/ToyFakeRate_DrellYan_EB_VtxByPtSlice.txt",Year,whichVFP.c_str()));
+			std::ifstream toySliceFile(Form("%s/elefakepho/DrellYanResult%d%s/ToyFakeRate_DrellYan_EB_VtxByPtSlice.txt", anaEosDir().c_str(),Year,whichVFP.c_str()));
 			std::array<double,15> tp;
 			while(toySlicePar.size() < NTOY){
 				bool okRead = true;
@@ -308,15 +308,15 @@
 	//************ Signal Tree **********************//
 	TChain *sigtree = new TChain("signalTree");
 	// processes contribute to electron fake photon background <= direct signal event
-	if(channelType==1)sigtree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_DYJetsToLL_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==1)sigtree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_TTJets_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==1)sigtree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_WW_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==1)sigtree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_WZ_%d%s.root",Year,whichVFP.c_str()));
+	if(channelType==1)sigtree->Add(Form("%s/egMC/resTree_egsignal_DYJetsToLL_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==1)sigtree->Add(Form("%s/egMC/resTree_egsignal_TTJets_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==1)sigtree->Add(Form("%s/egMC/resTree_egsignal_WW_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==1)sigtree->Add(Form("%s/egMC/resTree_egsignal_WZ_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
-	if(channelType==2)sigtree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_DYJetsToLL_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==2)sigtree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_TTJets_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==2)sigtree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_WW_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==2)sigtree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_WZ_%d%s.root",Year,whichVFP.c_str()));
+	if(channelType==2)sigtree->Add(Form("%s/mgMC/resTree_mgsignal_DYJetsToLL_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2)sigtree->Add(Form("%s/mgMC/resTree_mgsignal_TTJets_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2)sigtree->Add(Form("%s/mgMC/resTree_mgsignal_WW_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2)sigtree->Add(Form("%s/mgMC/resTree_mgsignal_WZ_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 	float crosssection(0);
 	float ntotalevent(0);
@@ -440,10 +440,10 @@
 	// checking the ele-fake-pho events from direct simulation for each years. 
 	TFile *outputFile;
 	if (channelType == 1) 
-    		outputFile = new TFile(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure_uncorr_2026-11-02/Ele_fake_pho_Direct-Simulation_eg_%d%s.root", Year, whichVFP.c_str()), "RECREATE");
+    		outputFile = new TFile(Form("%s/elefakepho/Closure_uncorr_2026-11-02/Ele_fake_pho_Direct-Simulation_eg_%d%s.root", anaEosDir().c_str(), Year, whichVFP.c_str()), "RECREATE");
 
 	if (channelType == 2) 
-    		outputFile = new TFile(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure_uncorr_2026-11-02/Ele_fake_pho_Direct-Simulation_mg_%d%s.root", Year, whichVFP.c_str()), "RECREATE");
+    		outputFile = new TFile(Form("%s/elefakepho/Closure_uncorr_2026-11-02/Ele_fake_pho_Direct-Simulation_mg_%d%s.root", anaEosDir().c_str(), Year, whichVFP.c_str()), "RECREATE");
 
 
 	p_PhoEt->Write();
@@ -511,8 +511,8 @@
 	//************ Proxy Tree ********************** 
 	TChain *proxytree = new TChain("proxyTree");
 	// DY majorly contribute to electron fake photon background, proxy event
-	if(channelType==1)proxytree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_DYJetsToLL_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==2)proxytree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_DYJetsToLL_%d%s.root",Year,whichVFP.c_str()));
+	if(channelType==1)proxytree->Add(Form("%s/egMC/resTree_egsignal_DYJetsToLL_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2)proxytree->Add(Form("%s/mgMC/resTree_mgsignal_DYJetsToLL_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 	float proxycrosssection(0);
 	float proxyntotalevent(0);
@@ -679,13 +679,13 @@
 	//************ Proxy Tree **********************
 	TChain *raretree = new TChain("proxyTree");
 	// TTJets, WW, WZ rarely contribute to electron fake photon background, proxy event
-	if(channelType==1)raretree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_TTJets_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==1)raretree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_WW_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==1)raretree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_WZ_%d%s.root",Year,whichVFP.c_str()));
+	if(channelType==1)raretree->Add(Form("%s/egMC/resTree_egsignal_TTJets_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==1)raretree->Add(Form("%s/egMC/resTree_egsignal_WW_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==1)raretree->Add(Form("%s/egMC/resTree_egsignal_WZ_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
-	if(channelType==2)raretree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_TTJets_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==2)raretree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_WW_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==2)raretree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_WZ_%d%s.root",Year,whichVFP.c_str()));
+	if(channelType==2)raretree->Add(Form("%s/mgMC/resTree_mgsignal_TTJets_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2)raretree->Add(Form("%s/mgMC/resTree_mgsignal_WW_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2)raretree->Add(Form("%s/mgMC/resTree_mgsignal_WZ_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 	float rarecrosssection(0);
 	float rarentotalevent(0);
@@ -1019,8 +1019,8 @@
         ratioValue_PhoEt->SetLineColor(kRed);
         ratioValue_PhoEt->Draw("same");
 	
-	if(channelType==1) c_pt->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_PhotonEt_eg_%d%s_pT_nVtx.png",Year,whichVFP.c_str()));
-	if(channelType==2) c_pt->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_PhotonEt_mg_%d%s_pT_nVtx.png",Year,whichVFP.c_str()));
+	if(channelType==1) c_pt->SaveAs(Form("%s/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_PhotonEt_eg_%d%s_pT_nVtx.png", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2) c_pt->SaveAs(Form("%s/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_PhotonEt_mg_%d%s_pT_nVtx.png", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 
 // similar for other variables
@@ -1114,8 +1114,8 @@
 	line_met_ratio->SetLineStyle(2);
 	line_met_ratio->Draw("same");
  	gPad->RedrawAxis();
-	if(channelType==1) c_met->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_MET_eg_%d%s_pT_nVtx.png",Year,whichVFP.c_str()));
-	if(channelType==2) c_met->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_MET_mg_%d%s_pT_nVtx.png",Year,whichVFP.c_str()));
+	if(channelType==1) c_met->SaveAs(Form("%s/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_MET_eg_%d%s_pT_nVtx.png", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2) c_met->SaveAs(Form("%s/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_MET_mg_%d%s_pT_nVtx.png", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 // ******** Mt ************************
 	TCanvas *c_mt = new TCanvas("Mt", "Mt",600,600);
@@ -1189,8 +1189,8 @@
         ratioValue_mt->SetLineColor(kRed);
         ratioValue_mt->Draw("same");
 
-	if(channelType==1) c_mt->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_MT_eg_%d%s_pT_nVtx.png",Year,whichVFP.c_str()));
-	if(channelType==2) c_mt->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_MT_mg_%d%s_pT_nVtx.png",Year,whichVFP.c_str()));
+	if(channelType==1) c_mt->SaveAs(Form("%s/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_MT_eg_%d%s_pT_nVtx.png", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2) c_mt->SaveAs(Form("%s/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_MT_mg_%d%s_pT_nVtx.png", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 // ******** HT ************************ 
 	TCanvas *c_HT = new TCanvas("HT", "HT",600,600);
@@ -1262,7 +1262,7 @@
 	TLine *ratioValue_ht = new TLine(0,p_HT->Integral()/pred_HT->Integral(),420,p_HT->Integral()/pred_HT->Integral());
         ratioValue_ht->SetLineColor(kRed);
         ratioValue_ht->Draw("same");
-	if(channelType==1) c_HT->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_HT_eg_%d%s_pT_nVtx.png",Year,whichVFP.c_str()));
-	if(channelType==2) c_HT->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_HT_mg_%d%s_pT_nVtx.png",Year,whichVFP.c_str()));
+	if(channelType==1) c_HT->SaveAs(Form("%s/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_HT_eg_%d%s_pT_nVtx.png", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2) c_HT->SaveAs(Form("%s/elefakepho/Closure_uncorr_2026-11-02/closure_elefakepho_HT_mg_%d%s_pT_nVtx.png", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 }

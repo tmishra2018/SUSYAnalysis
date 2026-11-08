@@ -8,6 +8,7 @@
 //   root -l -b -q 'plot_WG_LOvsNLO.C+'
 // Writes plots/WGLOvsNLO_<var>_<ch>_<region>_<era>.{png,pdf} and a bin table to stdout.
 
+#include "../../include/analysis_paths.h"
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -22,7 +23,8 @@
 #include "TStyle.h"
 #include "TSystem.h"
 
-const char* kDir = "/eos/uscms/store/user/tmishra/ISRweighting/WGLOvsNLO";
+const std::string kDirStr = anaEosDir() + "/ISRweighting/WGLOvsNLO";
+const char* kDir = kDirStr.c_str();
 const char* kEras[4] = {"2016preVFP", "2016postVFP", "2017", "2018"};
 // lumi per era and channel (DoubleEG for eg, MuonEG for mg), as include/analysis_tools.h
 const double kLumi[2][4] = {{19.499256, 16.810813, 41.4613, 59.816229},
@@ -185,7 +187,7 @@ void writeLOtoNLOFactors(){
 		TH1D *loSR, *loISRSR, *nloSR, *loRSR;
 		getHists("ISRJetPtReco", ch, "SR", 4, loSR, loISRSR, nloSR, loRSR);
 		const char* chn = ch == 0 ? "egamma" : "mgamma";
-		std::ofstream out(Form("/eos/uscms/store/user/tmishra/ISRweighting/WGLOvsNLO_factors_%s.txt", chn));
+		std::ofstream out(Form("%s/ISRweighting/WGLOvsNLO_factors_%s.txt", anaEosDir().c_str(), chn));
 		out << "# LO -> NLO W+gamma ISR pT factors (NLO/LO in ISRJetPtReco, unit area, Run 2, preselection), from compare_WG_LOvsNLO.C\n";
 		out << "# normalization 1\n";
 		out << "# ptLow ptHigh factor [stat SR_factor SR_stat]\n";

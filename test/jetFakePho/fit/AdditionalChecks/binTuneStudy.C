@@ -6,6 +6,7 @@
 // The numerator is then refitted as in fitJetFunc_pT_nVtx.C (log10 chi2 of exp2c_func, same start values
 // and limits) and Data/Fit is printed per pT region.
 // usage: root -b -q 'binTuneStudy.C+(2,2018,1)'
+#include "../../../../include/analysis_paths.h"
 #include <TFile.h>
 #include <TF1.h>
 #include <TGraphAsymmErrors.h>
@@ -62,11 +63,11 @@ void binTuneStudy(int ichannel, int RunYear, bool ISpreVFP) {
 	using namespace btune;
 	std::string whichVFP = (RunYear == 2016) ? (ISpreVFP ? "preVFP" : "postVFP") : "";
 	const char *chName = ichannel == 1 ? "DoubleEG" : "MuonEG";
-	TFile *fin = TFile::Open(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/fitJetFunc_Output_%s_%d%s_pT_nVtx.root", chName, RunYear, whichVFP.c_str()));
+	TFile *fin = TFile::Open(Form("%s/eg_mg_treesData/fitJetFunc_Output_%s_%d%s_pT_nVtx.root", anaEosDir().c_str(), chName, RunYear, whichVFP.c_str()));
 	TGraphAsymmErrors *g0 = (TGraphAsymmErrors*)fin->Get("new_fakesPhoEt");
 
 	// jet fake rates, as fitJetFunc_pT_nVtx.C reads them
-	std::ifstream in(Form("/eos/uscms/store/user/tmishra/jetfakepho/txt%d%s/JetFakeRate-%s-EB_pT_nVtx.txt", RunYear, whichVFP.c_str(), chName));
+	std::ifstream in(Form("%s/jetfakepho/txt%d%s/JetFakeRate-%s-EB_pT_nVtx.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str(), chName));
 	std::vector<double> lo, hi, fr, err;
 	double a, b, c, d, e, f;
 	while (in >> a >> b >> c >> d >> e >> f) { lo.push_back(a); hi.push_back(b); fr.push_back(c); err.push_back(d); }

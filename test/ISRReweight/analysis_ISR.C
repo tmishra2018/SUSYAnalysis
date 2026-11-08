@@ -173,19 +173,19 @@ void analysis_ISR(int RunYear, const char* Era, const char* channelArg = "both")
     }
 
     std::ofstream log(Form(
-        "/eos/uscms/store/user/tmishra/ISRweighting/logs/resTree_ISR_data_%s_%d%s.log",
+        "%s/ISRweighting/logs/resTree_ISR_data_%s_%d%s.log", anaEosDir().c_str(),
         channelArg, RunYear, Era), std::ios::trunc);
     log << "analysis_ISR  year=" << RunYear << "  era=" << Era
         << "  rtMg=" << rtMg << "  rtEG=" << rtEG << "\n";
 
     TChain* esMg = new TChain("ggNtuplizer/EventTree");
     if (runMg) esMg->Add(Form(
-        "/eos/uscms/store/user/lpcsusyphotons/SoftPhoton/Tribeni/MuonEG/MuonEG_%d%s.root",
+        "%s/MuonEG/MuonEG_%d%s.root", lpcNtupleDir().c_str(),
         RunYear, Era));
 
     TChain* esEG = new TChain("ggNtuplizer/EventTree");
     if (runEG) esEG->Add(Form(
-            "/eos/uscms/store/user/lpcsusyphotons/SoftPhoton/Tribeni/DoubleEG/DoubleEG_%d%s.root",
+            "%s/DoubleEG/DoubleEG_%d%s.root", lpcNtupleDir().c_str(),
             RunYear, Era));
 
     log << "MuonEG   entries: " << esMg->GetEntries() << "\n";
@@ -195,10 +195,10 @@ void analysis_ISR(int RunYear, const char* Era, const char* channelArg = "both")
 
     // ---- Output files: one per channel (skipped channel -> in-memory only) --
     TFile* fMg = runMg ? TFile::Open(Form(
-        "/eos/uscms/store/user/tmishra/ISRweighting/resTree_ISR_data_mg_%d%s.root",
+        "%s/ISRweighting/resTree_ISR_data_mg_%d%s.root", anaEosDir().c_str(),
         RunYear, Era), "RECREATE") : new TMemFile("mem_mg.root", "RECREATE");
     TFile* fEG = runEG ? TFile::Open(Form(
-        "/eos/uscms/store/user/tmishra/ISRweighting/resTree_ISR_data_egamma_%d%s.root",
+        "%s/ISRweighting/resTree_ISR_data_egamma_%d%s.root", anaEosDir().c_str(),
         RunYear, Era), "RECREATE") : new TMemFile("mem_eg.root", "RECREATE");
 
     fMg->cd();

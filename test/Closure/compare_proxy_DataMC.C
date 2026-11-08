@@ -41,8 +41,8 @@
 	//************ Proxy Tree Data **********************//
 
 	TChain *proxytreeData = new TChain("proxyTree");
-        if(channelType==1)proxytreeData->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",Year,whichVFP.c_str()));
-        if(channelType==2)proxytreeData->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",Year,whichVFP.c_str()));
+        if(channelType==1)proxytreeData->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+        if(channelType==2)proxytreeData->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
 	float phoEt(0);
 	float phoEta(0);
 	float phoPhi(0);
@@ -133,8 +133,8 @@
 
 	//************ Proxy Tree **********************//
 	TChain *proxytree = new TChain("proxyTree");
-	if(channelType==1)proxytree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_DYJetsToLL_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==2)proxytree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_DYJetsToLL_%d%s.root",Year,whichVFP.c_str()));
+	if(channelType==1)proxytree->Add(Form("%s/egMC/resTree_egsignal_DYJetsToLL_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2)proxytree->Add(Form("%s/mgMC/resTree_mgsignal_DYJetsToLL_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 	float proxycrosssection(0);
 	float proxyntotalevent(0);
@@ -222,13 +222,13 @@
 	//************ Proxy Tree **********************//
 	TChain *raretree = new TChain("proxyTree");
 	// TTJets, WW, WZ rarely contribute to electron fake photon background, proxy event
-	if(channelType==1)raretree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_TTJets_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==1)raretree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_WW_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==1)raretree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_WZ_%d%s.root",Year,whichVFP.c_str()));
+	if(channelType==1)raretree->Add(Form("%s/egMC/resTree_egsignal_TTJets_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==1)raretree->Add(Form("%s/egMC/resTree_egsignal_WW_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==1)raretree->Add(Form("%s/egMC/resTree_egsignal_WZ_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
-	if(channelType==2)raretree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_TTJets_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==2)raretree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_WW_%d%s.root",Year,whichVFP.c_str()));
-	if(channelType==2)raretree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_WZ_%d%s.root",Year,whichVFP.c_str()));
+	if(channelType==2)raretree->Add(Form("%s/mgMC/resTree_mgsignal_TTJets_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2)raretree->Add(Form("%s/mgMC/resTree_mgsignal_WW_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2)raretree->Add(Form("%s/mgMC/resTree_mgsignal_WZ_%d%s.root", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 	float rarecrosssection(0);
 	float rarentotalevent(0);
@@ -410,8 +410,8 @@
         ratioValue_PhoEt->SetLineColor(kRed);
         ratioValue_PhoEt->Draw("same");
 	
-	if(channelType==1) c_pt->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure/compare_elefakepho-proxy_DataMC_PhotonEt_eg_%d%s.pdf",Year,whichVFP.c_str()));
-	if(channelType==2) c_pt->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure/compare_elefakepho-proxy_DataMC_PhotonEt_mg_%d%s.pdf",Year,whichVFP.c_str()));
+	if(channelType==1) c_pt->SaveAs(Form("%s/elefakepho/Closure/compare_elefakepho-proxy_DataMC_PhotonEt_eg_%d%s.pdf", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2) c_pt->SaveAs(Form("%s/elefakepho/Closure/compare_elefakepho-proxy_DataMC_PhotonEt_mg_%d%s.pdf", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 
 // similar for other variables
@@ -510,8 +510,8 @@
 	text_MET->Draw();
 
  	gPad->RedrawAxis();
-	if(channelType==1) c_met->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure/compare_elefakepho-proxy_DataMC_MET_eg_%d%s.pdf",Year,whichVFP.c_str()));
-	if(channelType==2) c_met->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure/compare_elefakepho-proxy_DataMC_MET_mg_%d%s.pdf",Year,whichVFP.c_str()));
+	if(channelType==1) c_met->SaveAs(Form("%s/elefakepho/Closure/compare_elefakepho-proxy_DataMC_MET_eg_%d%s.pdf", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2) c_met->SaveAs(Form("%s/elefakepho/Closure/compare_elefakepho-proxy_DataMC_MET_mg_%d%s.pdf", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 // ******** Mt ************************//
 	TCanvas *c_mt = new TCanvas("Mt", "Mt",600,600);
@@ -591,8 +591,8 @@
 	text_MT->Draw();
 
 	flatratio_mt->Draw("same");
-	if(channelType==1) c_mt->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure/compare_elefakepho-proxy_DataMC_MT_eg_%d%s.pdf",Year,whichVFP.c_str()));
-	if(channelType==2) c_mt->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure/compare_elefakepho-proxy_DataMC_MT_mg_%d%s.pdf",Year,whichVFP.c_str()));
+	if(channelType==1) c_mt->SaveAs(Form("%s/elefakepho/Closure/compare_elefakepho-proxy_DataMC_MT_eg_%d%s.pdf", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2) c_mt->SaveAs(Form("%s/elefakepho/Closure/compare_elefakepho-proxy_DataMC_MT_mg_%d%s.pdf", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 // ******** HT ************************//
 	TCanvas *c_HT = new TCanvas("HT", "HT",600,600);
@@ -671,7 +671,7 @@
 	text_HT->Draw();
 
 
-	if(channelType==1) c_HT->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure/compare_elefakepho-proxy_DataMC_HT_eg_%d%s.pdf",Year,whichVFP.c_str()));
-	if(channelType==2) c_HT->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Closure/compare_elefakepho-proxy_DataMC_HT_mg_%d%s.pdf",Year,whichVFP.c_str()));
+	if(channelType==1) c_HT->SaveAs(Form("%s/elefakepho/Closure/compare_elefakepho-proxy_DataMC_HT_eg_%d%s.pdf", anaEosDir().c_str(),Year,whichVFP.c_str()));
+	if(channelType==2) c_HT->SaveAs(Form("%s/elefakepho/Closure/compare_elefakepho-proxy_DataMC_HT_mg_%d%s.pdf", anaEosDir().c_str(),Year,whichVFP.c_str()));
 
 }

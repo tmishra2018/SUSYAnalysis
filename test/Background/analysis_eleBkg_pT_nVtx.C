@@ -56,7 +56,7 @@ void analysis_eleBkg_pT_nVtx(){
 		return pow(arg, index);
 	};
 
-	std::string elefakeBaseName = Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPtVtx-EB",RunYear,whichVFP.c_str());
+	std::string elefakeBaseName = Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPtVtx-EB", anaEosDir().c_str(),RunYear,whichVFP.c_str());
 
 	// Inclusive fit: used as the fallback pT curve + scalefactor for any
 	// event whose nVtx slice fit didn't converge (same fallback fit script
@@ -152,7 +152,7 @@ void analysis_eleBkg_pT_nVtx(){
 	};
 
 	std::ifstream Eta_file;
-	Eta_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
+	Eta_file.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	unsigned nEtaBins(0);
 	{
 		std::string line;
@@ -225,7 +225,7 @@ void analysis_eleBkg_pT_nVtx(){
 	TF3 *h_toymc_fakerate[NTOY];
 	std::ostringstream funcname;
 	std::ifstream elefake_toyfile;
-	elefake_toyfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/ToyFakeRate_Data_EB.txt",RunYear,whichVFP.c_str()));
+	elefake_toyfile.open(Form("%s/elefakepho/DATAResult%d%s/ToyFakeRate_Data_EB.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	if(elefake_toyfile.is_open()){
 		double toy_scalefactor, toy_ptslope, toy_ptconstant, toy_ptindex, toy_vtxconst, toy_vtxslope;
   	for(int i(0); i<NTOY; i++){ 
@@ -243,7 +243,7 @@ void analysis_eleBkg_pT_nVtx(){
 	// Used instead of the factorized-model toys above when USE_VTX_BY_PT_SLICE is set.
 	std::vector<std::array<double,15> > toySlicePar;
 	if(USE_VTX_BY_PT_SLICE){
-		std::ifstream toySliceFile(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/ToyFakeRate_Data_EB_VtxByPtSlice.txt",RunYear,whichVFP.c_str()));
+		std::ifstream toySliceFile(Form("%s/elefakepho/DATAResult%d%s/ToyFakeRate_Data_EB_VtxByPtSlice.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 		std::array<double,15> p;
 		while(toySlicePar.size() < NTOY){
 			bool okRead = true;
@@ -366,8 +366,8 @@ void analysis_eleBkg_pT_nVtx(){
 	//************ Proxy Tree **********************//
 	// background estimated from data, with proxyTree
 	TChain *proxytree = new TChain("proxyTree");
-                if(channelType==1)proxytree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
-                if(channelType==2)proxytree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+                if(channelType==1)proxytree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+                if(channelType==2)proxytree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	float phoEt(0);
 	float phoEta(0);
 	float phoPhi(0);
@@ -630,7 +630,7 @@ void analysis_eleBkg_pT_nVtx(){
 		p_dPhiEleMET_TT->SetBinError(ibin, totalerror);
 	}
 	std::ostringstream outputname;
-	outputname << "/uscms_data/d3/tmishra/Background/";
+	outputname << anaWorkDir() << "/Background/";
 	switch(anatype){
 		case 0: outputname << "controlTree_";break;
 		case 1: outputname << "bkgTree_";break;	

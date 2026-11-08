@@ -137,51 +137,51 @@ void fitFakeFunc_HT(int RunYear, bool preVFP){//main
 
 	if (doEB == true) {
     		if (doDrellYan == true) {
-        		resultfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/result_fitFakeFunc_DY.txt", RunYear, whichVFP.c_str()));
-        		fakeRateFile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DrellYan-ByPt-EB.txt", RunYear, whichVFP.c_str()));
-        		etafile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/result_eta_dependence_DY.txt", RunYear, whichVFP.c_str()));
+        		resultfile.open(Form("%s/elefakepho/DrellYanResult%d%s/result_fitFakeFunc_DY.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+        		fakeRateFile.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DrellYan-ByPt-EB.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+        		etafile.open(Form("%s/elefakepho/DrellYanResult%d%s/result_eta_dependence_DY.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
     		} else {
-        		resultfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/result_fitFakeFunc_Data-HT-added.txt", RunYear, whichVFP.c_str()));
-        		fakeRateFile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPt-EB.txt", RunYear, whichVFP.c_str()));
-        		etafile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/result_eta_dependence_Data.txt", RunYear, whichVFP.c_str()));
-        		htfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/result_ht_dependence_Data.txt", RunYear, whichVFP.c_str()));
+        		resultfile.open(Form("%s/elefakepho/DATAResult%d%s/result_fitFakeFunc_Data-HT-added.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+        		fakeRateFile.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPt-EB.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+        		etafile.open(Form("%s/elefakepho/DATAResult%d%s/result_eta_dependence_Data.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+        		htfile.open(Form("%s/elefakepho/DATAResult%d%s/result_ht_dependence_Data.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
     		}}
 	else {
     		if (doDrellYan == true) {
-        		resultfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/result_fitFakeFunc_DY_EE.txt", RunYear, whichVFP.c_str()));
-        		fakeRateFile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DrellYan-ByPt-EE.txt", RunYear, whichVFP.c_str()));
-        		etafile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/result_eta_dependence_DY_EE.txt", RunYear, whichVFP.c_str()));
+        		resultfile.open(Form("%s/elefakepho/DrellYanResult%d%s/result_fitFakeFunc_DY_EE.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+        		fakeRateFile.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DrellYan-ByPt-EE.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+        		etafile.open(Form("%s/elefakepho/DrellYanResult%d%s/result_eta_dependence_DY_EE.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
     		} else {
-        		resultfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/result_fitFakeFunc_Data_EE.txt", RunYear, whichVFP.c_str()));
-        		fakeRateFile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPt-EE.txt", RunYear, whichVFP.c_str()));
-        		etafile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/result_eta_dependence_Data_EE.txt", RunYear, whichVFP.c_str()));
+        		resultfile.open(Form("%s/elefakepho/DATAResult%d%s/result_fitFakeFunc_Data_EE.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+        		fakeRateFile.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPt-EE.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
+        		etafile.open(Form("%s/elefakepho/DATAResult%d%s/result_eta_dependence_Data_EE.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str()));
 		}}
 
 	std::ifstream Pt_file, Pt_DYfile, Pt_Polfile, Eta_file, Eta_DYfile, Eta_Polfile, HT_file, HT_DYfile, HT_Polfile;
 
 	if(doDrellYan==true) {
-		Pt_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
-        	Pt_DYfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
-        	Pt_Polfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
-        	Eta_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
-        	Eta_DYfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
-        	Eta_Polfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
-     		HT_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-ht-60-120.txt",RunYear,whichVFP.c_str()));
-       		HT_DYfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-ht-60-120.txt",RunYear,whichVFP.c_str()));
-       		HT_Polfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-expo-ht-60-120.txt",RunYear,whichVFP.c_str()));
+		Pt_file.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        	Pt_DYfile.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        	Pt_Polfile.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        	Eta_file.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        	Eta_DYfile.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        	Eta_Polfile.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+     		HT_file.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-ht-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+       		HT_DYfile.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-ht-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+       		HT_Polfile.open(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-expo-ht-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	}
 	else{
-		Pt_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
-        	Pt_DYfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
-        	Pt_Polfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
+		Pt_file.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        	Pt_DYfile.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        	Pt_Polfile.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
-		Eta_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
-        	Eta_DYfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
-        	Eta_Polfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-eta-60-120.txt",RunYear,whichVFP.c_str()));
+		Eta_file.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        	Eta_DYfile.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        	Eta_Polfile.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
-		HT_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-ht-60-120.txt",RunYear,whichVFP.c_str()));
-       		HT_DYfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-ht-60-120.txt",RunYear,whichVFP.c_str()));
-       		HT_Polfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-ht-60-120.txt",RunYear,whichVFP.c_str()));
+		HT_file.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-ht-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+       		HT_DYfile.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-ht-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+       		HT_Polfile.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-ht-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	}
 
  	std::string line;
@@ -431,7 +431,7 @@ void fitFakeFunc_HT(int RunYear, bool preVFP){//main
  	TH1D* invmass_prednum = new TH1D("invmass_prednum", "invmass_prednum",100,40,140);
 
 	TChain *etree = new TChain("FakeRateTree");
-	etree->Add(Form("/eos/uscms/store/user/tmishra/elefakepho/files/plot_elefakepho_%sTnP_dR05_%d%s.root",processName,RunYear,whichVFP.c_str()));
+	etree->Add(Form("%s/elefakepho/files/plot_elefakepho_%sTnP_dR05_%d%s.root", anaEosDir().c_str(),processName,RunYear,whichVFP.c_str()));
 
 	float invmass=0;
 	float tagPt=0;
@@ -491,7 +491,7 @@ void fitFakeFunc_HT(int RunYear, bool preVFP){//main
  	}
 
  	TChain *bgtree = new TChain("BGTree");
-	bgtree->Add(Form("/eos/uscms/store/user/tmishra/elefakepho/files/plot_bgtemplate_FullEcal_%d%s.root",RunYear,whichVFP.c_str()));
+	bgtree->Add(Form("%s/elefakepho/files/plot_bgtemplate_FullEcal_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	float invmass_bg=0;
 	float probePt_bg=0;
 	float probeEta_bg=0;
@@ -516,7 +516,7 @@ void fitFakeFunc_HT(int RunYear, bool preVFP){//main
 
  	TH1D  *h_DYinvmass = new TH1D("h_DYinvmass","h_DYinvmass",80,70,110);
  	TChain *DYtree = new TChain("FakeRateTree");
-	DYtree->Add(Form("/eos/uscms/store/user/tmishra/elefakepho/files/plot_elefakepho_DYTnP_dR05_%d%s.root",RunYear,whichVFP.c_str()));
+	DYtree->Add(Form("%s/elefakepho/files/plot_elefakepho_DYTnP_dR05_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	float DY_invmass=0;
 	float DY_tagPt=0;
@@ -634,9 +634,9 @@ void fitFakeFunc_HT(int RunYear, bool preVFP){//main
 	mass_Frame->Draw();
 
 	if(doDrellYan)
-		c_fitMass->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/fit_totalNum_DrellYan_%d%s.png",RunYear,whichVFP.c_str()));
+		c_fitMass->SaveAs(Form("%s/elefakepho/Plots/fit_totalNum_DrellYan_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	else
-		c_fitMass->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/fit_totalNum_data_%d%s.png",RunYear,whichVFP.c_str()));
+		c_fitMass->SaveAs(Form("%s/elefakepho/Plots/fit_totalNum_data_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	mass_axis.setRange("signal",70,110);
 	RooAbsReal* igx_sig = signalResDY.createIntegral(mass_axis,RooFit::NormSet(mass_axis),RooFit::Range("signal"));
 	std::cout << "num = " <<  igx_sig->getVal()*(nSig.getVal()) << " error = " << igx_sig->getVal()*(nSig.getError()) <<  std::endl;
@@ -666,8 +666,8 @@ void fitFakeFunc_HT(int RunYear, bool preVFP){//main
 	RooDataHist datahist_prednum("both", "", mass_axis, invmass_prednum);
 	datahist_prednum.plotOn(compare_Frame, RooFit::MarkerColor(kRed));
 	compare_Frame->Draw();
-	if(doDrellYan)cancompare->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/compare_predvsnum_DrellYan_%d%s.png",RunYear,whichVFP.c_str()));
-	else cancompare->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/compare_predvsnum_data_%d%s.png",RunYear,whichVFP.c_str()));
+	if(doDrellYan)cancompare->SaveAs(Form("%s/elefakepho/Plots/compare_predvsnum_DrellYan_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	else cancompare->SaveAs(Form("%s/elefakepho/Plots/compare_predvsnum_data_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
  
  //*************************************   Toy MC **************************************************************************//
@@ -704,10 +704,10 @@ void fitFakeFunc_HT(int RunYear, bool preVFP){//main
 	TF1 *h_toymc_pt[NTOY];
 
 	ofstream myfile;
-	if(doEB && doDrellYan) myfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/ToyFakeRate_DrellYan_EB.txt",RunYear,whichVFP.c_str()));
-        else if(!doEB && doDrellYan) myfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/ToyFakeRate_DrellYan_FullEcal.txt",RunYear,whichVFP.c_str()));
-        else if(doEB && !doDrellYan) myfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/ToyFakeRate_Data_EB_HT-added.txt",RunYear,whichVFP.c_str()));
-        else if(!doEB && !doDrellYan) myfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/ToyFakeRate_Data_FullEcal.txt",RunYear,whichVFP.c_str()));
+	if(doEB && doDrellYan) myfile.open(Form("%s/elefakepho/DrellYanResult%d%s/ToyFakeRate_DrellYan_EB.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        else if(!doEB && doDrellYan) myfile.open(Form("%s/elefakepho/DrellYanResult%d%s/ToyFakeRate_DrellYan_FullEcal.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        else if(doEB && !doDrellYan) myfile.open(Form("%s/elefakepho/DATAResult%d%s/ToyFakeRate_Data_EB_HT-added.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        else if(!doEB && !doDrellYan) myfile.open(Form("%s/elefakepho/DATAResult%d%s/ToyFakeRate_Data_FullEcal.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	TH1D *p_scalefactor = new TH1D("p_scalefactor","fake rate scale factor; scale factor;",100,1000,2000);
 
 	float toyptvalue[graphPtBins][NTOY];
@@ -861,8 +861,8 @@ void fitFakeFunc_HT(int RunYear, bool preVFP){//main
 	fr_pt_ratioError->Draw("E2 same");
 	fr_pt_ratio->Draw("EP same");
  	flatratio_pt->Draw("same");
-	if(doDrellYan)canpt->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_pt_systematic_DrellYan_%d%s%s.png",RunYear,whichVFP.c_str(),isEB.c_str()));
-	else canpt->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_pt_systematic_data_%d%s%s.png",RunYear,whichVFP.c_str(),isEB.c_str()));
+	if(doDrellYan)canpt->SaveAs(Form("%s/elefakepho/Plots/elefake_pt_systematic_DrellYan_%d%s%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),isEB.c_str()));
+	else canpt->SaveAs(Form("%s/elefakepho/Plots/elefake_pt_systematic_data_%d%s%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),isEB.c_str()));
 
 
 	TCanvas *canht = new TCanvas("canht","",600,600);
@@ -892,8 +892,8 @@ void fitFakeFunc_HT(int RunYear, bool preVFP){//main
         else if(RunYear==2017)                  CMS_lumi( canht_pad1, 3,1, 11 );
         else if(RunYear==2018)                  CMS_lumi( canht_pad1, 4,1, 11 );
 
-	if(doDrellYan)canht->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_ht_systematic_DrellYan_%d%s%s.png",RunYear,whichVFP.c_str(),isEB.c_str()));
-	else canht->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_ht_systematic_data_%d%s%s.png",RunYear,whichVFP.c_str(),isEB.c_str()));
+	if(doDrellYan)canht->SaveAs(Form("%s/elefakepho/Plots/elefake_ht_systematic_DrellYan_%d%s%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),isEB.c_str()));
+	else canht->SaveAs(Form("%s/elefakepho/Plots/elefake_ht_systematic_data_%d%s%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),isEB.c_str()));
 
 	TLegend *legEta = new TLegend(0.5,0.7,0.89,0.89);
 	legEta->AddEntry(fr_bothcount_eta, "data");
@@ -919,12 +919,12 @@ void fitFakeFunc_HT(int RunYear, bool preVFP){//main
         else if(RunYear==2017)                  CMS_lumi( caneta_pad1, 3, 1, 11 );
         else if(RunYear==2018)                  CMS_lumi( caneta_pad1, 4, 1, 11 );
 
-	if(doDrellYan)caneta->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_eta_systematic_DrellYan_%d%s%s.png",RunYear,whichVFP.c_str(),isEB.c_str()));
-	else caneta->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_eta_systematic_data_%d%s%s.png",RunYear,whichVFP.c_str(),isEB.c_str()));
+	if(doDrellYan)caneta->SaveAs(Form("%s/elefakepho/Plots/elefake_eta_systematic_DrellYan_%d%s%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),isEB.c_str()));
+	else caneta->SaveAs(Form("%s/elefakepho/Plots/elefake_eta_systematic_data_%d%s%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),isEB.c_str()));
 
 	TCanvas *canscale = new TCanvas("scale","scale",600,600);
 	p_scalefactor->Draw("hist");
-	if(doDrellYan)canscale->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_scalefactor_DrellYan_%d%s%s.png",RunYear,whichVFP.c_str(),isEB.c_str()));
-	else canscale->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_scalefactor_data_%d%s%s.png",RunYear,whichVFP.c_str(),isEB.c_str()));
+	if(doDrellYan)canscale->SaveAs(Form("%s/elefakepho/Plots/elefake_scalefactor_DrellYan_%d%s%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),isEB.c_str()));
+	else canscale->SaveAs(Form("%s/elefakepho/Plots/elefake_scalefactor_data_%d%s%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),isEB.c_str()));
  	resultfile.close();
 }

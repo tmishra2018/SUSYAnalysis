@@ -89,7 +89,7 @@ int FitJetFake(float lowercut, float uppercut,
     //   JetFakeRate-ISR-{EB|EE}_{mg|egamma}_{year}{VFP}.txt, read by plot_ISRweight.C
     // One line per pT bin, appended; runFit_step2.sh removes the file first.
     // Columns: ptLow ptHigh fakerate total_error syst_error mc_fakerate
-    std::string outname = Form("/eos/uscms/store/user/tmishra/jetfakepho/files/JetFakeRate-ISR-%s_%s_%s.txt",
+    std::string outname = Form("%s/jetfakepho/files/JetFakeRate-ISR-%s_%s_%s.txt", anaEosDir().c_str(),
                                det.c_str(), channel.c_str(), eraTag.c_str());
 
     std::ofstream myfile(outname.c_str(), std::ios_base::app);
@@ -163,8 +163,8 @@ int FitJetFake(float lowercut, float uppercut,
     // True-photon ChIso template, same for both channels;
     // made with ../jetFakePho/src/analysis_mgGJet.C
     std::string mcGJetPath = Form(
-        "/eos/uscms/store/user/tmishra/jetfakepho/files/"
-        "plot_hadron_mgGJet_%s.root",
+        "%s/jetfakepho/files/"
+        "plot_hadron_mgGJet_%s.root", anaEosDir().c_str(),
         eraTag.c_str());
 
     TChain* mctree = new TChain("egTree");
@@ -202,8 +202,8 @@ int FitJetFake(float lowercut, float uppercut,
     std::string dataPath;
     for(const auto& era : getEras(RunYear, preVFP, channel)){
         std::string f = Form(
-            "/eos/uscms/store/user/tmishra/jetfakepho/files/"
-            "plot_hadron_ISR_%s_%d%s.root",
+            "%s/jetfakepho/files/"
+            "plot_hadron_ISR_%s_%d%s.root", anaEosDir().c_str(),
             channel.c_str(), RunYear, era.c_str());
         egtree->Add(f.c_str());
         dataPath += f + " ";

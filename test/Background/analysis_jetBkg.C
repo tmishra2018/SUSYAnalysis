@@ -43,8 +43,8 @@ void analysis_jetBkg(){
 	std::stringstream JetFakeRateFile;
   	JetFakeRateFile.str();
 
-	if(channelType==1)JetFakeRateFile << "/eos/uscms/store/user/tmishra/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-DoubleEG-EB.txt";
-	if(channelType==2)JetFakeRateFile << "/eos/uscms/store/user/tmishra/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-MuonEG-EB.txt";
+	if(channelType==1)JetFakeRateFile << anaEosDir() << "/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-DoubleEG-EB.txt";
+	if(channelType==2)JetFakeRateFile << anaEosDir() << "/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-MuonEG-EB.txt";
 
 	std::ifstream jetfakefile(JetFakeRateFile.str().c_str());
 	std::string paratype;
@@ -169,8 +169,8 @@ void analysis_jetBkg(){
 		// Background derived from data, as it is fake, jetTree
 		TChain *jettree = new TChain("jetTree");
 
-                if(channelType==1)jettree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
-                if(channelType==2)jettree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+                if(channelType==1)jettree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+                if(channelType==2)jettree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	
 		float phoEt(0);
 		float phoEta(0);
@@ -450,7 +450,7 @@ void analysis_jetBkg(){
 		p_Mt_TT->SetBinError(ibin, totalerror);
 	}
 	std::ostringstream outputname;
-	outputname << "/uscms_data/d3/tmishra/Background/";
+	outputname << anaWorkDir() << "/Background/";
 	switch(anatype){
 		case 0: outputname << "controlTree_";break;
 		case 1: outputname << "bkgTree_";break;	

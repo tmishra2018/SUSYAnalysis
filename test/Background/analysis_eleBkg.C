@@ -38,7 +38,7 @@ void analysis_eleBkg(){
   	/**********************************/
 	
 	std::ifstream elefake_file;
-	elefake_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPtVtx-EB.txt",RunYear,whichVFP.c_str()));
+	elefake_file.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPtVtx-EB.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	// fake rate as input
 	double scalefactor(0);
 	double ptslope(0);
@@ -68,7 +68,7 @@ void analysis_eleBkg(){
 	TF3 *h_toymc_fakerate[NTOY];
 	std::ostringstream funcname;
 	std::ifstream elefake_toyfile;
-	elefake_toyfile.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/ToyFakeRate_Data_EB.txt",RunYear,whichVFP.c_str()));
+	elefake_toyfile.open(Form("%s/elefakepho/DATAResult%d%s/ToyFakeRate_Data_EB.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	// toy fake rate as input
 	if(elefake_toyfile.is_open()){
   	for(int i(0); i<NTOY; i++){ 
@@ -178,8 +178,8 @@ void analysis_eleBkg(){
 	//************ Proxy Tree **********************//
 	// background estimated from data, with proxyTree
 	TChain *proxytree = new TChain("proxyTree");
-                if(channelType==1)proxytree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
-                if(channelType==2)proxytree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+                if(channelType==1)proxytree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+                if(channelType==2)proxytree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	float phoEt(0);
 	float phoEta(0);
 	float phoPhi(0);
@@ -441,7 +441,7 @@ void analysis_eleBkg(){
 		p_dPhiEleMET_TT->SetBinError(ibin, totalerror);
 	}
 	std::ostringstream outputname;
-	outputname << "/uscms_data/d3/tmishra/Background/";
+	outputname << anaWorkDir() << "/Background/";
 	switch(anatype){
 		case 0: outputname << "controlTree_";break;
 		case 1: outputname << "bkgTree_";break;	

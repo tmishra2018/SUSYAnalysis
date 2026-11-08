@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 set -euo pipefail
 
 # Jet->photon fake rate in the Z(ll)+gamma ISR control region, per
 # channel x detector x era. Inputs come from analysis_Hadron.C (step 1) and
 # the GJet MC template from ../jetFakePho/src/analysis_mgGJet.C.
 # Output (read by plot_ISRweight.C):
-#   /eos/uscms/store/user/tmishra/jetfakepho/files/JetFakeRate-ISR-{EB|EE}_{mg|egamma}_{year}{VFP}.txt
+#   ${ANA_EOS}/jetfakepho/files/JetFakeRate-ISR-{EB|EE}_{mg|egamma}_{year}{VFP}.txt
 
-outdir=/eos/uscms/store/user/tmishra/jetfakepho/files
+outdir=${ANA_EOS}/jetfakepho/files
 
 # photon pT bin edges as in the 2016 analysis (mengleis .../test/Reweight/runFit.sh);
 # photon pT is capped at 799 GeV in plot_ISRweight.C, so the last bin is [300,800)

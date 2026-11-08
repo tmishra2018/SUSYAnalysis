@@ -1,6 +1,7 @@
 #!/bin/bash
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 years=("2016preVFP" "2016postVFP" "2017" "2018")
-base_dir="/eos/uscms/store/user/tmishra/elefakepho/DATAResult"
+base_dir="${ANA_EOS}/elefakepho/DATAResult"
 
 for year in "${years[@]}"; do
     infile="${base_dir}${year}/result_eta_dependence_Data.txt"

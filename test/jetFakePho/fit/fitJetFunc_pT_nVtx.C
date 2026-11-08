@@ -159,17 +159,17 @@ void fitJetFunc_pT_nVtx(int ichannel,int  RunYear,bool ISpreVFP){
 	cout<< " RunYear " << RunYear <<  "  "<< whichVFP << "  channel "<< channel <<endl;
 
 	TChain *sigtree = new TChain("signalTree");
-	if(channel == 1)sigtree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
-	else if(channel ==2)sigtree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+	if(channel == 1)sigtree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	else if(channel ==2)sigtree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	TChain *controltree = new TChain("jetTree");
-	if(channel == 1)controltree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
-	else if(channel ==2)controltree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+	if(channel == 1)controltree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	else if(channel ==2)controltree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	std::stringstream fakerate_filename;
 	fakerate_filename.str("");
-	if(channel == 1) fakerate_filename << "/eos/uscms/store/user/tmishra/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-DoubleEG-";
-        if(channel == 2) fakerate_filename << "/eos/uscms/store/user/tmishra/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-MuonEG-";
+	if(channel == 1) fakerate_filename << anaEosDir() << "/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-DoubleEG-";
+        if(channel == 2) fakerate_filename << anaEosDir() << "/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-MuonEG-";
 
 	if(detType == 1)fakerate_filename << "EB_pT_nVtx.txt";
 	else if(detType == 2)fakerate_filename << "EE_pT_nVtx.txt";
@@ -202,7 +202,7 @@ void fitJetFunc_pT_nVtx(int ichannel,int  RunYear,bool ISpreVFP){
 		return pow(arg, index);
 	};
 
-	std::string elefakeBaseName = Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPtVtx-%s",RunYear,whichVFP.c_str(),detTag.c_str());
+	std::string elefakeBaseName = Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPtVtx-%s", anaEosDir().c_str(),RunYear,whichVFP.c_str(),detTag.c_str());
 	double scalefactor_incl(0), ptslope_incl(0), ptconstant_incl(0), ptindex_incl(0), vtxconst_incl(0), vtxslope_incl(0);
 	{
 		std::ifstream elefake_file;
@@ -291,7 +291,7 @@ void fitJetFunc_pT_nVtx(int ichannel,int  RunYear,bool ISpreVFP){
 	};
 
 	std::ifstream Eta_file;
-	Eta_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
+	Eta_file.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	unsigned nEtaBins(0);
 	{
 		std::string line;
@@ -380,8 +380,8 @@ void fitJetFunc_pT_nVtx(int ichannel,int  RunYear,bool ISpreVFP){
 	//************ Proxy Tree **********************//
 	//e fake photon background events
 	TChain *proxytree = new TChain("proxyTree");
-	if(channel == 1)proxytree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
-	else if(channel ==2)proxytree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+	if(channel == 1)proxytree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	else if(channel ==2)proxytree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	float proxyphoEt(0);
 	float proxyphoEta(0);
@@ -499,9 +499,9 @@ void fitJetFunc_pT_nVtx(int ichannel,int  RunYear,bool ISpreVFP){
 
 	TFile* fout = nullptr;
 	if (channel == 1)
-    		fout = new TFile(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/fitJetFunc_Output_DoubleEG_%d%s_pT_nVtx.root", RunYear, whichVFP.c_str()), "RECREATE");
+    		fout = new TFile(Form("%s/eg_mg_treesData/fitJetFunc_Output_DoubleEG_%d%s_pT_nVtx.root", anaEosDir().c_str(), RunYear, whichVFP.c_str()), "RECREATE");
 	else if (channel == 2)
-    		fout = new TFile(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/fitJetFunc_Output_MuonEG_%d%s_pT_nVtx.root", RunYear, whichVFP.c_str()), "RECREATE");
+    		fout = new TFile(Form("%s/eg_mg_treesData/fitJetFunc_Output_MuonEG_%d%s_pT_nVtx.root", anaEosDir().c_str(), RunYear, whichVFP.c_str()), "RECREATE");
 
 	new_fakesPhoEt->GetListOfFunctions()->Delete();
 	new_fakesPhoEt->SetName("new_fakesPhoEt");
@@ -565,11 +565,11 @@ void fitJetFunc_pT_nVtx(int ichannel,int  RunYear,bool ISpreVFP){
 	TF1 *fitden = new_controlPhoEt->GetFunction("fitfunc_den");
 
 	ofstream myfile;
-	if(channel == 1 and detType == 1)myfile.open(Form("/eos/uscms/store/user/tmishra/jetfakepho/txt%d%s/JetFakeRate-transferfactor-DoubleEG-EB_pT_nVtx.txt",RunYear,whichVFP.c_str()), std::ios_base::ate | std::ios_base::out);
-	if(channel == 1 and detType == 2)myfile.open(Form("/eos/uscms/store/user/tmishra/jetfakepho/txt%d%s/JetFakeRate-transferfactor-DoubleEG-EE_pT_nVtx.txt",RunYear,whichVFP.c_str()), std::ios_base::ate | std::ios_base::out);
+	if(channel == 1 and detType == 1)myfile.open(Form("%s/jetfakepho/txt%d%s/JetFakeRate-transferfactor-DoubleEG-EB_pT_nVtx.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()), std::ios_base::ate | std::ios_base::out);
+	if(channel == 1 and detType == 2)myfile.open(Form("%s/jetfakepho/txt%d%s/JetFakeRate-transferfactor-DoubleEG-EE_pT_nVtx.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()), std::ios_base::ate | std::ios_base::out);
 
-	if(channel == 2 and detType == 1)myfile.open(Form("/eos/uscms/store/user/tmishra/jetfakepho/txt%d%s/JetFakeRate-transferfactor-MuonEG-EB_pT_nVtx.txt",RunYear,whichVFP.c_str()), std::ios_base::ate | std::ios_base::out);
-	if(channel == 2 and detType == 2)myfile.open(Form("/eos/uscms/store/user/tmishra/jetfakepho/txt%d%s/JetFakeRate-transferfactor-MuonEG-EE_pT_nVtx.txt",RunYear,whichVFP.c_str()), std::ios_base::ate | std::ios_base::out);
+	if(channel == 2 and detType == 1)myfile.open(Form("%s/jetfakepho/txt%d%s/JetFakeRate-transferfactor-MuonEG-EB_pT_nVtx.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()), std::ios_base::ate | std::ios_base::out);
+	if(channel == 2 and detType == 2)myfile.open(Form("%s/jetfakepho/txt%d%s/JetFakeRate-transferfactor-MuonEG-EE_pT_nVtx.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()), std::ios_base::ate | std::ios_base::out);
 	
 	TH1D *ratio = new TH1D("transfer fraction","",int(p_fakesPhoEt->GetXaxis()->GetNbins()/REBINSIZE),35,600);
 	for(int ibin(1); ibin < int(p_fakesPhoEt->GetXaxis()->GetNbins()/REBINSIZE); ibin++){
@@ -1031,8 +1031,8 @@ for (unsigned ibin(0); ibin < 565; ibin += 40) {
 	}
 	myfile.close();
 	       
-	if(channel == 1 and detType == 1)c_pt->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Plots%d%s/DoubleEG/JetFakeRate_transfer_DoubleEG_EB_%d%s_pT_nVtx.png", RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
-	else if(channel == 1 and detType == 2)c_pt->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Plots%d%s/DoubleEG/JetFakeRate_transfer_DoubleEG_EE_%d%s_pT_nVtx.png", RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
-	else if(channel == 2 and detType == 1)c_pt->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Plots%d%s/MuonEG/JetFakeRate_transfer_MuonEG_EB_%d%s_pT_nVtx.png", RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
-	else if(channel == 2 and detType == 2)c_pt->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Plots%d%s/MuonEG/JetFakeRate_transfer_MuonEG_EE_%d%s_pT_nVtx.png", RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
+	if(channel == 1 and detType == 1)c_pt->SaveAs(Form("%s/jetfakepho/Plots%d%s/DoubleEG/JetFakeRate_transfer_DoubleEG_EB_%d%s_pT_nVtx.png", anaEosDir().c_str(), RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
+	else if(channel == 1 and detType == 2)c_pt->SaveAs(Form("%s/jetfakepho/Plots%d%s/DoubleEG/JetFakeRate_transfer_DoubleEG_EE_%d%s_pT_nVtx.png", anaEosDir().c_str(), RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
+	else if(channel == 2 and detType == 1)c_pt->SaveAs(Form("%s/jetfakepho/Plots%d%s/MuonEG/JetFakeRate_transfer_MuonEG_EB_%d%s_pT_nVtx.png", anaEosDir().c_str(), RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
+	else if(channel == 2 and detType == 2)c_pt->SaveAs(Form("%s/jetfakepho/Plots%d%s/MuonEG/JetFakeRate_transfer_MuonEG_EE_%d%s_pT_nVtx.png", anaEosDir().c_str(), RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
 }

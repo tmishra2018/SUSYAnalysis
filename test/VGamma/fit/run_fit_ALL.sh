@@ -1,4 +1,5 @@
 #!/bin/bash
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
 export eg=true
 export mg=true
@@ -15,8 +16,8 @@ fit_toys(){ # ch RunYear VFP_flag
   fi
 }
 
-output_dir="/eos/uscms/store/user/tmishra/VGamma"
-#/eos/uscms/store/user/tmishra/VGamma/VGamma_scalefactor_*.txt
+output_dir="${ANA_EOS}/VGamma"
+#${ANA_EOS}/VGamma/VGamma_scalefactor_*.txt
 
 declare -a RunYears=("2016" "2017" "2018")
 declare -A VFPs=( ["2016"]="preVFP postVFP" ["2017"]="noVFP" ["2018"]="noVFP" )

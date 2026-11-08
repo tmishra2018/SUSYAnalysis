@@ -12,19 +12,20 @@
 #   bash run_all_ISR.sh 2 3             # steps 2-3 only
 #   MAX_JOBS=12 bash run_all_ISR.sh     # parallel jobs in step 1 (default 8)
 # Long run in the background (tcsh):
-#   nohup bash run_all_ISR.sh >& /eos/uscms/store/user/tmishra/ISRweighting/logs_ISR/run_all_ISR.log &
+#   nohup bash run_all_ISR.sh >& ${ANA_EOS}/ISRweighting/logs_ISR/run_all_ISR.log &
 #
-# Per-step logs: /eos/uscms/store/user/tmishra/ISRweighting/logs_ISR/step{1,2,3}.log, weight blocks: isr_blocks.txt
+# Per-step logs: ${ANA_EOS}/ISRweighting/logs_ISR/step{1,2,3}.log, weight blocks: isr_blocks.txt
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
 set -euo pipefail
 
 FIRST="${1:-1}"
 LAST="${2:-4}"
 
-CMSSW_SRC=/uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src
+CMSSW_SRC="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../.." && pwd)"   # <CMSSW>/src
 WORKDIR=${CMSSW_SRC}/SUSYAnalysis/test/ISRReweight
 # logs go to EOS: a verbose step2.log once filled the 3 GB home quota
-LOGDIR=/eos/uscms/store/user/tmishra/ISRweighting/logs_ISR
+LOGDIR=${ANA_EOS}/ISRweighting/logs_ISR
 
 # ---- Environment (cmsenv) --------------------------------------------------
 set +u
@@ -81,7 +82,7 @@ if (( 4 >= FIRST && 4 <= LAST )); then
   python3 format_isrweights.py > isr_blocks.txt
   echo "[$(stamp)] DONE  step 4"
   echo ""
-  echo "Weights: /eos/uscms/store/user/tmishra/ISRweighting/ISRweights_*_{egamma,mgamma}.txt"
+  echo "Weights: ${ANA_EOS}/ISRweighting/ISRweights_*_{egamma,mgamma}.txt"
   echo "Next: paste isr_blocks.txt into ../Background/analysis_VGBkg.C and ../myResult/pred_VGBkg.C,"
   echo "      re-derive VGammaScaleHist (toDeriveScale=true), then pred_VGBkg.C and createDataCard.py."
 fi

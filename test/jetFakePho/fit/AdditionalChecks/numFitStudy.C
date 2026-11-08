@@ -9,6 +9,7 @@
 // Merged errors are summed linearly: below 110 GeV they are dominated by the jet fake-rate
 // error, which is the same number for every point of one fake-rate bin.
 // usage: root -b -q 'numFitStudy.C+(2,2018,1)'
+#include "../../../../include/analysis_paths.h"
 #include <TFile.h>
 #include <TF1.h>
 #include <TGraphAsymmErrors.h>
@@ -126,7 +127,7 @@ void numFitStudy(int ichannel, int RunYear, bool ISpreVFP) {
 	gROOT->SetBatch(true);
 	std::string whichVFP = (RunYear == 2016) ? (ISpreVFP ? "preVFP" : "postVFP") : "";
 	const char *chName = ichannel == 1 ? "DoubleEG" : "MuonEG";
-	TFile *fin = TFile::Open(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/fitJetFunc_Output_%s_%d%s_pT_nVtx.root", chName, RunYear, whichVFP.c_str()));
+	TFile *fin = TFile::Open(Form("%s/eg_mg_treesData/fitJetFunc_Output_%s_%d%s_pT_nVtx.root", anaEosDir().c_str(), chName, RunYear, whichVFP.c_str()));
 	TGraphAsymmErrors *g = (TGraphAsymmErrors*)fin->Get("new_fakesPhoEt");
 
 	const double start[6] = {51521, 1.13974, 0.0560658, 0.0200371, 125.136, 0.0970124};
@@ -194,5 +195,5 @@ void numFitStudy(int ichannel, int RunYear, bool ISpreVFP) {
 	one->SetLineStyle(2);
 	one->Draw();
 	leg->Draw();
-	c->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/numFitStudy/numFitStudy_%s_%d%s.png", chName, RunYear, whichVFP.c_str()));
+	c->SaveAs(Form("%s/jetfakepho/numFitStudy/numFitStudy_%s_%d%s.png", anaEosDir().c_str(), chName, RunYear, whichVFP.c_str()));
 }

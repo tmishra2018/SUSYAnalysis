@@ -3,9 +3,12 @@
 # and signed/unsigned NLO shapes for Z+gamma and DY (the V+gamma skim ignores the genWeight sign).
 #   python3 plot_VGLOvsNLO_nano.py
 import ROOT
+import os
+# storage location: set by setup_paths.sh, cmslpc value otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
 ROOT.gROOT.SetBatch(True)
 ROOT.gStyle.SetOptStat(0)
-D = "/eos/uscms/store/user/tmishra/ISRweighting/VGLOvsNLO_nano"
+D = f"{ANA_EOS}/ISRweighting/VGLOvsNLO_nano"
 
 
 def get(s, name):

@@ -30,6 +30,7 @@
 // Or interactively:
 //   root -l 'closure_elefakepho.C(2018,false)'
 
+#include "../../include/analysis_paths.h"
 #include <string>
 #include <iostream>
 #include <fstream>
@@ -381,7 +382,7 @@ void closure_elefakepho(int RunYear=2018, bool preVFP=false)
     FakeRateParams vtxFR, htFR;
 
     // --- nVtx-based ---
-    std::string vtxDir = Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s",
+    std::string vtxDir = Form("%s/elefakepho/DATAResult%d%s", anaEosDir().c_str(),
                               RunYear, whichVFP.c_str());
     bool ok_vtx = readVtxFakeRateFile(
         vtxDir + "/EleFakeRate-Data-ByPtVtx-EB.txt", vtxFR);
@@ -405,7 +406,7 @@ void closure_elefakepho(int RunYear=2018, bool preVFP=false)
     htFR.ptIndex = vtxFR.ptIndex;
 
     // --- HT-based ---
-    std::string htDir = Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s",
+    std::string htDir = Form("%s/elefakepho/DATAResult%d%s", anaEosDir().c_str(),
                              RunYear, whichVFP.c_str());
     // Read HT scale factor from the fitFakeFunc_HT result file
     double sf_ht = 1.0;

@@ -126,13 +126,13 @@ int FitJetFake_pT_nVtx(int  RunYear, bool ISpreVFP, int  eventType, float lowerc
 
         // ------------------------------------------------------------------------------------------------------------
 
-	myfilename << "/eos/uscms/store/user/tmishra/jetfakepho/txt"<<RunYear<< whichVFP<<"/JetFakeRate-" << outputType << outputDet << "_pT_nVtx.txt";
-	Hist1Dname << "/eos/uscms/store/user/tmishra/jetfakepho/Plots"<<RunYear<< whichVFP<<"/"<<outputT<<"/frac-" << lowername << "-" << uppername << "-" << outputType << outputDet << "_pT_nVtx.png";
-	Hist2Dname << "/eos/uscms/store/user/tmishra/jetfakepho/Plots"<<RunYear<< whichVFP<<"/"<<outputT<<"/can2D-" << lowername << "-" << uppername << "-" << outputType << outputDet << "_pT_nVtx.png";
+	myfilename << anaEosDir() << "/jetfakepho/txt"<<RunYear<< whichVFP<<"/JetFakeRate-" << outputType << outputDet << "_pT_nVtx.txt";
+	Hist1Dname << anaEosDir() << "/jetfakepho/Plots"<<RunYear<< whichVFP<<"/"<<outputT<<"/frac-" << lowername << "-" << uppername << "-" << outputType << outputDet << "_pT_nVtx.png";
+	Hist2Dname << anaEosDir() << "/jetfakepho/Plots"<<RunYear<< whichVFP<<"/"<<outputT<<"/can2D-" << lowername << "-" << uppername << "-" << outputType << outputDet << "_pT_nVtx.png";
 	myfile.open(myfilename.str().c_str(), std::ios_base::app | std::ios_base::out);
 
 	ofstream logfile;
-	logfile.open(Form("/eos/uscms/store/user/tmishra/jetfakepho/logs/fittingquality_%d%s.log",RunYear,whichVFP.c_str()));
+	logfile.open(Form("%s/jetfakepho/logs/fittingquality_%d%s.log", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	logfile << outputType << " " << lowername << " " << uppername << std::endl;
 	
         // ------------------------------------------------------------------------------------------------------------
@@ -140,11 +140,11 @@ int FitJetFake_pT_nVtx(int  RunYear, bool ISpreVFP, int  eventType, float lowerc
 	TChain *datatree = new TChain("hadronTree");
 	
 	switch(eventType){
-		case 1: datatree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str())); break;
-		case 2: datatree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str())); break;
-		case 3: datatree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_DYJetsToLL_%d.root",RunYear));
-			datatree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_WJetsToLNu_%d.root",RunYear));
-			datatree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_QCD_DoubleEM_%d.root",RunYear));
+		case 1: datatree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str())); break;
+		case 2: datatree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str())); break;
+		case 3: datatree->Add(Form("%s/egMC/resTree_egsignal_DYJetsToLL_%d.root", anaEosDir().c_str(),RunYear));
+			datatree->Add(Form("%s/egMC/resTree_egsignal_WJetsToLNu_%d.root", anaEosDir().c_str(),RunYear));
+			datatree->Add(Form("%s/egMC/resTree_egsignal_QCD_DoubleEM_%d.root", anaEosDir().c_str(),RunYear));
 	
 						break;
 	}	
@@ -154,7 +154,7 @@ int FitJetFake_pT_nVtx(int  RunYear, bool ISpreVFP, int  eventType, float lowerc
 	if(eventType == 1 || eventType == 3)mcTreename << "egTree";
 	else if(eventType == 2 || eventType == 4)mcTreename << "mgTree";
 	TChain *mctree = new TChain(mcTreename.str().c_str());
-	mctree->Add(Form("/eos/uscms/store/user/tmishra/jetfakepho/files/plot_hadron_GJet_%d%s.root",RunYear,whichVFP.c_str()));
+	mctree->Add(Form("%s/jetfakepho/files/plot_hadron_GJet_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
         // ------------------------------------------------------------------------------------------------------------
 	auto fakerate_ptDependence_pred = [](double pt, double slope, double constant, double index) -> double {
@@ -164,7 +164,7 @@ int FitJetFake_pT_nVtx(int  RunYear, bool ISpreVFP, int  eventType, float lowerc
 		return pow(arg, index);
 	};
 
-	std::string elefakeBaseName = Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPtVtx-%s",RunYear,whichVFP.c_str(),outputDet.c_str());
+	std::string elefakeBaseName = Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-Data-ByPtVtx-%s", anaEosDir().c_str(),RunYear,whichVFP.c_str(),outputDet.c_str());
 
 	double scalefactor_incl(0), ptslope_incl(0), ptconstant_incl(0), ptindex_incl(0), vtxconst_incl(0), vtxslope_incl(0);
 	{
@@ -259,7 +259,7 @@ int FitJetFake_pT_nVtx(int  RunYear, bool ISpreVFP, int  eventType, float lowerc
 
 
 	std::ifstream Eta_file;
-	Eta_file.open(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
+	Eta_file.open(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	unsigned nEtaBins(0);
 	{
 		std::string line;
@@ -393,7 +393,7 @@ int FitJetFake_pT_nVtx(int  RunYear, bool ISpreVFP, int  eventType, float lowerc
 	}
 
 	TFile *outputfile;
-	outputfile = TFile::Open(Form("/uscms_data/d3/tmishra/jetfakepho/JetFakeRate-%s%d%s_pT_nVtx.root",outputName.c_str(),RunYear,whichVFP.c_str()),"RECREATE");
+	outputfile = TFile::Open(Form("%s/jetfakepho/JetFakeRate-%s%d%s_pT_nVtx.root", anaWorkDir().c_str(),outputName.c_str(),RunYear,whichVFP.c_str()),"RECREATE");
 	outputfile->cd();
 	hname.str("");
 	hname << "fracHad2D_" << lowername << "-" << uppername;

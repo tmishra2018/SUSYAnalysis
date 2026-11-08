@@ -1,12 +1,13 @@
 #!/bin/bash
 # Generator-level LO vs NLO ISR pT for W+gamma, DY and Z+gamma from UL18 NanoAODv9 (compare_VG_LOvsNLO_nano.py).
 # Z+gamma has no LO UL sample with m_ll > 15 GeV, so only its NLO signed vs unsigned shapes are compared.
-#   nohup setsid bash run_VGLOvsNLO_nano.sh >> /eos/uscms/store/user/tmishra/ISRweighting/VGLOvsNLO_nano/run.log 2>&1 < /dev/null &
+#   nohup setsid bash run_VGLOvsNLO_nano.sh >> ${ANA_EOS}/ISRweighting/VGLOvsNLO_nano/run.log 2>&1 < /dev/null &
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 source /cvmfs/cms.cern.ch/cmsset_default.sh
-cd /uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src && eval "$(scramv1 runtime -sh)"
+cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../.." && eval "$(scramv1 runtime -sh)"   # <CMSSW>/src
 cd SUSYAnalysis/test/ISRReweight
 MAX_JOBS="${MAX_JOBS:-8}"
-OUT=/eos/uscms/store/user/tmishra/ISRweighting/VGLOvsNLO_nano
+OUT=${ANA_EOS}/ISRweighting/VGLOvsNLO_nano
 mkdir -p ${OUT}/jobs ${OUT}/logs
 declare -A DS=(
   [WG_LO]=/WGToLNuG_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL18NanoAODv9-106X_upgrade2018_realistic_v16_L1v1-v1/NANOAODSIM

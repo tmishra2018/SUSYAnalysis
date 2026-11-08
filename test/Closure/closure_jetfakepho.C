@@ -76,9 +76,9 @@ void closure_jetfakepho(int ichannel, int RunYear, bool preVFP){
 		
 		std::ifstream jetfakefile;
 		if(channelType == 1)
-			jetfakefile.open(Form("/eos/uscms/store/user/tmishra/jetfakepho/txt%d%s/JetFakeRate-transferfactor-DoubleEG-EB.txt",RunYear,whichVFP.c_str()));
+			jetfakefile.open(Form("%s/jetfakepho/txt%d%s/JetFakeRate-transferfactor-DoubleEG-EB.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 		if(channelType == 2)
-			jetfakefile.open(Form("/eos/uscms/store/user/tmishra/jetfakepho/txt%d%s/JetFakeRate-transferfactor-MuonEG-EB.txt",RunYear,whichVFP.c_str()));
+			jetfakefile.open(Form("%s/jetfakepho/txt%d%s/JetFakeRate-transferfactor-MuonEG-EB.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 		
 		std::string paratype;
 		float paravalue;
@@ -125,10 +125,10 @@ void closure_jetfakepho(int ichannel, int RunYear, bool preVFP){
 		TChain *sigtree = new TChain("signalTree");
 		// signal events directly from simulation
 //		if(channelType==1)sigtree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_DYJetsToLL_%d%s.root",RunYear,whichVFP.c_str()));
-		if(channelType==1)sigtree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_WJetsToLNu_%d%s.root",RunYear,whichVFP.c_str()));
+		if(channelType==1)sigtree->Add(Form("%s/egMC/resTree_egsignal_WJetsToLNu_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 //		if(channelType==2)sigtree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_DYJetsToLL_%d%s.root",RunYear,whichVFP.c_str()));
-		if(channelType==2)sigtree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_WJetsToLNu_%d%s.root",RunYear,whichVFP.c_str()));
+		if(channelType==2)sigtree->Add(Form("%s/mgMC/resTree_mgsignal_WJetsToLNu_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 		float crosssection(0);
 		float ntotalevent(0);
@@ -278,8 +278,8 @@ void closure_jetfakepho(int ichannel, int RunYear, bool preVFP){
 		TChain *proxytree = new TChain("jetTree");
 		// jetTree for proxy events
 		// proxy events weighted by fake rate, WJet has major contribution
-		if(channelType==1)proxytree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_WJetsToLNu_%d%s.root",RunYear,whichVFP.c_str()));
-		if(channelType==2)proxytree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_WJetsToLNu_%d%s.root",RunYear,whichVFP.c_str()));
+		if(channelType==1)proxytree->Add(Form("%s/egMC/resTree_egsignal_WJetsToLNu_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+		if(channelType==2)proxytree->Add(Form("%s/mgMC/resTree_mgsignal_WJetsToLNu_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	float proxycrosssection(0);
 	float proxyntotalevent(0);
@@ -430,8 +430,8 @@ void closure_jetfakepho(int ichannel, int RunYear, bool preVFP){
 	//************ Proxy Tree **********************//
 	TChain *raretree = new TChain("jetTree");
 	// rare contribution from DY
-	if(channelType==1)raretree->Add(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_DYJetsToLL_%d%s.root",RunYear,whichVFP.c_str()));
-	if(channelType==2)raretree->Add(Form("/eos/uscms/store/user/tmishra/mgMC/resTree_mgsignal_DYJetsToLL_%d%s.root",RunYear,whichVFP.c_str()));
+	if(channelType==1)raretree->Add(Form("%s/egMC/resTree_egsignal_DYJetsToLL_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(channelType==2)raretree->Add(Form("%s/mgMC/resTree_mgsignal_DYJetsToLL_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	float rarecrosssection(0);
 	float rarentotalevent(0);
@@ -755,8 +755,8 @@ void closure_jetfakepho(int ichannel, int RunYear, bool preVFP){
 	TLine *ratioValue_PhoEt = new TLine(35,p_PhoEt->Integral()/pred_PhoEt->Integral(),200,p_PhoEt->Integral()/pred_PhoEt->Integral());
         ratioValue_PhoEt->SetLineColor(kRed);
         ratioValue_PhoEt->Draw("same");
-	if(channelType==1) 	c_pt->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Closure/closure_jetfakepho_PhotonEt_eg_%d%s.png",RunYear,whichVFP.c_str()));
-	if(channelType==2) 	c_pt->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Closure/closure_jetfakepho_PhotonEt_mg_%d%s.png",RunYear,whichVFP.c_str()));
+	if(channelType==1) 	c_pt->SaveAs(Form("%s/jetfakepho/Closure/closure_jetfakepho_PhotonEt_eg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(channelType==2) 	c_pt->SaveAs(Form("%s/jetfakepho/Closure/closure_jetfakepho_PhotonEt_mg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 // ******** MET ************************ //
 	gStyle->SetOptStat(0);
 	TCanvas *c_met = new TCanvas("MET", "MET",600,600);
@@ -855,8 +855,8 @@ void closure_jetfakepho(int ichannel, int RunYear, bool preVFP){
 	TLine *ratioValue_met = new TLine(0,p_MET->Integral()/pred_MET->Integral(),400,p_MET->Integral()/pred_MET->Integral());
         ratioValue_met->SetLineColor(kRed);
         ratioValue_met->Draw("same");
-	if(channelType==1) 	c_met->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Closure/closure_jetfakepho_MET_eg_%d%s.png",RunYear,whichVFP.c_str()));
-	if(channelType==2) 	c_met->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Closure/closure_jetfakepho_MET_mg_%d%s.png",RunYear,whichVFP.c_str()));
+	if(channelType==1) 	c_met->SaveAs(Form("%s/jetfakepho/Closure/closure_jetfakepho_MET_eg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(channelType==2) 	c_met->SaveAs(Form("%s/jetfakepho/Closure/closure_jetfakepho_MET_mg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 // ******** Mt ************************//
 	gStyle->SetOptStat(0);
@@ -938,8 +938,8 @@ void closure_jetfakepho(int ichannel, int RunYear, bool preVFP){
 	TLine *ratioValue_mt = new TLine(0,p_Mt->Integral()/pred_Mt->Integral(),400,p_Mt->Integral()/pred_Mt->Integral());
         ratioValue_mt->SetLineColor(kRed);
         ratioValue_mt->Draw("same");
-	if(channelType==1)	c_mt->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Closure/closure_jetfakepho_MT_eg_%d%s.png",RunYear,whichVFP.c_str()));
-	if(channelType==2)	c_mt->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Closure/closure_jetfakepho_MT_mg_%d%s.png",RunYear,whichVFP.c_str()));
+	if(channelType==1)	c_mt->SaveAs(Form("%s/jetfakepho/Closure/closure_jetfakepho_MT_eg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(channelType==2)	c_mt->SaveAs(Form("%s/jetfakepho/Closure/closure_jetfakepho_MT_mg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 // ******** HT ************************//
 	gStyle->SetOptStat(0);
@@ -1023,7 +1023,7 @@ void closure_jetfakepho(int ichannel, int RunYear, bool preVFP){
 	TLine *ratioValue_ht = new TLine(0,p_HT->Integral()/pred_HT->Integral(),420,p_HT->Integral()/pred_HT->Integral());
         ratioValue_ht->SetLineColor(kRed);
         ratioValue_ht->Draw("same");
-	if(channelType==1)	c_HT->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Closure/closure_jetfakepho_HT_eg_%d%s.png",RunYear,whichVFP.c_str()));
-	if(channelType==2)	c_HT->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/Closure/closure_jetfakepho_HT_mg_%d%s.png",RunYear,whichVFP.c_str()));
+	if(channelType==1)	c_HT->SaveAs(Form("%s/jetfakepho/Closure/closure_jetfakepho_HT_eg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(channelType==2)	c_HT->SaveAs(Form("%s/jetfakepho/Closure/closure_jetfakepho_HT_mg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 }

@@ -13,6 +13,9 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 from typing import List, Optional, Sequence, Tuple
+import os
+# storage location: set by setup_paths.sh, cmslpc value otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
 
 
 Bin = Tuple[float, float, float]
@@ -110,7 +113,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--dir",
-        default="/eos/uscms/store/user/tmishra/ISRweighting/",
+        default=f"{ANA_EOS}/ISRweighting/",
         help="Directory containing ISRweights_*.txt files",
     )
     args = parser.parse_args()

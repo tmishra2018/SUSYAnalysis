@@ -3,15 +3,16 @@
 # and its merge, then steps 3-4. Step 2 (jet->photon fits) uses data and GJet MC only,
 # so its fake rates are unchanged and it is not rerun.
 #   bash run_ISRMC_genWeight.sh   (MAX_JOBS=N to change parallelism)
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 set -e
 set +u
 source /cvmfs/cms.cern.ch/cmsset_default.sh
-cd /uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src && eval "$(scramv1 runtime -sh)"
+cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../.." && eval "$(scramv1 runtime -sh)"   # <CMSSW>/src
 cd SUSYAnalysis/test/ISRReweight
 unset PYTHONHOME PYTHONPATH
 
 MAX_JOBS="${MAX_JOBS:-7}"
-ISRDIR=/eos/uscms/store/user/tmishra/ISRweighting
+ISRDIR=${ANA_EOS}/ISRweighting
 LOG=${ISRDIR}/logs_ISR/ISRMC_genWeight
 mkdir -p ${LOG}
 

@@ -3,6 +3,8 @@
 import ROOT
 import argparse
 import os
+# storage location: set by setup_paths.sh, cmslpc value otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
 
 ROOT.gStyle.SetOptFit(0)
 ROOT.gROOT.SetBatch(True)
@@ -19,7 +21,7 @@ dataset_str = dataset_map[args.dataset]
 year_str = args.year
 
 # Construct file path
-file_path = f"/eos/uscms/store/user/tmishra/eg_mg_treesData/fitJetFunc_Output_{dataset_str}_{year_str}.root"
+file_path = f"{ANA_EOS}/eg_mg_treesData/fitJetFunc_Output_{dataset_str}_{year_str}.root"
 
 if not os.path.exists(file_path):
     raise FileNotFoundError(f"Input file not found: {file_path}")

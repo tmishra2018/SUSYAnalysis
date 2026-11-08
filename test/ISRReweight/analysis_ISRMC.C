@@ -103,9 +103,9 @@ void analysis_ISRMC(int RunYear, int preVFP,
     TChain* es = new TChain("ggNtuplizer/EventTree");
     char* inputfile = new char[300];
     if (strstr(sampleName, "DYJetsToLL") != NULL or strstr(sampleName, "TTJets") != NULL or strstr(sampleName, "WJetsToLNu") or strstr(sampleName, "ZGToLLG") != NULL )
-        sprintf(inputfile,"/eos/uscms/store/group/lpcsusyphotons/SoftPhoton/Tribeni/%s/%s_%d%s.root",sampleName,sampleName,RunYear,vfpTag.c_str());
+        sprintf(inputfile,"%s/%s/%s_%d%s.root", lpcNtupleDir().c_str(),sampleName,sampleName,RunYear,vfpTag.c_str());
     else
-        sprintf(inputfile,"/eos/uscms/store/user/tmishra/InputFilesMC/%s/%s_%d%s.root",sampleName,sampleName,RunYear,vfpTag.c_str());
+        sprintf(inputfile,"%s/%s/%s_%d%s.root", lpcMCDir().c_str(),sampleName,sampleName,RunYear,vfpTag.c_str());
     es->Add(inputfile);
 
     const unsigned nEvts = es->GetEntries();
@@ -134,7 +134,7 @@ void analysis_ISRMC(int RunYear, int preVFP,
 
     // ---- Log ---------------------------------------------------------------
     std::ofstream log(Form(
-        "/eos/uscms/store/user/tmishra/ISRweighting/logs/resTree_ISR_%s_%s_%d%s.log",
+        "%s/ISRweighting/logs/resTree_ISR_%s_%s_%d%s.log", anaEosDir().c_str(),
         sampleName, channelArg, RunYear, vfpTag.c_str()), std::ios::trunc);
     log << "analysis_ISRMC  sample=" << sample
         << "  channel=" << channel
@@ -152,7 +152,7 @@ void analysis_ISRMC(int RunYear, int preVFP,
 
     // ---- Output file -------------------------------------------------------
     TFile* fOut = TFile::Open(Form(
-        "/eos/uscms/store/user/tmishra/ISRweighting/resTree_ISR_%s_%s_%d%s.root",
+        "%s/ISRweighting/resTree_ISR_%s_%s_%d%s.root", anaEosDir().c_str(),
         sampleName, channelArg, RunYear, vfpTag.c_str()), "RECREATE");
     TTree* Ztree = new TTree("ZTree", Form("ZTree %s", channelArg));
 

@@ -6,6 +6,7 @@
 //   anaEosDir()  : derived trees, fit results, trigger SF files, cards (same sub-folders as /eos/uscms/store/user/tmishra)
 //   anaOutDir()  : SR predictions and plots (former /uscms_data/d3/tmishra/Output)
 //   anaSignalTreeDir() : signal resTrees and signalTrees (former /uscms/home/tmishra/nobackup/signal_trees)
+//   anaWorkDir() : other work-area outputs, e.g. Background/ trees (former /uscms_data/d3/tmishra)
 // Each value comes from an environment variable (set by setup_paths.sh); if it is not set, the cmslpc location is used.
 #include <cstdlib>
 #include <string>
@@ -37,5 +38,6 @@ inline std::string lpcMCDir()    { return anaPathFromEnv("LPC_MC",     "/eos/usc
 inline std::string anaEosDir()   { return anaPathFromEnv("ANA_EOS",    "/eos/uscms/store/user/tmishra"); }
 inline std::string anaOutDir()   { return anaPathFromEnv("ANA_OUT",    "/uscms_data/d3/tmishra/Output"); }
 inline std::string anaSignalTreeDir(){ return anaPathFromEnv("ANA_SIGTREES", "/uscms/home/tmishra/nobackup/signal_trees"); }
+inline std::string anaWorkDir()  { return anaPathFromEnv("ANA_WORK",   "/uscms_data/d3/tmishra"); }
 
 #endif

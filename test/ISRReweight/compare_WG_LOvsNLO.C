@@ -100,7 +100,7 @@ static double LOtoNLOFactor(int ch, float isrPt){
 static std::vector<double> readISRWeights(const std::string& era, int ch){
 	std::vector<double> w;
 	double norm = 1;
-	std::ifstream in(Form("/eos/uscms/store/user/tmishra/ISRweighting/ISRweights_%s_%s.txt", era.c_str(), ch == 0 ? "egamma" : "mgamma"));
+	std::ifstream in(Form("%s/ISRweighting/ISRweights_%s_%s.txt", anaEosDir().c_str(), era.c_str(), ch == 0 ? "egamma" : "mgamma"));
 	std::string line;
 	while(std::getline(in, line)){
 		if(line.rfind("# normalization", 0) == 0){ std::istringstream s(line.substr(15)); s >> norm; continue; }
@@ -169,7 +169,7 @@ void compare_WG_LOvsNLO(int RunYear, bool preVFP, const char* sample, long long 
 		std::string line;
 		while(std::getline(in, line)) if(!line.empty()) es->Add(line.c_str());
 	}
-	else es->Add(Form("/eos/uscms/store/user/tmishra/InputFilesMC/%s/%s_%d%s.root", sample, sample, RunYear, vfp.c_str()));
+	else es->Add(Form("%s/%s/%s_%d%s.root", lpcMCDir().c_str(), sample, sample, RunYear, vfp.c_str()));
 	const long long nEvts = es->GetEntries();
 	if(nEvts == 0){ std::cerr << "no input events" << std::endl; exit(1); }
 	if(last < 0 || last > nEvts) last = nEvts;

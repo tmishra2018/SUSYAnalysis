@@ -63,8 +63,8 @@ void plotFit(int RunYear, int preVFP, int ichannel){
 	p_frac_0  = new TH1F("p_frac_0","a_{V#gamma}",50,1.,1.5);
 
 	std::ifstream vgammascalefile;
-	if(ichannel == 1) vgammascalefile.open(Form("/eos/uscms/store/user/tmishra/VGamma/VGamma_scalefactor_eg_%d%s.txt",RunYear,whichVFP.c_str()));
-        if(ichannel == 2) vgammascalefile.open(Form("/eos/uscms/store/user/tmishra/VGamma/VGamma_scalefactor_mg_%d%s.txt",RunYear,whichVFP.c_str()));
+	if(ichannel == 1) vgammascalefile.open(Form("%s/VGamma/VGamma_scalefactor_eg_%d%s.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        if(ichannel == 2) vgammascalefile.open(Form("%s/VGamma/VGamma_scalefactor_mg_%d%s.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	float fakescale, vgammascale, fakescaleerror, vgammascaleerror;
 	float leplow, lephigh;
 
@@ -155,14 +155,14 @@ void plotFit(int RunYear, int preVFP, int ichannel){
 	gStyle->SetLegendBorderSize(0);
 	gStyle->SetLegendFillColor(0);
 	leg->Draw("same");
-	if(ichannel == 1)  can->SaveAs(Form("/eos/uscms/store/user/tmishra/VGamma/scale_ptDependence_eg_%d%s.png",RunYear,whichVFP.c_str()));
-	if(ichannel == 2)  can->SaveAs(Form("/eos/uscms/store/user/tmishra/VGamma/scale_ptDependence_mg_%d%s.png",RunYear,whichVFP.c_str()));	
+	if(ichannel == 1)  can->SaveAs(Form("%s/VGamma/scale_ptDependence_eg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(ichannel == 2)  can->SaveAs(Form("%s/VGamma/scale_ptDependence_mg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));	
 
 	TCanvas *canscale = new TCanvas("canscale","",600,600);
 	canscale->cd();
 	p_frac_0->Draw();	
-	if(ichannel == 1)  canscale->SaveAs(Form("/eos/uscms/store/user/tmishra/VGamma/VGammaScale_eg_%d%s.png",RunYear,whichVFP.c_str()));
-	if(ichannel == 2)  canscale->SaveAs(Form("/eos/uscms/store/user/tmishra/VGamma/VGammaScale_mg_%d%s.png",RunYear,whichVFP.c_str()));	
+	if(ichannel == 1)  canscale->SaveAs(Form("%s/VGamma/VGammaScale_eg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(ichannel == 2)  canscale->SaveAs(Form("%s/VGamma/VGammaScale_mg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str()));	
 }
 int main(int argc, char** argv)
 {

@@ -64,8 +64,8 @@ void plotGauss(int RunYear, int preVFP, int isQCD, int ichannel){
 	gStyle->SetOptStat(0);
 	gROOT->SetBatch(kTRUE);
 	std::ifstream vgammascalefile;
-	if(ichannel == 1) vgammascalefile.open(Form("/eos/uscms/store/user/tmishra/VGamma/VGamma_scalefactor_eg_%d%s.txt",RunYear,whichVFP.c_str()));
-	if(ichannel == 2) vgammascalefile.open(Form("/eos/uscms/store/user/tmishra/VGamma/VGamma_scalefactor_mg_%d%s.txt",RunYear,whichVFP.c_str()));
+	if(ichannel == 1) vgammascalefile.open(Form("%s/VGamma/VGamma_scalefactor_eg_%d%s.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	if(ichannel == 2) vgammascalefile.open(Form("%s/VGamma/VGamma_scalefactor_mg_%d%s.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	float fakescale, vgammascale, fakescaleerror, vgammascaleerror;
 	float leplow, lephigh;
 	
@@ -202,11 +202,11 @@ void plotGauss(int RunYear, int preVFP, int isQCD, int ichannel){
         else if(RunYear==2018)                  CMS_lumi(canscale, 4,ichannel, 11);
 
 	if(isQCD==1){
-		if(ichannel == 1) canscale->SaveAs(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/QCDScale_eg_%d%s.png",RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));	
-		if(ichannel == 2) canscale->SaveAs(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/QCDScale_mg_%d%s.png",RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));	}
+		if(ichannel == 1) canscale->SaveAs(Form("%s/VGamma/%d%s/QCDScale_eg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));	
+		if(ichannel == 2) canscale->SaveAs(Form("%s/VGamma/%d%s/QCDScale_mg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));	}
 	else{
-		if(ichannel == 1) canscale->SaveAs(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/VGammaScale_eg_%d%s.png",RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));			
-		if(ichannel == 2) canscale->SaveAs(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/VGammaScale_mg_%d%s.png",RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));}
+		if(ichannel == 1) canscale->SaveAs(Form("%s/VGamma/%d%s/VGammaScale_eg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));			
+		if(ichannel == 2) canscale->SaveAs(Form("%s/VGamma/%d%s/VGammaScale_mg_%d%s.png", anaEosDir().c_str(),RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));}
 
 }
 int main(int argc, char** argv)

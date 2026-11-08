@@ -54,8 +54,8 @@ void analysis_sig(){
 	//************ Signal Tree **********************//
 	TChain *sigtree = new TChain("signalTree");
 	// signatree from data
-                if(channelType==1)sigtree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
-                if(channelType==2)sigtree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+                if(channelType==1)sigtree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+                if(channelType==2)sigtree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	float phoEt(0);
 	float phoEta(0);
@@ -188,7 +188,7 @@ void analysis_sig(){
         delete p_HT_vs_METslice;
 
 	std::ostringstream outputname;
-	outputname << "/uscms_data/d3/tmishra/Background/";
+	outputname << anaWorkDir() << "/Background/";
 	switch(anatype){
 		case 0: outputname << "controlTree_";break;
 		case 1: outputname << "bkgTree_";break;	

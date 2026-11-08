@@ -17,7 +17,7 @@ void analysis_rareBkg(){
   int channelType = ichannel; // eg = 1; mg =2;
 	//*********** histo list **********************//
 	std::ostringstream outputname;
-	outputname << "/uscms_data/d3/tmishra/Background/";
+	outputname << anaWorkDir() << "/Background/";
 	switch(anatype){
 		case 0: outputname << "controlTree_";break;
 		case 1: outputname << "bkgTree_";break;	
@@ -117,13 +117,13 @@ void analysis_rareBkg(){
 	// background from directly simulations, mctree
   	TChain *mctree = new TChain(chainname.str().c_str(), chainname.str().c_str());
 
-		mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_TTGJets_%d%s.root",RunYear,whichVFP.c_str()));
-  		mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_WWG_%d%s.root",RunYear,whichVFP.c_str()));
-  		mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_WZG_%d%s.root",RunYear,whichVFP.c_str()));
-  		mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_WW_%d%s.root",RunYear,whichVFP.c_str()));
-  		mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_WZ_%d%s.root",RunYear,whichVFP.c_str()));
-  		mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_ZZ_%d%s.root",RunYear,whichVFP.c_str()));
-  		mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_TTJets_%d%s.root",RunYear,whichVFP.c_str()));
+		mctree->Add(Form("%s/VGamma/resTree_VGamma_TTGJets_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+  		mctree->Add(Form("%s/VGamma/resTree_VGamma_WWG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+  		mctree->Add(Form("%s/VGamma/resTree_VGamma_WZG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+  		mctree->Add(Form("%s/VGamma/resTree_VGamma_WW_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+  		mctree->Add(Form("%s/VGamma/resTree_VGamma_WZ_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+  		mctree->Add(Form("%s/VGamma/resTree_VGamma_ZZ_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+  		mctree->Add(Form("%s/VGamma/resTree_VGamma_TTJets_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	float crosssection(0);
 	float ntotalevent(0);
 	float PUweight(1);

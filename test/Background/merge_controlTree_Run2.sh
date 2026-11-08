@@ -1,6 +1,7 @@
 #!/bin/bash
+ANA_WORK=${ANA_WORK:-/uscms_data/d3/tmishra}   # set by setup_paths.sh
 
-OUTDIR=/uscms_data/d3/tmishra/Background
+OUTDIR=${ANA_WORK}/Background
 
 years=("2016preVFP" "2016postVFP" "2017" "2018")
 channels=("egamma" "mg")

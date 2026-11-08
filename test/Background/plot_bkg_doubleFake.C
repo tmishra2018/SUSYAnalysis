@@ -66,42 +66,42 @@ void plot_bkg_doubleFake(int channel,int RunYear,bool preVFP){//main
 
 	if(channel == 1){
 		if(plottype == 1){
-			signame << "/uscms_data/d3/tmishra/Background/bkgTree_egamma_signal_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			elename << "/uscms_data/d3/tmishra/Background/bkgTree_egamma_eleBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			jetname << "/uscms_data/d3/tmishra/Background/bkgTree_egamma_jetbkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			qcdname << "/uscms_data/d3/tmishra/Background/bkgTree_egamma_qcd_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			VGname  << "/uscms_data/d3/tmishra/Background/bkgTree_egamma_VGBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			rarename<< "/uscms_data/d3/tmishra/Background/bkgTree_egamma_rareBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			dfname <<  "/uscms_data/d3/tmishra/Background/bkgTree_egamma_doubleFake_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			signame << anaWorkDir() << "/Background/bkgTree_egamma_signal_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			elename << anaWorkDir() << "/Background/bkgTree_egamma_eleBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			jetname << anaWorkDir() << "/Background/bkgTree_egamma_jetbkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			qcdname << anaWorkDir() << "/Background/bkgTree_egamma_qcd_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			VGname  << anaWorkDir() << "/Background/bkgTree_egamma_VGBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			rarename<< anaWorkDir() << "/Background/bkgTree_egamma_rareBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			dfname << anaWorkDir() << "/Background/bkgTree_egamma_doubleFake_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
 		}
 		else if(plottype == 2){
-			signame << "/uscms_data/d3/tmishra/Background/validTree_egamma_signal_" << RunYear<<whichVFP <<".root";
-			elename << "/uscms_data/d3/tmishra/Background/validTree_egamma_eleBkg_" << RunYear<<whichVFP <<".root";
-			jetname << "/uscms_data/d3/tmishra/Background/validTree_egamma_jetbkg_" << RunYear<<whichVFP <<".root";
-			qcdname << "/uscms_data/d3/tmishra/Background/validTree_egamma_qcd_" << RunYear<<whichVFP <<".root";
-			VGname  << "/uscms_data/d3/tmishra/Background/validTree_egamma_VGBkg_" << RunYear<<whichVFP <<".root";
-			rarename << "/uscms_data/d3/tmishra/Background/validTree_egamma_rareBkg_" << RunYear<<whichVFP <<".root";
-			dfname << "/uscms_data/d3/tmishra/Background/validTree_egamma_doubleFake_" << RunYear<<whichVFP <<".root";
+			signame << anaWorkDir() << "/Background/validTree_egamma_signal_" << RunYear<<whichVFP <<".root";
+			elename << anaWorkDir() << "/Background/validTree_egamma_eleBkg_" << RunYear<<whichVFP <<".root";
+			jetname << anaWorkDir() << "/Background/validTree_egamma_jetbkg_" << RunYear<<whichVFP <<".root";
+			qcdname << anaWorkDir() << "/Background/validTree_egamma_qcd_" << RunYear<<whichVFP <<".root";
+			VGname  << anaWorkDir() << "/Background/validTree_egamma_VGBkg_" << RunYear<<whichVFP <<".root";
+			rarename << anaWorkDir() << "/Background/validTree_egamma_rareBkg_" << RunYear<<whichVFP <<".root";
+			dfname << anaWorkDir() << "/Background/validTree_egamma_doubleFake_" << RunYear<<whichVFP <<".root";
 		}
 	}
 	else if(channel == 2){
 		if(plottype == 1){
-			signame << "/uscms_data/d3/tmishra/Background/bkgTree_mg_signal_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			elename << "/uscms_data/d3/tmishra/Background/bkgTree_mg_eleBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			jetname << "/uscms_data/d3/tmishra/Background/bkgTree_mg_jetbkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			qcdname << "/uscms_data/d3/tmishra/Background/bkgTree_mg_qcd_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			VGname  << "/uscms_data/d3/tmishra/Background/bkgTree_mg_VGBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			rarename << "/uscms_data/d3/tmishra/Background/bkgTree_mg_rareBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
-			dfname << "/uscms_data/d3/tmishra/Background/bkgTree_mg_doubleFake_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			signame << anaWorkDir() << "/Background/bkgTree_mg_signal_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			elename << anaWorkDir() << "/Background/bkgTree_mg_eleBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			jetname << anaWorkDir() << "/Background/bkgTree_mg_jetbkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			qcdname << anaWorkDir() << "/Background/bkgTree_mg_qcd_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			VGname  << anaWorkDir() << "/Background/bkgTree_mg_VGBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			rarename << anaWorkDir() << "/Background/bkgTree_mg_rareBkg_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
+			dfname << anaWorkDir() << "/Background/bkgTree_mg_doubleFake_met"<< lowMET<<"_"<<highMET<<"_pt0_1000_" << RunYear<<whichVFP <<".root";
 		}
 		else if(plottype == 2){
-			signame << "/uscms_data/d3/tmishra/Background/validTree_mg_signal_" << RunYear<<whichVFP <<".root";
-			elename << "/uscms_data/d3/tmishra/Background/validTree_mg_eleBkg_" << RunYear<<whichVFP <<".root";
-			jetname << "/uscms_data/d3/tmishra/Background/validTree_mg_jetbkg_" << RunYear<<whichVFP <<".root";
-			qcdname << "/uscms_data/d3/tmishra/Background/validTree_mg_qcd_" << RunYear<<whichVFP <<".root";
-			VGname  << "/uscms_data/d3/tmishra/Background/validTree_mg_VGBkg_" << RunYear<<whichVFP <<".root";
-			rarename << "/uscms_data/d3/tmishra/Background/validTree_mg_rareBkg_" << RunYear<<whichVFP <<".root";
-			dfname << "/uscms_data/d3/tmishra/Background/validTree_mg_doubleFake_" << RunYear<<whichVFP <<".root";
+			signame << anaWorkDir() << "/Background/validTree_mg_signal_" << RunYear<<whichVFP <<".root";
+			elename << anaWorkDir() << "/Background/validTree_mg_eleBkg_" << RunYear<<whichVFP <<".root";
+			jetname << anaWorkDir() << "/Background/validTree_mg_jetbkg_" << RunYear<<whichVFP <<".root";
+			qcdname << anaWorkDir() << "/Background/validTree_mg_qcd_" << RunYear<<whichVFP <<".root";
+			VGname  << anaWorkDir() << "/Background/validTree_mg_VGBkg_" << RunYear<<whichVFP <<".root";
+			rarename << anaWorkDir() << "/Background/validTree_mg_rareBkg_" << RunYear<<whichVFP <<".root";
+			dfname << anaWorkDir() << "/Background/validTree_mg_doubleFake_" << RunYear<<whichVFP <<".root";
 		}
 	}
 
@@ -291,108 +291,108 @@ void plot_bkg_doubleFake(int channel,int RunYear,bool preVFP){//main
 	if(doTT){
 	   if(channel == 1){
 		if(plottype == 1){
-			nJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_nJet_TT_" << RunYear<<whichVFP <<".png";
-			nBJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_nBJet_TT_" << RunYear<<whichVFP <<".png";
-			dPhiplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_dPhi_TT_" << RunYear<<whichVFP <<".png";
-			etplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_pt_TT_" << RunYear<<whichVFP <<".png";
-			ptplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_leppt_TT_" << RunYear<<whichVFP <<".png";		
-			metplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_met_TT_" << RunYear<<whichVFP <<".png";
-			methtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_metht_TT_" << RunYear<<whichVFP <<".png";
-			htmetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_htmet_TT_" << RunYear<<whichVFP <<".png";
-			mtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_mt_TT_" << RunYear<<whichVFP <<".png";
-			htplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_ht_TT_" << RunYear<<whichVFP <<".png";	
+			nJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_nJet_TT_" << RunYear<<whichVFP <<".png";
+			nBJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_nBJet_TT_" << RunYear<<whichVFP <<".png";
+			dPhiplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_dPhi_TT_" << RunYear<<whichVFP <<".png";
+			etplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_pt_TT_" << RunYear<<whichVFP <<".png";
+			ptplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_leppt_TT_" << RunYear<<whichVFP <<".png";		
+			metplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_met_TT_" << RunYear<<whichVFP <<".png";
+			methtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_metht_TT_" << RunYear<<whichVFP <<".png";
+			htmetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_htmet_TT_" << RunYear<<whichVFP <<".png";
+			mtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_mt_TT_" << RunYear<<whichVFP <<".png";
+			htplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_ht_TT_" << RunYear<<whichVFP <<".png";	
 		}
 		else if(plottype == 2){
-			nJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_nJet_TT_" << RunYear<<whichVFP <<".png";
-			nBJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_nBJet_TT_" << RunYear<<whichVFP <<".png";
-			dPhiplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_dPhi_TT_" << RunYear<<whichVFP <<".png";
-			etplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_pt_TT_" << RunYear<<whichVFP <<".png";
-			ptplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_leppt_TT_" << RunYear<<whichVFP <<".png";		
-			metplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_met_TT_" << RunYear<<whichVFP <<".png";
-			methtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_metht_TT_" << RunYear<<whichVFP <<".png";
-			htmetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_htmet_TT_" << RunYear<<whichVFP <<".png";
-			mtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_mt_TT_" << RunYear<<whichVFP <<".png";
-			htplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_ht_TT_" << RunYear<<whichVFP <<".png";	
+			nJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_nJet_TT_" << RunYear<<whichVFP <<".png";
+			nBJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_nBJet_TT_" << RunYear<<whichVFP <<".png";
+			dPhiplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_dPhi_TT_" << RunYear<<whichVFP <<".png";
+			etplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_pt_TT_" << RunYear<<whichVFP <<".png";
+			ptplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_leppt_TT_" << RunYear<<whichVFP <<".png";		
+			metplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_met_TT_" << RunYear<<whichVFP <<".png";
+			methtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_metht_TT_" << RunYear<<whichVFP <<".png";
+			htmetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_htmet_TT_" << RunYear<<whichVFP <<".png";
+			mtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_mt_TT_" << RunYear<<whichVFP <<".png";
+			htplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_ht_TT_" << RunYear<<whichVFP <<".png";	
 		}
 	   }
 	   else if(channel == 2){
 		if(plottype == 1){
-			nJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_nJet_TT_" << RunYear<<whichVFP <<".png";
-			nBJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_nBJet_TT_" << RunYear<<whichVFP <<".png";
-			dPhiplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_dPhi_TT_" << RunYear<<whichVFP <<".png";
-			etplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_pt_TT_" << RunYear<<whichVFP <<".png";
-			ptplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_leppt_TT_" << RunYear<<whichVFP <<".png";		
-			metplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_met_TT_" << RunYear<<whichVFP <<".png";
-			methtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_metht_TT_" << RunYear<<whichVFP <<".png";
-			htmetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_htmet_TT_" << RunYear<<whichVFP <<".png";
-			mtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_mt_TT_" << RunYear<<whichVFP <<".png";
-			htplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_ht_TT_" << RunYear<<whichVFP <<".png";	
+			nJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_nJet_TT_" << RunYear<<whichVFP <<".png";
+			nBJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_nBJet_TT_" << RunYear<<whichVFP <<".png";
+			dPhiplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_dPhi_TT_" << RunYear<<whichVFP <<".png";
+			etplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_pt_TT_" << RunYear<<whichVFP <<".png";
+			ptplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_leppt_TT_" << RunYear<<whichVFP <<".png";		
+			metplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_met_TT_" << RunYear<<whichVFP <<".png";
+			methtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_metht_TT_" << RunYear<<whichVFP <<".png";
+			htmetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_htmet_TT_" << RunYear<<whichVFP <<".png";
+			mtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_mt_TT_" << RunYear<<whichVFP <<".png";
+			htplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_ht_TT_" << RunYear<<whichVFP <<".png";	
 		}
 		else if(plottype == 2){
-			nJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_nJet_TT_" << RunYear<<whichVFP <<".png";
-			nBJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_nBJet_TT_" << RunYear<<whichVFP <<".png";
-			dPhiplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_dPhi_TT_" << RunYear<<whichVFP <<".png";
-			etplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_pt_TT_" << RunYear<<whichVFP <<".png";
-			ptplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_leppt_TT_" << RunYear<<whichVFP <<".png";		
-			metplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_met_TT_" << RunYear<<whichVFP <<".png";
-			methtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_metht_TT_" << RunYear<<whichVFP <<".png";
-			htmetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_htmet_TT_" << RunYear<<whichVFP <<".png";
-			mtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_mt_TT_" << RunYear<<whichVFP <<".png";
-			htplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_ht_TT_" << RunYear<<whichVFP <<".png";	
+			nJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_nJet_TT_" << RunYear<<whichVFP <<".png";
+			nBJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_nBJet_TT_" << RunYear<<whichVFP <<".png";
+			dPhiplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_dPhi_TT_" << RunYear<<whichVFP <<".png";
+			etplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_pt_TT_" << RunYear<<whichVFP <<".png";
+			ptplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_leppt_TT_" << RunYear<<whichVFP <<".png";		
+			metplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_met_TT_" << RunYear<<whichVFP <<".png";
+			methtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_metht_TT_" << RunYear<<whichVFP <<".png";
+			htmetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_htmet_TT_" << RunYear<<whichVFP <<".png";
+			mtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_mt_TT_" << RunYear<<whichVFP <<".png";
+			htplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_ht_TT_" << RunYear<<whichVFP <<".png";	
 		}
 	   }
 	}
 	else{
 	   if(channel == 1){
 		if(plottype == 1){
-			nJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_nJet_" << RunYear<<whichVFP <<".png";
-			nBJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_nBJet_" << RunYear<<whichVFP <<".png";
-			dPhiplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_dPhi_" << RunYear<<whichVFP <<".png";
-			etplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_pt_" << RunYear<<whichVFP <<".png";
-			ptplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_leppt_" << RunYear<<whichVFP <<".png";		
-			metplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_met_" << RunYear<<whichVFP <<".png";
-			methtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_metht_" << RunYear<<whichVFP <<".png";
-			htmetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_htmet_" << RunYear<<whichVFP <<".png";
-			mtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_mt_" << RunYear<<whichVFP <<".png";
-			htplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_ht_" << RunYear<<whichVFP <<".png";	
+			nJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_nJet_" << RunYear<<whichVFP <<".png";
+			nBJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_nBJet_" << RunYear<<whichVFP <<".png";
+			dPhiplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_dPhi_" << RunYear<<whichVFP <<".png";
+			etplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_pt_" << RunYear<<whichVFP <<".png";
+			ptplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_leppt_" << RunYear<<whichVFP <<".png";		
+			metplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_met_" << RunYear<<whichVFP <<".png";
+			methtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_metht_" << RunYear<<whichVFP <<".png";
+			htmetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_htmet_" << RunYear<<whichVFP <<".png";
+			mtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_mt_" << RunYear<<whichVFP <<".png";
+			htplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_egamma_ht_" << RunYear<<whichVFP <<".png";	
 		}
 		else if(plottype == 2){
-			nJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_nJet_" << RunYear<<whichVFP <<".png";
-			nBJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_nBJet_" << RunYear<<whichVFP <<".png";
-			dPhiplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_dPhi_" << RunYear<<whichVFP <<".png";
-			etplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_pt_" << RunYear<<whichVFP <<".png";
-			ptplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_leppt_" << RunYear<<whichVFP <<".png";		
-			metplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_met_" << RunYear<<whichVFP <<".png";
-			methtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_metht_" << RunYear<<whichVFP <<".png";
-			htmetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_htmet_" << RunYear<<whichVFP <<".png";
-			mtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_mt_" << RunYear<<whichVFP <<".png";
-			htplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_ht_" << RunYear<<whichVFP <<".png";	
+			nJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_nJet_" << RunYear<<whichVFP <<".png";
+			nBJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_nBJet_" << RunYear<<whichVFP <<".png";
+			dPhiplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_dPhi_" << RunYear<<whichVFP <<".png";
+			etplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_pt_" << RunYear<<whichVFP <<".png";
+			ptplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_leppt_" << RunYear<<whichVFP <<".png";		
+			metplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_met_" << RunYear<<whichVFP <<".png";
+			methtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_metht_" << RunYear<<whichVFP <<".png";
+			htmetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_htmet_" << RunYear<<whichVFP <<".png";
+			mtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_mt_" << RunYear<<whichVFP <<".png";
+			htplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_egamma_ht_" << RunYear<<whichVFP <<".png";	
 		}
 	   }
 	   else if(channel == 2){
 		if(plottype == 1){
-			nJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_nJet_" << RunYear<<whichVFP <<".png";
-			nBJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_nBJet_" << RunYear<<whichVFP <<".png";
-			dPhiplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_dPhi_" << RunYear<<whichVFP <<".png";
-			etplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_pt_" << RunYear<<whichVFP <<".png";
-			ptplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_leppt_" << RunYear<<whichVFP <<".png";		
-			metplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_met_" << RunYear<<whichVFP <<".png";
-			methtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_metht_" << RunYear<<whichVFP <<".png";
-			htmetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_htmet_" << RunYear<<whichVFP <<".png";
-			mtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_mt_" << RunYear<<whichVFP <<".png";
-			htplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_ht_" << RunYear<<whichVFP <<".png";	
+			nJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_nJet_" << RunYear<<whichVFP <<".png";
+			nBJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_nBJet_" << RunYear<<whichVFP <<".png";
+			dPhiplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_dPhi_" << RunYear<<whichVFP <<".png";
+			etplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_pt_" << RunYear<<whichVFP <<".png";
+			ptplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_leppt_" << RunYear<<whichVFP <<".png";		
+			metplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_met_" << RunYear<<whichVFP <<".png";
+			methtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_metht_" << RunYear<<whichVFP <<".png";
+			htmetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_htmet_" << RunYear<<whichVFP <<".png";
+			mtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_mt_" << RunYear<<whichVFP <<".png";
+			htplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"BKG_mg_ht_" << RunYear<<whichVFP <<".png";	
 		}
 		else if(plottype == 2){
-			nJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_nJet_" << RunYear<<whichVFP <<".png";
-			nBJetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_nBJet_" << RunYear<<whichVFP <<".png";
-			dPhiplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_dPhi_" << RunYear<<whichVFP <<".png";
-			etplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_pt_" << RunYear<<whichVFP <<".png";
-			ptplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_leppt_" << RunYear<<whichVFP <<".png";	
-			metplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_met_" << RunYear<<whichVFP <<".png";
-			methtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_metht_" << RunYear<<whichVFP <<".png";
-			htmetplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_htmet_" << RunYear<<whichVFP <<".png";
-			mtplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_mt_" << RunYear<<whichVFP <<".png";
-			htplot << "/uscms_data/d3/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_ht_" << RunYear<<whichVFP <<".png";	
+			nJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_nJet_" << RunYear<<whichVFP <<".png";
+			nBJetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_nBJet_" << RunYear<<whichVFP <<".png";
+			dPhiplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_dPhi_" << RunYear<<whichVFP <<".png";
+			etplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_pt_" << RunYear<<whichVFP <<".png";
+			ptplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_leppt_" << RunYear<<whichVFP <<".png";	
+			metplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_met_" << RunYear<<whichVFP <<".png";
+			methtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_metht_" << RunYear<<whichVFP <<".png";
+			htmetplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_htmet_" << RunYear<<whichVFP <<".png";
+			mtplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_mt_" << RunYear<<whichVFP <<".png";
+			htplot << anaWorkDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"VALID_mg_ht_" << RunYear<<whichVFP <<".png";	
 		}
 	   }
 	}

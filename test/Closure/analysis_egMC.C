@@ -40,7 +40,7 @@ void analysis_egMC(int RunYear, bool preVFP, const char *Sample){//main
   if(RunYear==2017 or  RunYear == 2018) whichVFP = "";
 
   ofstream logfile;
-  logfile.open(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_%s_%d%s_.log",Sample,RunYear,whichVFP.c_str())); 
+  logfile.open(Form("%s/egMC/resTree_egsignal_%s_%d%s_.log", anaEosDir().c_str(),Sample,RunYear,whichVFP.c_str())); 
 
   logfile << "analysis_eg()" << std::endl;
   logfile << "medium eleID+miniIso" << std::endl;
@@ -56,9 +56,9 @@ void analysis_egMC(int RunYear, bool preVFP, const char *Sample){//main
   char* inputfile = new char[300];
 
   if (strstr(Sample, "DYJetsToLL") != NULL or strstr(Sample, "TTJets") != NULL)
-        sprintf(inputfile,"/eos/uscms/store/group/lpcsusyphotons/SoftPhoton/Tribeni/%s/%s_%d%s.root",Sample,Sample,RunYear,whichVFP.c_str());
+        sprintf(inputfile,"%s/%s/%s_%d%s.root", lpcNtupleDir().c_str(),Sample,Sample,RunYear,whichVFP.c_str());
   else
-        sprintf(inputfile,"/eos/uscms/store/user/tmishra/InputFilesMC/%s/%s_%d%s.root",Sample,Sample,RunYear,whichVFP.c_str());
+        sprintf(inputfile,"%s/%s/%s_%d%s.root", lpcMCDir().c_str(),Sample,Sample,RunYear,whichVFP.c_str());
   es->Add(inputfile);
 
   const unsigned nEvts = es->GetEntries(); 
@@ -67,7 +67,7 @@ void analysis_egMC(int RunYear, bool preVFP, const char *Sample){//main
 
   int nTotal(0),npassHLT(0), npassPho(0), npassLep(0), npassdR(0), npassZ(0), npassMETFilter(0);
 
-  TFile* outputfile = new TFile(Form("/eos/uscms/store/user/tmishra/egMC/resTree_egsignal_%s_%d%s.root",Sample,RunYear,whichVFP.c_str()),"RECREATE");
+  TFile* outputfile = new TFile(Form("%s/egMC/resTree_egsignal_%s_%d%s.root", anaEosDir().c_str(),Sample,RunYear,whichVFP.c_str()),"RECREATE");
   outputfile->cd();
   
   int mcType;

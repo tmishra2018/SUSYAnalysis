@@ -15,6 +15,8 @@ import argparse
 import datetime
 import re
 from glob import glob
+# storage location: set by setup_paths.sh, cmslpc value otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
 
 # Valid range suffixes -> which folder "family" they belong to.
 PT_RANGES = ["pT30-50", "pT50-80", "pT-gt80"]
@@ -55,7 +57,7 @@ else:
     raise ValueError(f"Unrecognized --Range value: {Range}")
 
 folder = f"{Type}Result{Year}" + (f"_{Range}" if Range else "")
-input_dir = f"/eos/uscms/store/user/tmishra/elefakepho/{folder}/"
+input_dir = f"{ANA_EOS}/elefakepho/{folder}/"
 out_dir = f"{folder}_tmp"
 if not os.path.isdir(input_dir):
     sys.exit(f"No input folder {input_dir}")

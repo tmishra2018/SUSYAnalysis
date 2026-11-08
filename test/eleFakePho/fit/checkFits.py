@@ -14,8 +14,10 @@ import os
 import sys
 import argparse
 import datetime
+# storage location: set by setup_paths.sh, cmslpc value otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
 
-EOS = "/eos/uscms/store/user/tmishra/elefakepho"
+EOS = f"{ANA_EOS}/elefakepho"
 FITFUNC = {1: "Bw-ker", 2: "DY-ker", 3: "Bw-expo"}
 BINTYPE = {0: "pt", 1: "eta", 2: "vtx", 3: "ht"}
 FITTYPE = {0: "den", 1: "num"}

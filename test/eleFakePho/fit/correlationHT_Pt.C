@@ -16,6 +16,7 @@
 // Or interactively:
 //   root -l 'correlationHT_Pt.C(2018,"")'
 
+#include "../../../include/analysis_paths.h"
 #include <string>
 #include <iostream>
 #include <fstream>

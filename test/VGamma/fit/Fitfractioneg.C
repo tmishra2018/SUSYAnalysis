@@ -83,15 +83,15 @@ int Fitfractioneg(int ih,int metlow, int methigh, int leplow, int lephigh, int i
 	// output: one line per toy (ih); toy 0 is the nominal fit. VG_MINOS_ONLY=1 reruns only the nominal fit for
 	// the <output>_minos.txt file below, without appending to the toy file.
 	std::string outname = fullRange
-		? Form("/eos/uscms/store/user/tmishra/VGamma/VGamma_scalefactor_eg_%d%s%s.txt",RunYear,whichVFP.c_str(),htTag.c_str())
-		: Form("/eos/uscms/store/user/tmishra/VGamma/VGamma_scalefactor_eg_%d%s_MET%d-%d_lep%d-%d%s.txt",RunYear,whichVFP.c_str(), metlow, methigh, leplow, lephigh, htTag.c_str());
+		? Form("%s/VGamma/VGamma_scalefactor_eg_%d%s%s.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str(),htTag.c_str())
+		: Form("%s/VGamma/VGamma_scalefactor_eg_%d%s_MET%d-%d_lep%d-%d%s.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str(), metlow, methigh, leplow, lephigh, htTag.c_str());
 	bool minosOnly = (getenv("VG_MINOS_ONLY") != nullptr);
 	ofstream myfile;
 	if(!minosOnly) myfile.open(outname, std::ios_base::app | std::ios_base::out);
 	
 	// data in the control region test/Background/*.C
 
-	TString filepath = "/uscms_data/d3/tmishra/Background/";
+	TString filepath = anaWorkDir() + "/Background/";
 	std::ostringstream filename;
 	filename.str("");
 	filename << filepath << "controlTree_egamma_signal_" << "met" << metlow << "_" << methigh << "_pt" << leplow << "_" << lephigh << htTag << "_" << RunYear << whichVFP <<".root";
@@ -249,7 +249,7 @@ int Fitfractioneg(int ih,int metlow, int methigh, int leplow, int lephigh, int i
   	frame->Draw();
 	std::ostringstream figurename;
   	figurename.str("");
-  	figurename << "/eos/uscms/store/user/tmishra/VGamma/"<< RunYear << whichVFP << "/fit_dPhi_eg_met" << metlow << "_" << methigh << "_pt" <<  leplow << "_" << lephigh <<  "_iso" << isocut << htTag << ".png";
+  	figurename << anaEosDir() << "/VGamma/"<< RunYear << whichVFP << "/fit_dPhi_eg_met" << metlow << "_" << methigh << "_pt" <<  leplow << "_" << lephigh <<  "_iso" << isocut << htTag << ".png";
   	//can->SaveAs(figurename.str().c_str());
 
 	TH1D *p_combine = new TH1D("p_combine","",nbins,0,3.2);
@@ -374,7 +374,7 @@ int Fitfractioneg(int ih,int metlow, int methigh, int leplow, int lephigh, int i
 	fitratio_error->SetFillStyle(3345);
 	fitratio_error->Draw("E2 same");	// In pad2 stat error
 
-	if(ih == 0 and leplow==0 and lephigh==1000) canres->SaveAs(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/fit_dPhi_eg_%d%s%s.pdf",RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str(),htTag.c_str()));	
+	if(ih == 0 and leplow==0 and lephigh==1000) canres->SaveAs(Form("%s/VGamma/%d%s/fit_dPhi_eg_%d%s%s.pdf", anaEosDir().c_str(),RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str(),htTag.c_str()));	
 
   	double nMCtotal(0);
   	for(unsigned i(1); i<=(unsigned)nbins; i++)nMCtotal+= p_MC->GetBinContent(i);

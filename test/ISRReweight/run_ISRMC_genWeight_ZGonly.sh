@@ -4,14 +4,15 @@
 # merges, then runs steps 3-4.
 # The rare MC (TTJets ~1.2 TB, TTGJets, WWG, WZG) only enters the step-3 plots, not the
 # weights (data / Z+gamma, plot_ISRweight.C), so it keeps the previous trees for now.
-#   nohup bash run_ISRMC_genWeight_ZGonly.sh >& /eos/uscms/store/user/tmishra/ISRweighting/logs_ISR/ISRMC_genWeight_ZGonly.log &
+#   nohup bash run_ISRMC_genWeight_ZGonly.sh >& ${ANA_EOS}/ISRweighting/logs_ISR/ISRMC_genWeight_ZGonly.log &
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 set -e
 set +u
 source /cvmfs/cms.cern.ch/cmsset_default.sh
-cd /uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src && eval "$(scramv1 runtime -sh)"
+cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../.." && eval "$(scramv1 runtime -sh)"   # <CMSSW>/src
 cd SUSYAnalysis/test/ISRReweight
 unset PYTHONHOME PYTHONPATH
-ISRDIR=/eos/uscms/store/user/tmishra/ISRweighting
+ISRDIR=${ANA_EOS}/ISRweighting
 LOG=${ISRDIR}/logs_ISR/ISRMC_genWeight
 
 while pgrep -f "analysis_ISRMC.exe .* ZGToLLG" > /dev/null; do sleep 60; done

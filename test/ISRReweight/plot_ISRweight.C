@@ -64,7 +64,7 @@ static std::string GetEraTag(int RunYear, bool preVFP){
 
 static std::string GetISRWeightFileName(int RunYear, bool preVFP, string whichChannel){
 	std::ostringstream os;
-	os << "/eos/uscms/store/user/tmishra/ISRweighting/ISRweights_" << GetEraTag(RunYear, preVFP) << "_" << whichChannel << ".txt";
+	os << anaEosDir() << "/ISRweighting/ISRweights_" << GetEraTag(RunYear, preVFP) << "_" << whichChannel << ".txt";
 	return os.str();
 }
 
@@ -116,7 +116,7 @@ struct FakeRateBin {
 
 static std::string GetJetFakeRateFileName(const std::string& det, const std::string& fakeChannel, int RunYear, bool preVFP){
 	std::ostringstream os;
-	os << "/eos/uscms/store/user/tmishra/jetfakepho/files/JetFakeRate-ISR-" << det << "_" << fakeChannel << "_" << GetEraTag(RunYear, preVFP) << ".txt";
+	os << anaEosDir() << "/jetfakepho/files/JetFakeRate-ISR-" << det << "_" << fakeChannel << "_" << GetEraTag(RunYear, preVFP) << ".txt";
 	return os.str();
 }
 
@@ -231,7 +231,7 @@ void plot_ISRweight(int RunYear=2016, bool preVFP=true, bool applyISR=false, int
 	//************ Signal Tree **********************//
 	TChain *tree = new TChain("ZTree");
 	// using analysis_ISR.C
-  	tree->Add(Form("/eos/uscms/store/user/tmishra/ISRweighting/%s/resTree_ISR_data_%d%s.root", whichChannel.c_str(), RunYear,whichVFP.c_str()));
+  	tree->Add(Form("%s/ISRweighting/%s/resTree_ISR_data_%d%s.root", anaEosDir().c_str(), whichChannel.c_str(), RunYear,whichVFP.c_str()));
   	float phoEt(0);
   	float phoEta(0);
   	float phoPhi(0);
@@ -312,7 +312,7 @@ void plot_ISRweight(int RunYear=2016, bool preVFP=true, bool applyISR=false, int
 	//************ Signal Tree **********************//
   	TChain *ZGtree = new TChain("ZTree");
 	// using analysis_ISRMC.C
-	ZGtree->Add(Form("/eos/uscms/store/user/tmishra/ISRweighting/%s/resTree_ISR_ZGToLLG_%d%s.root", whichChannel.c_str(), RunYear,whichVFP.c_str()));
+	ZGtree->Add(Form("%s/ISRweighting/%s/resTree_ISR_ZGToLLG_%d%s.root", anaEosDir().c_str(), whichChannel.c_str(), RunYear,whichVFP.c_str()));
 	float ZG_MCweight(0);
 	float ZG_PUweight(0);
   	float ZG_phoEt(0);
@@ -401,10 +401,10 @@ void plot_ISRweight(int RunYear=2016, bool preVFP=true, bool applyISR=false, int
 	//************ Signal Tree **********************//
   	TChain *raretree = new TChain("ZTree");
 	// using analysis_ISRMC.C
-	raretree->Add(Form("/eos/uscms/store/user/tmishra/ISRweighting/%s/resTree_ISR_TTGJets_%d%s.root", whichChannel.c_str(), RunYear,whichVFP.c_str()));
-	raretree->Add(Form("/eos/uscms/store/user/tmishra/ISRweighting/%s/resTree_ISR_TTJets_%d%s.root", whichChannel.c_str(), RunYear,whichVFP.c_str()));
-	raretree->Add(Form("/eos/uscms/store/user/tmishra/ISRweighting/%s/resTree_ISR_WWG_%d%s.root", whichChannel.c_str(), RunYear,whichVFP.c_str()));
-	raretree->Add(Form("/eos/uscms/store/user/tmishra/ISRweighting/%s/resTree_ISR_WZG_%d%s.root", whichChannel.c_str(),RunYear,whichVFP.c_str()));
+	raretree->Add(Form("%s/ISRweighting/%s/resTree_ISR_TTGJets_%d%s.root", anaEosDir().c_str(), whichChannel.c_str(), RunYear,whichVFP.c_str()));
+	raretree->Add(Form("%s/ISRweighting/%s/resTree_ISR_TTJets_%d%s.root", anaEosDir().c_str(), whichChannel.c_str(), RunYear,whichVFP.c_str()));
+	raretree->Add(Form("%s/ISRweighting/%s/resTree_ISR_WWG_%d%s.root", anaEosDir().c_str(), whichChannel.c_str(), RunYear,whichVFP.c_str()));
+	raretree->Add(Form("%s/ISRweighting/%s/resTree_ISR_WZG_%d%s.root", anaEosDir().c_str(), whichChannel.c_str(),RunYear,whichVFP.c_str()));
 
 	float rare_MCweight(0);
 	float rare_PUweight(0);
@@ -646,7 +646,7 @@ void plot_ISRweight(int RunYear=2016, bool preVFP=true, bool applyISR=false, int
 	ratioValue_JetPt->Draw("same");
 
 	std::ostringstream outPdf;
-	outPdf << "/eos/uscms/store/user/tmishra/ISRweighting/PLOT_ISRweight_" << GetEraTag(RunYear, preVFP) << "_" <<whichChannel;
+	outPdf << anaEosDir() << "/ISRweighting/PLOT_ISRweight_" << GetEraTag(RunYear, preVFP) << "_" <<whichChannel;
 	if(applyISR) outPdf << "_ISRweighted";
 	outPdf << ".png";
 	can_JetPt->SaveAs(outPdf.str().c_str());

@@ -75,8 +75,8 @@ void plotJetFake_pT_nVtx(int ich = 1){//main
 
 	cout<<endl<<endl<<"2016 pre VFP "<<endl<<endl;
 	std::ifstream jetfake_file16preVFP;
-	if(ichannel == 1)  jetfake_file16preVFP.open("/eos/uscms/store/user/tmishra/jetfakepho/txt2016preVFP/JetFakeRate-DoubleEG-EB_pT_nVtx.txt");
-	if(ichannel == 2)  jetfake_file16preVFP.open("/eos/uscms/store/user/tmishra/jetfakepho/txt2016preVFP/JetFakeRate-MuonEG-EB_pT_nVtx.txt");
+	if(ichannel == 1)  jetfake_file16preVFP.open((anaEosDir() + "/jetfakepho/txt2016preVFP/JetFakeRate-DoubleEG-EB_pT_nVtx.txt").c_str());
+	if(ichannel == 2)  jetfake_file16preVFP.open((anaEosDir() + "/jetfakepho/txt2016preVFP/JetFakeRate-MuonEG-EB_pT_nVtx.txt").c_str());
 	if(jetfake_file16preVFP.is_open()){
 		for(int i(0); i < NBIN; i++){ 
 			if(!useMC)jetfake_file16preVFP >> pt_lower >> pt_upper >> fakerate >> error >> systematic >> truerate;
@@ -95,8 +95,8 @@ void plotJetFake_pT_nVtx(int ich = 1){//main
 
 	cout<<endl<<endl<<"2016 post VFP "<<endl<<endl;
 	std::ifstream jetfake_file16postVFP;
-	if(ichannel == 1)  jetfake_file16postVFP.open("/eos/uscms/store/user/tmishra/jetfakepho/txt2016postVFP/JetFakeRate-DoubleEG-EB_pT_nVtx.txt");
-	if(ichannel == 2)  jetfake_file16postVFP.open("/eos/uscms/store/user/tmishra/jetfakepho/txt2016postVFP/JetFakeRate-MuonEG-EB_pT_nVtx.txt");
+	if(ichannel == 1)  jetfake_file16postVFP.open((anaEosDir() + "/jetfakepho/txt2016postVFP/JetFakeRate-DoubleEG-EB_pT_nVtx.txt").c_str());
+	if(ichannel == 2)  jetfake_file16postVFP.open((anaEosDir() + "/jetfakepho/txt2016postVFP/JetFakeRate-MuonEG-EB_pT_nVtx.txt").c_str());
 	if(jetfake_file16postVFP.is_open()){
 		for(int i(0); i < NBIN; i++){ 
 			if(!useMC)jetfake_file16postVFP >> pt_lower >> pt_upper >> fakerate >> error >> systematic >> truerate;
@@ -115,8 +115,8 @@ void plotJetFake_pT_nVtx(int ich = 1){//main
 	
 	cout<<endl<<endl<<"2017 "<<endl<<endl;
 	std::ifstream jetfake_file17;
-	if(ichannel == 1)  jetfake_file17.open("/eos/uscms/store/user/tmishra/jetfakepho/txt2017/JetFakeRate-DoubleEG-EB_pT_nVtx.txt");
-	if(ichannel == 2)  jetfake_file17.open("/eos/uscms/store/user/tmishra/jetfakepho/txt2017/JetFakeRate-MuonEG-EB_pT_nVtx.txt");
+	if(ichannel == 1)  jetfake_file17.open((anaEosDir() + "/jetfakepho/txt2017/JetFakeRate-DoubleEG-EB_pT_nVtx.txt").c_str());
+	if(ichannel == 2)  jetfake_file17.open((anaEosDir() + "/jetfakepho/txt2017/JetFakeRate-MuonEG-EB_pT_nVtx.txt").c_str());
 	if(jetfake_file17.is_open()){
 		for(int i(0); i < NBIN; i++){ 
 			if(!useMC)jetfake_file17 >> pt_lower >> pt_upper >> fakerate >> error >> systematic >> truerate;
@@ -135,8 +135,8 @@ void plotJetFake_pT_nVtx(int ich = 1){//main
 	
 	cout<<endl<<endl<<"2018 "<<endl<<endl;
 	std::ifstream jetfake_file18;
-	if(ichannel == 1)  jetfake_file18.open("/eos/uscms/store/user/tmishra/jetfakepho/txt2018/JetFakeRate-DoubleEG-EB_pT_nVtx.txt");
-	if(ichannel == 2)  jetfake_file18.open("/eos/uscms/store/user/tmishra/jetfakepho/txt2018/JetFakeRate-MuonEG-EB_pT_nVtx.txt");
+	if(ichannel == 1)  jetfake_file18.open((anaEosDir() + "/jetfakepho/txt2018/JetFakeRate-DoubleEG-EB_pT_nVtx.txt").c_str());
+	if(ichannel == 2)  jetfake_file18.open((anaEosDir() + "/jetfakepho/txt2018/JetFakeRate-MuonEG-EB_pT_nVtx.txt").c_str());
 	if(jetfake_file18.is_open()){
 		for(int i(0); i < NBIN; i++){ 
 			if(!useMC)jetfake_file18 >> pt_lower >> pt_upper >> fakerate >> error >> systematic >> truerate;
@@ -253,6 +253,6 @@ void plotJetFake_pT_nVtx(int ich = 1){//main
 //	if(doCompare)ratio_menglei->SetMarkerColor(kBlue);
 //	if(doCompare)ratio_menglei->Draw("P same");
 //	flatratio->Draw("same");
-	if(ichannel == 1)  	canvas->SaveAs("/eos/uscms/store/user/tmishra/jetfakepho/Plots_pT_nVtx_2026-11-03/JetFakePho_DoubleEG_comparison.pdf");
-	if(ichannel == 2)  	canvas->SaveAs("/eos/uscms/store/user/tmishra/jetfakepho/Plots_pT_nVtx_2026-11-03/JetFakePho_MuonEG_comparison.pdf");
+	if(ichannel == 1)  	canvas->SaveAs((anaEosDir() + "/jetfakepho/Plots_pT_nVtx_2026-11-03/JetFakePho_DoubleEG_comparison.pdf").c_str());
+	if(ichannel == 2)  	canvas->SaveAs((anaEosDir() + "/jetfakepho/Plots_pT_nVtx_2026-11-03/JetFakePho_MuonEG_comparison.pdf").c_str());
 }

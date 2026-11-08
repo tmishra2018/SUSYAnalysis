@@ -6,6 +6,7 @@
 //                  den starts from an expo fit, num from fixed per-channel values
 //   "2016, 35-600": same function and method, fit range extended to 35-600 GeV
 // usage: root -b -q 'fit2016Study.C+(2,2018,1)'
+#include "../../../../include/analysis_paths.h"
 #include <TFile.h>
 #include <TF1.h>
 #include <TGraphAsymmErrors.h>
@@ -99,8 +100,8 @@ void fit2016Study(int ichannel, int RunYear, bool ISpreVFP) {
 	gROOT->SetBatch(true);
 	std::string whichVFP = (RunYear == 2016) ? (ISpreVFP ? "preVFP" : "postVFP") : "";
 	const char *chName = ichannel == 1 ? "DoubleEG" : "MuonEG";
-	TFile *fin = TFile::Open(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/fitJetFunc_Output_%s_%d%s_pT_nVtx.root", chName, RunYear, whichVFP.c_str()));
-	std::string txt = Form("/eos/uscms/store/user/tmishra/jetfakepho/txt%d%s/JetFakeRate-transferfactor-%s-EB_pT_nVtx.txt", RunYear, whichVFP.c_str(), chName);
+	TFile *fin = TFile::Open(Form("%s/eg_mg_treesData/fitJetFunc_Output_%s_%d%s_pT_nVtx.root", anaEosDir().c_str(), chName, RunYear, whichVFP.c_str()));
+	std::string txt = Form("%s/jetfakepho/txt%d%s/JetFakeRate-transferfactor-%s-EB_pT_nVtx.txt", anaEosDir().c_str(), RunYear, whichVFP.c_str(), chName);
 
 	TGraphAsymmErrors *gNum = (TGraphAsymmErrors*)fin->Get("new_fakesPhoEt");
 	TGraphAsymmErrors *gDen = (TGraphAsymmErrors*)fin->Get("new_controlPhoEt");
@@ -157,5 +158,5 @@ void fit2016Study(int ichannel, int RunYear, bool ISpreVFP) {
 		one->Draw();
 		leg->Draw();
 	}
-	c->SaveAs(Form("/eos/uscms/store/user/tmishra/jetfakepho/numFitStudy/fit2016Study_%s_%d%s.png", chName, RunYear, whichVFP.c_str()));
+	c->SaveAs(Form("%s/jetfakepho/numFitStudy/fit2016Study_%s_%d%s.png", anaEosDir().c_str(), chName, RunYear, whichVFP.c_str()));
 }

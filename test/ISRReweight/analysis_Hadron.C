@@ -196,7 +196,7 @@ void analysis_Hadron(int RunYear, const char* Era, const char* channelArg = "mg"
 
     // ---- Log ---------------------------------------------------------------
     std::ofstream log(Form(
-        "/eos/uscms/store/user/tmishra/jetfakepho/logs/plot_hadron_ISR_%s_%d%s.log",
+        "%s/jetfakepho/logs/plot_hadron_ISR_%s_%d%s.log", anaEosDir().c_str(),
         channelArg, RunYear, Era), std::ios::trunc);
     log << "analysis_Hadron  channel=" << channel
         << "  year=" << RunYear << "  era=" << Era
@@ -206,11 +206,11 @@ void analysis_Hadron(int RunYear, const char* Era, const char* channelArg = "mg"
     TChain* es = new TChain("ggNtuplizer/EventTree");
     if (isMG) {
         es->Add(Form(
-            "/eos/uscms/store/user/lpcsusyphotons/SoftPhoton/Tribeni/MuonEG/MuonEG_%d%s.root",
+            "%s/MuonEG/MuonEG_%d%s.root", lpcNtupleDir().c_str(),
             RunYear, Era));
     } else {
             es->Add(Form(
-                "/eos/uscms/store/user/lpcsusyphotons/SoftPhoton/Tribeni/DoubleEG/DoubleEG_%d%s.root",
+                "%s/DoubleEG/DoubleEG_%d%s.root", lpcNtupleDir().c_str(),
                 RunYear, Era));
     }
 
@@ -220,7 +220,7 @@ void analysis_Hadron(int RunYear, const char* Era, const char* channelArg = "mg"
 
     // ---- Output file -------------------------------------------------------
     TFile* outfile = TFile::Open(Form(
-        "/eos/uscms/store/user/tmishra/jetfakepho/files/plot_hadron_ISR_%s_%d%s.root",
+        "%s/jetfakepho/files/plot_hadron_ISR_%s_%d%s.root", anaEosDir().c_str(),
         channelArg, RunYear, Era), "RECREATE");
 
     ProxyTreeSet ts;

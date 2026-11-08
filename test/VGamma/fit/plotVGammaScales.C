@@ -239,7 +239,7 @@ if(zeroBins > 0.3*h->GetNbinsX())
         htSuffix = Form("_%s%.0f-%.0f", g_splitName.c_str(), lowht, highht);
 
     canscale->Update();
-    canscale->SaveAs(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/%sScale_%s_%d%s_MET%.0f-%.0f_lep%.0f-%.0f%s.png", RunYear,whichVFP.c_str(), bkg.c_str(), ch.c_str(), RunYear,whichVFP.c_str(), lowmet,highmet, lowpt,highpt, htSuffix.c_str()));
+    canscale->SaveAs(Form("%s/VGamma/%d%s/%sScale_%s_%d%s_MET%.0f-%.0f_lep%.0f-%.0f%s.png", anaEosDir().c_str(), RunYear,whichVFP.c_str(), bkg.c_str(), ch.c_str(), RunYear,whichVFP.c_str(), lowmet,highmet, lowpt,highpt, htSuffix.c_str()));
 
     delete canscale;
     delete h;
@@ -347,7 +347,7 @@ void plotVGammaScales(int RunYear, int preVFP, int ichannel)
     gROOT->SetBatch(kTRUE);
     gStyle->SetOptStat(0);
 
-    string base = "/eos/uscms/store/user/tmishra/VGamma/";
+    string base = anaEosDir() + "/VGamma/";
 
     string yearTag;
     if (RunYear==2016 && preVFP)       yearTag="2016preVFP";
@@ -364,7 +364,7 @@ void plotVGammaScales(int RunYear, int preVFP, int ichannel)
     string chTag = (ichannel==1 ? "_eg_" : "_mg_");
     string fullFile = base + "VGamma_scalefactor" + chTag + yearTag + ".txt";
 
-    TFile *fout = new TFile(Form("/eos/uscms/store/user/tmishra/VGamma/%s/VGammaScaleHist%s%s.root",
+    TFile *fout = new TFile(Form("%s/VGamma/%s/VGammaScaleHist%s%s.root", anaEosDir().c_str(),
                            yearTag.c_str(), chTag.c_str(), yearTag.c_str()), "RECREATE");
 
     TH1F *hVG_pt  = new TH1F("VGamma_pt","VGamma SF vs p_{T};p_{T} [GeV];SF",nPtBins, ptBins);
@@ -437,7 +437,7 @@ void plotVGammaScales(int RunYear, int preVFP, int ichannel)
     makeDependencePlot(RunYear,preVFP,ichannel,
         ptFiles,ptX,ptXerr,ptLow,ptHigh,metLow_pt,metHigh_pt, fullFile.c_str(),
         "Lepton p_{T} (GeV)",0,400,
-        Form("/eos/uscms/store/user/tmishra/VGamma/%s/VGamma_ptDependence%s%s.png", yearTag.c_str(),chTag.c_str(),yearTag.c_str()),
+        Form("%s/VGamma/%s/VGamma_ptDependence%s%s.png", anaEosDir().c_str(), yearTag.c_str(),chTag.c_str(),yearTag.c_str()),
         false,"V#gamma scale",hVG_pt);
 
 //    makeDependencePlot(RunYear,preVFP,ichannel,
@@ -454,7 +454,7 @@ void plotVGammaScales(int RunYear, int preVFP, int ichannel)
         ptLow,ptHigh,metLow_pt,metHigh_pt,
         fullFile.c_str(),
         "Lepton p_{T} (GeV)",0,400,
-        Form("/eos/uscms/store/user/tmishra/VGamma/%s/QCD_ptDependence%s%s.png",
+        Form("%s/VGamma/%s/QCD_ptDependence%s%s.png", anaEosDir().c_str(),
              yearTag.c_str(),chTag.c_str(),yearTag.c_str()), true,"fake-lepton scale",hQCD_pt);
 
     makeDependencePlot(RunYear,preVFP,ichannel,
@@ -462,7 +462,7 @@ void plotVGammaScales(int RunYear, int preVFP, int ichannel)
         ptLow_ht,ptHigh_ht,metLow_ht,metHigh_ht,
         fullFile.c_str(),
         "H_{T} (GeV)",0,3000,
-        Form("/eos/uscms/store/user/tmishra/VGamma/%s/VGamma_HTDependence%s%s.png",
+        Form("%s/VGamma/%s/VGamma_HTDependence%s%s.png", anaEosDir().c_str(),
              yearTag.c_str(),chTag.c_str(),yearTag.c_str()),
         false,"V#gamma scale",hVG_ht, htLow, htHigh);
 
@@ -471,7 +471,7 @@ void plotVGammaScales(int RunYear, int preVFP, int ichannel)
         ptLow_ht,ptHigh_ht,metLow_ht,metHigh_ht,
         fullFile.c_str(),
         "H_{T} (GeV)",0,3000,
-        Form("/eos/uscms/store/user/tmishra/VGamma/%s/QCD_HTDependence%s%s.png",
+        Form("%s/VGamma/%s/QCD_HTDependence%s%s.png", anaEosDir().c_str(),
              yearTag.c_str(),chTag.c_str(),yearTag.c_str()),
         true,"fake-lepton scale",hQCD_ht, htLow, htHigh);
 
@@ -489,11 +489,11 @@ void plotVGammaScales(int RunYear, int preVFP, int ichannel)
         g_splitName = "pho";   // per-bin png names _pho<lo>-<hi> (photon window passed through the HT slots, used for naming only)
         makeDependencePlot(RunYear,preVFP,ichannel, phoFiles,phoX,phoXerr, lep3Low,lep3High,met3Low,met3High, fullFile.c_str(),
             "Photon p_{T} (GeV)",0,1000,
-            Form("/eos/uscms/store/user/tmishra/VGamma/%s/VGamma_phoPtDependence%s%s.png", yearTag.c_str(),chTag.c_str(),yearTag.c_str()),
+            Form("%s/VGamma/%s/VGamma_phoPtDependence%s%s.png", anaEosDir().c_str(), yearTag.c_str(),chTag.c_str(),yearTag.c_str()),
             false,"V#gamma scale",hVG_pho, phoLow, phoHigh, -1, -1, hVG_pho_dn, hVG_pho_up);
         makeDependencePlot(RunYear,preVFP,ichannel, phoFiles,phoX,phoXerr, lep3Low,lep3High,met3Low,met3High, fullFile.c_str(),
             "Photon p_{T} (GeV)",0,1000,
-            Form("/eos/uscms/store/user/tmishra/VGamma/%s/QCD_phoPtDependence%s%s.png", yearTag.c_str(),chTag.c_str(),yearTag.c_str()),
+            Form("%s/VGamma/%s/QCD_phoPtDependence%s%s.png", anaEosDir().c_str(), yearTag.c_str(),chTag.c_str(),yearTag.c_str()),
             true,"fake-lepton scale",hQCD_pho, phoLow, phoHigh, -1, -1, hQCD_pho_dn, hQCD_pho_up);
         g_splitName = "HT";
     } else cout << "photon-pT split fits not found, VGamma_pho/QCDfake_pho left empty" << endl;

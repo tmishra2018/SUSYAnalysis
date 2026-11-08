@@ -50,8 +50,8 @@ void analysis_VGBkg(){
          // make this ON when you have to derive the QCD and VGamma scales
         if(!toDeriveScale){
 		if(useVarSF){
-                	if(channelType == 1)NormFile = TFile::Open(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/VGammaScaleHist_eg_%d%s.root",RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str() ));
-                	else if(channelType == 2)NormFile = TFile::Open(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/VGammaScaleHist_mg_%d%s.root",RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
+                	if(channelType == 1)NormFile = TFile::Open(Form("%s/VGamma/%d%s/VGammaScaleHist_eg_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str() ));
+                	else if(channelType == 2)NormFile = TFile::Open(Form("%s/VGamma/%d%s/VGammaScaleHist_mg_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
                 	hVGamma = (TH1D*)NormFile->Get("VGamma_ht");}
 		// fixed (non-HT-binned) factors: always filled; used directly when !useVarSF,
 		// and as the fallback for HT bins with negative or uncertain factor when useVarSF
@@ -91,7 +91,7 @@ void analysis_VGBkg(){
 
 	//*********** histo list ********************* 
 	std::ostringstream outputname;
-	outputname << "/uscms_data/d3/tmishra/Background/";
+	outputname << anaWorkDir() << "/Background/";
 	switch(anatype){
 		case 0: outputname << "controlTree_";break;
 		case 1: outputname << "bkgTree_";break;	
@@ -269,11 +269,11 @@ void analysis_VGBkg(){
 	// ZG bkg is directly from simulation, mctree
   	TChain *mctree = new TChain(chainname.str().c_str(), chainname.str().c_str());
  	
-	mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_WGJet40_%d%s.root",RunYear,whichVFP.c_str()));
-        mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_WGJet130_%d%s.root",RunYear,whichVFP.c_str()));
-        mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_WGToLNuG_%d%s.root",RunYear,whichVFP.c_str()));
-        mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_ZGToLLG_%d%s.root",RunYear,whichVFP.c_str()));
-        mctree->Add(Form("/eos/uscms/store/user/tmishra/VGamma/resTree_VGamma_DYJetsToLL_%d%s.root",RunYear,whichVFP.c_str()));
+	mctree->Add(Form("%s/VGamma/resTree_VGamma_WGJet40_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        mctree->Add(Form("%s/VGamma/resTree_VGamma_WGJet130_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        mctree->Add(Form("%s/VGamma/resTree_VGamma_WGToLNuG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        mctree->Add(Form("%s/VGamma/resTree_VGamma_ZGToLLG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        mctree->Add(Form("%s/VGamma/resTree_VGamma_DYJetsToLL_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 	float crosssection(0);
 	float ntotalevent(0);
@@ -532,7 +532,7 @@ else if(channelType == 2){
 		// fixed factor for a photon-pT bin with a negative factor or a relative error above maxRelErrVarSF
 		if(!toDeriveScale and usePhoPtSF){
 			static TH1D *hVGpho = nullptr;
-			if(!hVGpho){ TFile *fpho = TFile::Open(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/VGammaScaleHist_%s_%d%s.root",RunYear,whichVFP.c_str(),(channelType == 1 ? "eg" : "mg"),RunYear,whichVFP.c_str())); hVGpho = (TH1D*)fpho->Get("VGamma_pho"); }
+			if(!hVGpho){ TFile *fpho = TFile::Open(Form("%s/VGamma/%d%s/VGammaScaleHist_%s_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str(),(channelType == 1 ? "eg" : "mg"),RunYear,whichVFP.c_str())); hVGpho = (TH1D*)fpho->Get("VGamma_pho"); }
 			int phoBin = hVGpho->FindBin(std::min<double>(phoEt, hVGpho->GetXaxis()->GetXmax() - 1e-3));
 			double sfv = hVGpho->GetBinContent(phoBin), sfe = hVGpho->GetBinError(phoBin);
 			if(sfv > 0 && sfe/sfv <= maxRelErrVarSF){ factorMC = sfv; factorMCUP = sfv + sfe; }

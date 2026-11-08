@@ -1,3 +1,4 @@
+#include "../../../include/analysis_paths.h"
 #include<string>
 #include<iostream>
 #include<fstream>
@@ -73,15 +74,15 @@ void FakeRates_Data_vs_DY(int RunYear, bool preVFP){//main
 	gStyle->SetTitleX(0.5);
 
 	/* DY files */
-	std::ifstream Pt_file(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
-        std::ifstream Pt_DYfile(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
-        std::ifstream Pt_Polfile(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
-        std::ifstream Eta_file(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
-        std::ifstream Eta_DYfile(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
-        std::ifstream Eta_Polfile(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
-        std::ifstream Vtx_file(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-vtx-60-120.txt",RunYear,whichVFP.c_str()));
-        std::ifstream Vtx_DYfile(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-vtx-60-120.txt",RunYear,whichVFP.c_str()));
-        std::ifstream Vtx_Polfile(Form("/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-expo-vtx-60-120.txt",RunYear,whichVFP.c_str()));
+	std::ifstream Pt_file(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        std::ifstream Pt_DYfile(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        std::ifstream Pt_Polfile(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        std::ifstream Eta_file(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        std::ifstream Eta_DYfile(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        std::ifstream Eta_Polfile(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        std::ifstream Vtx_file(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-ker-vtx-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        std::ifstream Vtx_DYfile(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-DY-ker-vtx-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        std::ifstream Vtx_Polfile(Form("%s/elefakepho/DrellYanResult%d%s/EleFakeRate-DY-Bw-expo-vtx-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	
 	std::string line;
 	unsigned nPtBins(0);
@@ -245,17 +246,17 @@ void FakeRates_Data_vs_DY(int RunYear, bool preVFP){//main
 
         		
 	/* Data files */
-	std::ifstream Pt_fileData(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
-	std::ifstream Pt_DYfileData(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-pt-60-120.txt",RunYear,whichVFP.c_str()));
-	std::ifstream Pt_PolfileData(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-pt-60-120.txt",RunYear,whichVFP.c_str()));
+	std::ifstream Pt_fileData(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	std::ifstream Pt_DYfileData(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	std::ifstream Pt_PolfileData(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-pt-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
-	std::ifstream Eta_fileData(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
-	std::ifstream Eta_DYfileData(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-eta-60-120.txt",RunYear,whichVFP.c_str()));
-	std::ifstream Eta_PolfileData(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-eta-60-120.txt",RunYear,whichVFP.c_str()));
+	std::ifstream Eta_fileData(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	std::ifstream Eta_DYfileData(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	std::ifstream Eta_PolfileData(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-eta-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
-	std::ifstream Vtx_fileData(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-vtx-60-120.txt",RunYear,whichVFP.c_str()));
-	std::ifstream Vtx_DYfileData(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-vtx-60-120.txt",RunYear,whichVFP.c_str()));
-	std::ifstream Vtx_PolfileData(Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-vtx-60-120.txt",RunYear,whichVFP.c_str()));
+	std::ifstream Vtx_fileData(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-ker-vtx-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	std::ifstream Vtx_DYfileData(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-DY-ker-vtx-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+	std::ifstream Vtx_PolfileData(Form("%s/elefakepho/DATAResult%d%s/EleFakeRate-DATA-Bw-expo-vtx-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	
 
 	std::string lineData;
@@ -452,7 +453,7 @@ void FakeRates_Data_vs_DY(int RunYear, bool preVFP){//main
 	                else if(RunYear==2016 and preVFP == 0)  CMS_lumi( can, 2, 1, 11 );
         	        else if(RunYear==2017)                  CMS_lumi( can, 3, 1, 11 );
                 	else if(RunYear==2018)                  CMS_lumi( can, 4, 1, 11 );
-			can->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_pt_data_vs_DY_%d%s.pdf",RunYear,whichVFP.c_str()));
+			can->SaveAs(Form("%s/elefakepho/Plots/elefake_pt_data_vs_DY_%d%s.pdf", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 			TCanvas *canEta = new TCanvas("canEta","",1200,1000);
 			canEta->SetRightMargin(0.04);
@@ -488,7 +489,7 @@ void FakeRates_Data_vs_DY(int RunYear, bool preVFP){//main
 	                else if(RunYear==2016 and preVFP == 0)  CMS_lumi( canEta, 2, 1, 11 );
         	        else if(RunYear==2017)                  CMS_lumi( canEta, 3, 1, 11 );
                 	else if(RunYear==2018)                  CMS_lumi( canEta, 4, 1, 11 );
-			canEta->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_eta_data_vs_DY_%d%s.pdf",RunYear,whichVFP.c_str()));
+			canEta->SaveAs(Form("%s/elefakepho/Plots/elefake_eta_data_vs_DY_%d%s.pdf", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
 
 			TCanvas *canVtx = new TCanvas("canVtx","",1200,1000);
@@ -528,5 +529,5 @@ void FakeRates_Data_vs_DY(int RunYear, bool preVFP){//main
         	        else if(RunYear==2017)                  CMS_lumi( canVtx, 3, 1, 11 );
                 	else if(RunYear==2018)                  CMS_lumi( canVtx, 4, 1, 11 );
 
-			canVtx->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_nVtx_data_vs_DY_%d%s.pdf",RunYear,whichVFP.c_str()));
+			canVtx->SaveAs(Form("%s/elefakepho/Plots/elefake_nVtx_data_vs_DY_%d%s.pdf", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 }

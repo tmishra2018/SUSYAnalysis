@@ -76,9 +76,9 @@ void fitFake_HT(int RunYear, bool preVFP)
     if(RunYear==2016 && !preVFP) whichVFP="postVFP";
 
     // ---------- File paths ----------
-    std::string f_HT0_100   = Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s_HT0-100/EleFakeRate-DATA-Bw-ker-vtx-60-120.txt",RunYear,whichVFP.c_str());
-    std::string f_HT100_400 = Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s_HT100-400/EleFakeRate-DATA-Bw-ker-vtx-60-120.txt",RunYear,whichVFP.c_str());
-    std::string f_HTgt400   = Form("/eos/uscms/store/user/tmishra/elefakepho/DATAResult%d%s_HT-gt400/EleFakeRate-DATA-Bw-ker-vtx-60-120.txt",RunYear,whichVFP.c_str());
+    std::string f_HT0_100   = Form("%s/elefakepho/DATAResult%d%s_HT0-100/EleFakeRate-DATA-Bw-ker-vtx-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str());
+    std::string f_HT100_400 = Form("%s/elefakepho/DATAResult%d%s_HT100-400/EleFakeRate-DATA-Bw-ker-vtx-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str());
+    std::string f_HTgt400   = Form("%s/elefakepho/DATAResult%d%s_HT-gt400/EleFakeRate-DATA-Bw-ker-vtx-60-120.txt", anaEosDir().c_str(),RunYear,whichVFP.c_str());
 
     std::vector<std::string> files  = {f_HT0_100,f_HT100_400,f_HTgt400};
     std::vector<int> colors         = {kBlue,kRed,kGreen+2};
@@ -176,6 +176,6 @@ void fitFake_HT(int RunYear, bool preVFP)
 
     leg->Draw();
 
-    c->SaveAs(Form("/eos/uscms/store/user/tmishra/elefakepho/Plots/elefake_vtx_HTcompare_%d%s.png",
+    c->SaveAs(Form("%s/elefakepho/Plots/elefake_vtx_HTcompare_%d%s.png", anaEosDir().c_str(),
                    RunYear,whichVFP.c_str()));
 }
