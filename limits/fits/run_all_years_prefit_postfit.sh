@@ -1,12 +1,13 @@
 #!/bin/bash
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
 # Years and datacards
 declare -A DATACARDS=(
-  ["2016preVFP"]="/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_2016preVFP_unblind/counting_t5wg_1700_1100.txt"
-  ["2016postVFP"]="/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_2016postVFP_unblind/counting_t5wg_1700_1100.txt"
-  ["2017"]="/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_2017_unblind/counting_t5wg_1700_1100.txt"
-  ["2018"]="/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_2018_unblind/counting_t5wg_1700_1100.txt"
-  ["Run2"]="/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_Run2_unblind/counting_t5wg_1700_1100.txt"
+  ["2016preVFP"]="${ANA_EOS}/CombinedLimit/T5WG/cards/cards_2016preVFP_unblind/counting_t5wg_1700_1100.txt"
+  ["2016postVFP"]="${ANA_EOS}/CombinedLimit/T5WG/cards/cards_2016postVFP_unblind/counting_t5wg_1700_1100.txt"
+  ["2017"]="${ANA_EOS}/CombinedLimit/T5WG/cards/cards_2017_unblind/counting_t5wg_1700_1100.txt"
+  ["2018"]="${ANA_EOS}/CombinedLimit/T5WG/cards/cards_2018_unblind/counting_t5wg_1700_1100.txt"
+  ["Run2"]="${ANA_EOS}/CombinedLimit/T5WG/cards/cards_Run2_unblind/counting_t5wg_1700_1100.txt"
 )
 
 NBINS=36

@@ -1,5 +1,6 @@
 #!/bin/bash
 # Check for model argument
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 if [[ $# -ne 1 ]]; then
     echo "Usage: ./combine_cards_Run2.sh [T5WG|T6WG]"
     exit 1
@@ -7,11 +8,11 @@ fi
 model=$1
 model_lower=$(echo "$model" | tr '[:upper:]' '[:lower:]')
 # Define directories based on model
-dir_2016_preVFP="/eos/uscms/store/user/tmishra/CombinedLimit/${model}/cards/cards_2016preVFP_unblind"
-dir_2016_postVFP="/eos/uscms/store/user/tmishra/CombinedLimit/${model}/cards/cards_2016postVFP_unblind"
-dir_2017="/eos/uscms/store/user/tmishra/CombinedLimit/${model}/cards/cards_2017_unblind"
-dir_2018="/eos/uscms/store/user/tmishra/CombinedLimit/${model}/cards/cards_2018_unblind"
-dir_run2="/eos/uscms/store/user/tmishra/CombinedLimit/${model}/cards/cards_Run2_unblind"
+dir_2016_preVFP="${ANA_EOS}/CombinedLimit/${model}/cards/cards_2016preVFP_unblind"
+dir_2016_postVFP="${ANA_EOS}/CombinedLimit/${model}/cards/cards_2016postVFP_unblind"
+dir_2017="${ANA_EOS}/CombinedLimit/${model}/cards/cards_2017_unblind"
+dir_2018="${ANA_EOS}/CombinedLimit/${model}/cards/cards_2018_unblind"
+dir_run2="${ANA_EOS}/CombinedLimit/${model}/cards/cards_Run2_unblind"
 # Create Run2 directory
 mkdir -p "$dir_run2"
 # Function to extract m1 and m2 values from filenames

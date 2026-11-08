@@ -2,11 +2,12 @@
 # =============================================================================
 # runImpacts_Run2_unblind.sh
 # =============================================================================
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
 set +e
 # ---------------------------------------------------------------------------
-CARD_BASE="/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards"
-EOS_OUT="/eos/uscms/store/user/tmishra/Impacts/unblind"
+CARD_BASE="${ANA_EOS}/CombinedLimit/T5WG/cards"
+EOS_OUT="${ANA_EOS}/Impacts/unblind"
 
 MASS_POINTS=("1950_1900")
 # MASS_POINTS=("1700_1100" "1300_500" "2100_100")

@@ -1,8 +1,9 @@
 #!/bin/bash
 # =============================================================================
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 set -e
 
-CARDDIR="/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards"
+CARDDIR="${ANA_EOS}/CombinedLimit/T5WG/cards"
 OUTDIR="postfit_unblind_T5WG"
 MASS="1700_1100"
 MASS_TAG="1700/1100 GeV"

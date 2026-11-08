@@ -1,9 +1,10 @@
 #!/bin/bash
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
-base_cards="/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/cards"
+base_cards="${ANA_EOS}/CombinedLimit/TChiWG/cards"
 cardpath_exp="${base_cards}/cards_Run2_splusb"
 cardpath_obs="${base_cards}/cards_Run2_unblind"
-limitpath="/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/limits/limits_Run2"
+limitpath="${ANA_EOS}/CombinedLimit/TChiWG/limits/limits_Run2"
 
 mkdir -p ${limitpath}
 rm -f ${limitpath}/*

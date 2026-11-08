@@ -17,9 +17,10 @@
 #   PARALLEL_JOBS  -- number of (mass x mode) jobs to run simultaneously
 #   PARALLEL       -- number of NP scan threads inside each combineTool call
 # =============================================================================
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 set +e   # Do not abort on non-zero exit; failed NP fits are non-fatal
 
-CARD_BASE="/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards"
+CARD_BASE="${ANA_EOS}/CombinedLimit/T5WG/cards"
 MASS_POINTS=("1700_1100")   # representative points
 #MASS_POINTS=("1700_1100" "1300_500" "2100_100")   # representative points
 #YEARS=("Run2")
@@ -200,7 +201,7 @@ process_job() {
         rm -f higgsCombine*.root
 
         cd ..
-        cp -r "${WORKDIR}" /eos/uscms/store/user/tmishra/Impacts/
+        cp -r "${WORKDIR}" ${ANA_EOS}/Impacts/
         rm -rf "${WORKDIR}"
 
         exit ${IMPACTS_EXIT}
@@ -295,5 +296,5 @@ fi
 
 echo ""
 echo "Summary of output PDFs:"
-find /eos/uscms/store/user/tmishra/Impacts/ -name "plot_impacts_*.pdf" | sort
+find ${ANA_EOS}/Impacts/ -name "plot_impacts_*.pdf" | sort
 echo "=========================================="

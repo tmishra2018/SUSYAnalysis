@@ -1,5 +1,7 @@
 # Submit masked-bin limit jobs for the revised Run 2 cards (2026-11-02). usage: python3 submit.py T5WG|T6WG
 import sys, os, glob
+# storage location: set by setup_paths.sh, cmslpc value otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
 model = sys.argv[1]; mode = "unblind"
 CFG = {  # tag in limits_Run2_unblind_<tag>: bins masked (1-18 mu-gamma, 19-36 e-gamma)
     "masked_20261102":            "13 18 34 35 36",
@@ -12,13 +14,13 @@ CFG = {  # tag in limits_Run2_unblind_<tag>: bins masked (1-18 mu-gamma, 19-36 e
 here = os.path.dirname(os.path.abspath(__file__)); os.chdir(here)
 split = f"cardsSplitted_{model}"
 os.system(f"rm -rf {split} && mkdir -p {split}")
-cards = sorted(glob.glob(f"/eos/uscms/store/user/tmishra/CombinedLimit/{model}/cards/cards_Run2_{mode}/counting_*.txt"))
+cards = sorted(glob.glob(f"{ANA_EOS}/CombinedLimit/{model}/cards/cards_Run2_{mode}/counting_*.txt"))
 chunks = [cards[i:i+2] for i in range(0, len(cards), 2)]
 for j, c in enumerate(chunks):
     open(f"{split}/x{j}", "w").write("\n".join(c) + "\n")
 print(f"{model}: {len(cards)} cards, {len(chunks)} jobs per config")
 for tag, bins in CFG.items():
-    if "--dry" not in sys.argv: os.makedirs(f"/eos/uscms/store/user/tmishra/CombinedLimit/{model}/limits/limits_Run2_{mode}_{tag}", exist_ok=True)
+    if "--dry" not in sys.argv: os.makedirs(f"{ANA_EOS}/CombinedLimit/{model}/limits/limits_Run2_{mode}_{tag}", exist_ok=True)
     logs = f"logs/{model}_{tag}"; os.makedirs(logs, exist_ok=True)
     sub = f"""universe              = vanilla
 Executable            = runLimitMasked.sh
@@ -27,6 +29,8 @@ Should_Transfer_Files = YES
 WhenToTransferOutput  = ON_EXIT_OR_EVICT
 Transfer_Input_Files  = {split}
 x509userproxy         = $ENV(X509_USER_PROXY)
+# ANA_XRD: xrootd address of the analysis EOS area (setup_paths.sh), used by the job to read cards and write limits
+environment           = "ANA_XRD=$ENV(ANA_XRD)"
 +JobFlavour           = "nextweek"
 Output    = {logs}/job$(job).stdout
 Error     = {logs}/job$(job).stderr

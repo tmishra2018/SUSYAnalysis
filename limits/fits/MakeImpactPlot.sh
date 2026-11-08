@@ -1,4 +1,5 @@
 #!/bin/bash
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
 #Blinded:
 years=("2016preVFP" "2016postVFP" "2017" "2018")
@@ -8,7 +9,7 @@ for year in "${years[@]}"; do
     cd Signal_t5wg_${year} || { echo "Directory Signal_t5wg_${year} not found!"; exit 1; }
     rm -f *
 
-    cp /eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_${year}_new/counting_t5wg_1700_1100.txt .
+    cp ${ANA_EOS}/CombinedLimit/T5WG/cards/cards_${year}_new/counting_t5wg_1700_1100.txt .
     text2workspace.py counting_t5wg_1700_1100.txt -o workspace_t5wg_1700_1100.root
 
     rm -f higgsCombine_*.root

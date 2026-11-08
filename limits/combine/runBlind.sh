@@ -1,14 +1,15 @@
 #!/bin/bash
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
 years=("2016preVFP" "2016postVFP" "2017" "2018")
 
 get_card_path() {
     local year=$1
     case $year in
-        "2016preVFP")  echo "/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_2016preVFP_new" ;;
-        "2016postVFP") echo "/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_2016postVFP_new" ;;
-        "2017")        echo "/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_2017_new" ;;
-        "2018")        echo "/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_2018_new" ;;
+        "2016preVFP")  echo "${ANA_EOS}/CombinedLimit/T5WG/cards/cards_2016preVFP_new" ;;
+        "2016postVFP") echo "${ANA_EOS}/CombinedLimit/T5WG/cards/cards_2016postVFP_new" ;;
+        "2017")        echo "${ANA_EOS}/CombinedLimit/T5WG/cards/cards_2017_new" ;;
+        "2018")        echo "${ANA_EOS}/CombinedLimit/T5WG/cards/cards_2018_new" ;;
     esac
 }
 

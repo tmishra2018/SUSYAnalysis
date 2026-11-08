@@ -9,14 +9,16 @@ import os
 import re
 import subprocess
 import sys
+# storage location: set by setup_paths.sh, cmslpc value otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
 
 mode = sys.argv[1].lower() if len(sys.argv) > 1 else "unblind"
 dry = len(sys.argv) > 2 and sys.argv[2].lower() == "dry"
 if mode not in ("splusb", "unblind"):
     sys.exit("Error: mode must be 'splusb' or 'unblind'")
 
-cardDir = f"/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/cards/cards_Run2_{mode}"
-limitDir = "/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/limits/limits_Run2"
+cardDir = f"{ANA_EOS}/CombinedLimit/TChiWG/cards/cards_Run2_{mode}"
+limitDir = f"{ANA_EOS}/CombinedLimit/TChiWG/limits/limits_Run2"
 
 masses = sorted(int(re.search(r"counting_tchiwg_(\d+)\.txt$", f).group(1))
                 for f in glob.glob(f"{cardDir}/counting_tchiwg_*.txt"))
@@ -43,6 +45,8 @@ request_cpus          = 4
 Should_Transfer_Files = YES
 WhenToTransferOutput  = ON_EXIT_OR_EVICT
 x509userproxy         = $ENV(X509_USER_PROXY)
+# ANA_XRD: xrootd address of the analysis EOS area (setup_paths.sh), used by the job to read cards and write limits
+environment           = "ANA_XRD=$ENV(ANA_XRD)"
 Output                = {logDir}/job_$(mass).stdout
 Error                 = {logDir}/job_$(mass).stderr
 Log                   = {logDir}/jobs.log

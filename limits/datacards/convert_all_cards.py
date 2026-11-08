@@ -54,8 +54,10 @@ import shutil
 import sys
 import yaml
 from pathlib import Path
+# storage location: set by setup_paths.sh, cmslpc value otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
 
-DEFAULT_BASE_DIR   = "/eos/uscms/store/user/tmishra/CombinedLimit"
+DEFAULT_BASE_DIR   = f"{ANA_EOS}/CombinedLimit"
 DEFAULT_TOPOLOGIES = ["T5WG", "T6WG", "TChiWG"]
 DEFAULT_YEARS      = ["2016preVFP", "2016postVFP", "2017", "2018"]
 

@@ -1,4 +1,5 @@
 #!/bin/bash
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
 years=("2016preVFP" "2016postVFP" "2017" "2018")
 
@@ -14,7 +15,7 @@ for year in "${years[@]}"; do
     rm -f *
 
     # Copy datacard
-    cp /eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/cards/cards_${year}/counting_tchiwg_${MASS}.txt .
+    cp ${ANA_EOS}/CombinedLimit/TChiWG/cards/cards_${year}/counting_tchiwg_${MASS}.txt .
 
     # Create workspace
     text2workspace.py counting_tchiwg_${MASS}.txt \

@@ -1,6 +1,7 @@
 #!/bin/bash
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
 
-path="/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/limits/limits_Run2"
+path="${ANA_EOS}/CombinedLimit/TChiWG/limits/limits_Run2"
 
 expfile="limitvalue_Run2_expected.txt"
 obsfile="limitvalue_Run2_observed.txt"

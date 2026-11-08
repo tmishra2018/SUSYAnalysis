@@ -1,9 +1,10 @@
 #!/bin/bash
-dir_2016_preVFP="/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/cards/cards_2016preVFP_splusb"
-dir_2016_postVFP="/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/cards/cards_2016postVFP_splusb"
-dir_2017="/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/cards/cards_2017_splusb"
-dir_2018="/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/cards/cards_2018_splusb"
-dir_run2="/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/cards/cards_Run2_splusb"
+ANA_EOS=${ANA_EOS:-/eos/uscms/store/user/tmishra}   # set by setup_paths.sh
+dir_2016_preVFP="${ANA_EOS}/CombinedLimit/TChiWG/cards/cards_2016preVFP_splusb"
+dir_2016_postVFP="${ANA_EOS}/CombinedLimit/TChiWG/cards/cards_2016postVFP_splusb"
+dir_2017="${ANA_EOS}/CombinedLimit/TChiWG/cards/cards_2017_splusb"
+dir_2018="${ANA_EOS}/CombinedLimit/TChiWG/cards/cards_2018_splusb"
+dir_run2="${ANA_EOS}/CombinedLimit/TChiWG/cards/cards_Run2_splusb"
 
 # Create Run2 directory
 mkdir -p "$dir_run2"

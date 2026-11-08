@@ -8,6 +8,8 @@
 import sys
 import os
 from subprocess import check_output
+# storage location: set by setup_paths.sh, cmslpc value otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
 
 if len(sys.argv) < 3:
     print("Usage: python3 runLimit.py [T5WG|T6WG] [splusb|unblind] [mask]")
@@ -35,11 +37,13 @@ Should_Transfer_Files = YES
 WhenToTransferOutput = ON_EXIT_OR_EVICT
 Transfer_Input_Files  = cardsSplitted
 x509userproxy = $ENV(X509_USER_PROXY)
+# ANA_XRD: xrootd address of the analysis EOS area (setup_paths.sh), used by the job to read cards and write limits
+environment           = "ANA_XRD=$ENV(ANA_XRD)"
 +JobFlavour            = "nextweek"
 """
 
 # Output directory of the limit files; a plain file with this name (left by an earlier run) would block it
-limitDir = f"/eos/uscms/store/user/tmishra/CombinedLimit/{model}/limits/limits_Run2_{mode}{maskTag}"
+limitDir = f"{ANA_EOS}/CombinedLimit/{model}/limits/limits_Run2_{mode}{maskTag}"
 if os.path.exists(limitDir) and not os.path.isdir(limitDir):
     print(f"Error: {limitDir} is a file, not a directory; remove it before submitting")
     sys.exit(1)
@@ -49,13 +53,13 @@ print(f"Limits will be written to: {limitDir}")
 os.system(f"rm -rf {logDir}")
 os.system(f"mkdir -p {logDir}")
 
-os.system(f"rm -rf /eos/uscms/store/user/tmishra/susy/{model}/{mode}{maskTag}")
-os.system(f"mkdir -p /eos/uscms/store/user/tmishra/susy/{model}/{mode}{maskTag}")
+os.system(f"rm -rf {ANA_EOS}/susy/{model}/{mode}{maskTag}")
+os.system(f"mkdir -p {ANA_EOS}/susy/{model}/{mode}{maskTag}")
 
 os.system("rm -rf cardsSplitted DatacardList.txt")
 os.system("mkdir -p cardsSplitted")
 
-path = f"/eos/uscms/store/user/tmishra/CombinedLimit/{model}/cards/cards_Run2_{mode}/"
+path = f"{ANA_EOS}/CombinedLimit/{model}/cards/cards_Run2_{mode}/"
 os.system(f"ls -d -1 {path}*  >> DatacardList.txt")
 os.system("cd cardsSplitted && split -l 2 -d -a 3 ../DatacardList.txt")
 
@@ -77,10 +81,10 @@ while jobNumber < njobs - 1:
     fileParts.append(f"Arguments = {jobNumber} {model} {mode} {str(maskBins).lower()}\n")
     fileParts.append("Queue \n \n")
 
-    with open(f"/eos/uscms/store/user/tmishra/susy/{model}/{mode}{maskTag}/condor_sub_{jobNumber}.txt", "w") as fout:
+    with open(f"{ANA_EOS}/susy/{model}/{mode}{maskTag}/condor_sub_{jobNumber}.txt", "w") as fout:
         fout.write(''.join(fileParts))
 
-    command = f"condor_submit /eos/uscms/store/user/tmishra/susy/{model}/{mode}{maskTag}/condor_sub_{jobNumber}.txt"
+    command = f"condor_submit {ANA_EOS}/susy/{model}/{mode}{maskTag}/condor_sub_{jobNumber}.txt"
     os.system(command)
 
     jobNumber += 1

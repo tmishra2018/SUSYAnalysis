@@ -1,4 +1,8 @@
 #!/bin/bash
+# ANA_XRD (passed by the submitter): xrootd address of the analysis EOS area, cmslpc by default
+ANA_XRD=${ANA_XRD:-root://cmseos.fnal.gov//store/user/tmishra}
+XRD_SERVER=$(echo "${ANA_XRD}" | sed -E 's#^(root://[^/]+)/.*#\1#')   # root://host
+XRD_PATH=${ANA_XRD#${XRD_SERVER}/}                                     # /path on that host
 
 export jobNumber=$1
 export model=$2
@@ -61,8 +65,8 @@ if [[ "$maskBins" == "true" ]]; then
     limitDir="${limitDir}_masked_MET_200_400"
 fi
 # Output directory is created for both masked and unmasked runs (runLimit.py also creates it at submit time)
-limitPath=/store/user/tmishra/CombinedLimit/${model}/limits/${limitDir}
-xrdfs root://cmseos.fnal.gov mkdir -p ${limitPath}
+limitPath=${XRD_PATH}/CombinedLimit/${model}/limits/${limitDir}
+xrdfs ${XRD_SERVER} mkdir -p ${limitPath}
 nFailed=0
 
 if [[ "$maskBins" == "true" ]]; then
@@ -92,7 +96,7 @@ while IFS= read -r line; do
     chargino=$(awk -F '[^0-9]*' '{print $6}' filelist)
     echo "gluino ${gluino}"
     echo "chargino ${chargino}"
-    xrdcp -f root://cmseos.fnal.gov//store/user/tmishra/CombinedLimit/${model}/cards/cards_Run2_${mode}/counting_${model_lower}_${gluino}_${chargino}.txt .
+    xrdcp -f ${XRD_SERVER}/${XRD_PATH}/CombinedLimit/${model}/cards/cards_Run2_${mode}/counting_${model_lower}_${gluino}_${chargino}.txt .
     
     # Unblinded combine run
     if [[ "$maskBins" == "true" ]]; then
@@ -108,7 +112,7 @@ while IFS= read -r line; do
         combine -M AsymptoticLimits counting_${model_lower}_${gluino}_${chargino}.txt -n ${model_lower} | tee limit_${gluino}_${chargino}.txt
     fi
     # Full destination file name: a missing directory is created instead of being written as a file
-    if ! xrdcp -f limit_${gluino}_${chargino}.txt root://cmseos.fnal.gov/${limitPath}/limit_${gluino}_${chargino}.txt; then
+    if ! xrdcp -f limit_${gluino}_${chargino}.txt ${XRD_SERVER}/${limitPath}/limit_${gluino}_${chargino}.txt; then
         echo "ERROR: could not write ${limitPath}/limit_${gluino}_${chargino}.txt"
         nFailed=$((nFailed+1))
     fi
