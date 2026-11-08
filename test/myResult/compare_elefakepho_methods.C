@@ -61,9 +61,9 @@ bool total16 = false;
 TH1D* ReadCombinedEleFakeEstimate(int NBIN, int RunYear, const std::string &whichVFP,
                                    const std::string &fileTag, const std::string &histName)
 {
-    TFile *mgfile = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_mg_eleBkg_%d%s%s.root",
+    TFile *mgfile = TFile::Open(Form("%s/signalTree_mg_eleBkg_%d%s%s.root", anaOutDir().c_str(),
                                       RunYear, whichVFP.c_str(), fileTag.c_str()));
-    TFile *egfile = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_egamma_eleBkg_%d%s%s.root",
+    TFile *egfile = TFile::Open(Form("%s/signalTree_egamma_eleBkg_%d%s%s.root", anaOutDir().c_str(),
                                       RunYear, whichVFP.c_str(), fileTag.c_str()));
     if(!mgfile || mgfile->IsZombie()){
         std::cerr << "ERROR: could not open mg file for tag \"" << fileTag << "\"" << std::endl;
@@ -247,6 +247,6 @@ void compare_elefakepho_methods(int NBIN = 18)
     flatratio->Draw("same");
 
     can->Update();
-    can->SaveAs(Form("/uscms_data/d3/tmishra/Output/elefakepho_compare_%d%s.png", RunYear, whichVFP.c_str()));
-    can->SaveAs(Form("/uscms_data/d3/tmishra/Output/elefakepho_compare_%d%s.pdf", RunYear, whichVFP.c_str()));
+    can->SaveAs(Form("%s/elefakepho_compare_%d%s.png", anaOutDir().c_str(), RunYear, whichVFP.c_str()));
+    can->SaveAs(Form("%s/elefakepho_compare_%d%s.pdf", anaOutDir().c_str(), RunYear, whichVFP.c_str()));
 }

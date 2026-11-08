@@ -12,6 +12,8 @@ import os
 # run inside test/myResult (reads/writes its logs/: data logs, counting_exp templates)
 os.chdir(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../test/myResult')))
 import ROOT
+# storage locations: set by setup_paths.sh, cmslpc values otherwise
+ANA_OUT = os.environ.get('ANA_OUT', '/uscms_data/d3/tmishra/Output')
 import argparse
 from os import system
 import sys
@@ -63,7 +65,7 @@ elif RunYear == '2016' and preVFP == '0':
 else:
     whichVFP = ''
 
-file_in = ROOT.TFile(f'/uscms_data/d3/tmishra/Output/SignalSystematic_{RunYear}{whichVFP}.root', 'read')
+file_in = ROOT.TFile(f'{ANA_OUT}/SignalSystematic_{RunYear}{whichVFP}.root', 'read')
 h_rates = {}
 
 
@@ -275,8 +277,8 @@ for syst in syst_names:
 sf_name = 'CMS_SUS2411_normSF_VGamma_{}_pho{}_' + RunYear + whichVFP
 nb = n_channels // 2
 for chfile, ch, off in (('mg', 'mg', 0), ('egamma', 'eg', nb)):
-    f_vg = ROOT.TFile(f'/uscms_data/d3/tmishra/Output/signalTree_{chfile}_VGBkg_{RunYear}{whichVFP}.root', 'read')
-    f_qcd = ROOT.TFile(f'/uscms_data/d3/tmishra/Output/signalTree_{chfile}_qcd_{RunYear}{whichVFP}.root', 'read')
+    f_vg = ROOT.TFile(f'{ANA_OUT}/signalTree_{chfile}_VGBkg_{RunYear}{whichVFP}.root', 'read')
+    f_qcd = ROOT.TFile(f'{ANA_OUT}/signalTree_{chfile}_qcd_{RunYear}{whichVFP}.root', 'read')
     vg_nom, qcd_nom = f_vg.Get(f'{ch}_VGamma_norm'), f_qcd.Get(f'{ch}_qcdfakelep_norm')
     for k in range(3):
         vg_up, vg_dn = f_vg.Get(f'{ch}_VGamma_sfUp_pho{k}'), f_vg.Get(f'{ch}_VGamma_sfDown_pho{k}')
@@ -518,7 +520,7 @@ for ich in range(1,n_channels+1):
             file_out.write('{:>12s} {:>12s} {:>12s} {:>12s} {:>12s} {:>12s} '.format('-', '-', '-', '-', '-', '-'))
     file_out.write('\n')
 for chfile, ch, bins in (('mg', 'mg', range(1, n_channels//2+1)), ('egamma', 'eg', range(n_channels//2+1, n_channels+1))):
-    f_rare = ROOT.TFile(f'/uscms_data/d3/tmishra/Output/signalTree_{chfile}_rareBkg_{RunYear}{whichVFP}.root', 'read')
+    f_rare = ROOT.TFile(f'{ANA_OUT}/signalTree_{chfile}_rareBkg_{RunYear}{whichVFP}.root', 'read')
     staterror = 1.0 + f_rare.Get(f'{ch}_rare_statN').GetBinContent(1)
     f_rare.Close()
     file_out.write('{:15s} {:3s} {:6s}'.format(rare_name + '_statN_'+ch+'_'+RunYear+whichVFP,'lnN',''))

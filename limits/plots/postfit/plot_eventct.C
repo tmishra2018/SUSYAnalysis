@@ -150,8 +150,8 @@ void plot_eventct(int NBIN, TString postfitDir = "", TString yearTag = "2018")
     readNormPostFit(postfitDir, "total_background",yearTag, NBINS, tot_val,  tot_err);
 
     // ----- Data (observed) signal-region event count files -----
-    TFile *mgfile_sig  = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_mg_signal_%d%s.root",      RunYear, whichVFP.c_str()));
-    TFile *egfile_sig  = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_egamma_signal_%d%s.root",  RunYear, whichVFP.c_str()));
+    TFile *mgfile_sig  = TFile::Open(Form("%s/signalTree_mg_signal_%d%s.root", anaOutDir().c_str(),      RunYear, whichVFP.c_str()));
+    TFile *egfile_sig  = TFile::Open(Form("%s/signalTree_egamma_signal_%d%s.root", anaOutDir().c_str(),  RunYear, whichVFP.c_str()));
 
     TH1D *eg_sig = (TH1D*)egfile_sig->Get("p_eventcount");
     TH1D *mg_sig = (TH1D*)mgfile_sig->Get("p_eventcount");
@@ -163,11 +163,11 @@ void plot_eventct(int NBIN, TString postfitDir = "", TString yearTag = "2018")
         h_sig->SetBinContent(ibin+NBIN,  eg_sig->GetBinContent(ibin));  // eg channel
     }
 
-    TFile *file_t5   = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/signalTree_T5WG_%d%s.root",    RunYear, whichVFP.c_str()));
+    TFile *file_t5   = TFile::Open(Form("%s/signalTree_T5WG_%d%s.root", anaSignalTreeDir().c_str(),    RunYear, whichVFP.c_str()));
     TH1D  *p_t5wg_signal_raw   = (TH1D*)file_t5->Get("p_t5wg_1700_1000_nom");
     TH1D  *p_t5wg2_signal_raw  = (TH1D*)file_t5->Get("p_t5wg_1900_100_nom");   // additional T5Wg mass point
 
-    TFile *file_tchi = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/signalTree_TChiWG_%d%s.root",  RunYear, whichVFP.c_str()));
+    TFile *file_tchi = TFile::Open(Form("%s/signalTree_TChiWG_%d%s.root", anaSignalTreeDir().c_str(),  RunYear, whichVFP.c_str()));
     TH1D  *p_tchiwg_signal_raw = (TH1D*)file_tchi->Get("p_tchiwg_800_nom");
 
     TH1D *p_t5wg_signal   = new TH1D("p_t5wg_signal",   "", NBIN*2, 1, NBIN*2+1);
@@ -649,8 +649,8 @@ void plot_eventct(int NBIN, TString postfitDir = "", TString yearTag = "2018")
     pad2->Update();
  
     can->Update();
-    can->SaveAs(Form("/uscms_data/d3/tmishra/Output/SRbins_T5WG_%d%s_postfit_obs.png", RunYear, whichVFP.c_str()));
-    can->SaveAs(Form("/uscms_data/d3/tmishra/Output/SRbins_T5WG_%d%s_postfit_obs.pdf", RunYear, whichVFP.c_str()));
+    can->SaveAs(Form("%s/SRbins_T5WG_%d%s_postfit_obs.png", anaOutDir().c_str(), RunYear, whichVFP.c_str()));
+    can->SaveAs(Form("%s/SRbins_T5WG_%d%s_postfit_obs.pdf", anaOutDir().c_str(), RunYear, whichVFP.c_str()));
  
     TH1D *test_h = new TH1D("test_h", "", 18, 0, 18);
     test_h->SetBinErrorOption(TH1::kPoisson);

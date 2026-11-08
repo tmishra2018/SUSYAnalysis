@@ -14,8 +14,11 @@
 #   python3 factorise_rareBkg.py [dir]      (in the CMSSW environment; default dir /uscms_data/d3/tmishra/Output)
 import sys
 import ROOT
+import os
+# storage locations: set by setup_paths.sh, cmslpc values otherwise
+ANA_OUT = os.environ.get('ANA_OUT', '/uscms_data/d3/tmishra/Output')
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "/uscms_data/d3/tmishra/Output"
+OUT = sys.argv[1] if len(sys.argv) > 1 else ANA_OUT
 ERAS = ["2016preVFP", "2016postVFP", "2017", "2018"]
 # total luminosity uncertainty per period from the 3-component scheme of the datacards (convert_dict.yaml:
 # lumi_13TeV_1516_l, _151617_l, _15161718_l): 2016 1.23%, 2017 0.82%, 2018 0.84% (Run 2 combination: merge678.py)

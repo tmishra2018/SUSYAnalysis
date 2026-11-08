@@ -1,4 +1,5 @@
 #include <iostream>
+#include "../../include/analysis_paths.h"
 #include <fstream>
 #include <sstream>
 #include <map>
@@ -139,7 +140,7 @@ void plotPieChart(map<string, float> values,
 
     pie.Draw("");   // 2D pie
 
-    string outputPath = "/uscms_data/d3/tmishra/Output/"
+    string outputPath = anaOutDir() + "/"
                       + channel + "_" + regionTag + "_" + year;
 
     if (!vfp_string.empty()) {

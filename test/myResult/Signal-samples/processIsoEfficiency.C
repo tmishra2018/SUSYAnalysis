@@ -1,4 +1,5 @@
 #include <TFile.h>
+#include "../../../include/analysis_paths.h"
 #include <TTree.h>
 #include <TH1F.h>
 #include <TH2F.h>
@@ -109,14 +110,14 @@ void processIsoEfficiency() {
     // Signal trees per era/model. Note: these are the baseline (uncut) resTree
     // files; the isolation cut is applied in-macro rather than via a pre-skim.
     const std::vector<std::pair<std::string, std::string>> inputFiles = {
-        {"/uscms/home/tmishra/nobackup/signal_trees/resTree_TChiWG_2016postVFP.root", "TChiWG_2016postVFP"},
-        {"/uscms/home/tmishra/nobackup/signal_trees/resTree_TChiWG_2016preVFP.root",  "TChiWG_2016preVFP"},
-        {"/uscms/home/tmishra/nobackup/signal_trees/resTree_TChiWG_2017.root",        "TChiWG_2017"},
-        {"/uscms/home/tmishra/nobackup/signal_trees/resTree_TChiWG_2018.root",        "TChiWG_2018"},
-        {"/uscms/home/tmishra/nobackup/signal_trees/resTree_T5Wg_2016postVFP.root",   "T5WG_2016postVFP"},
-        {"/uscms/home/tmishra/nobackup/signal_trees/resTree_T5Wg_2016preVFP.root",    "T5WG_2016preVFP"},
-        {"/uscms/home/tmishra/nobackup/signal_trees/resTree_T5Wg_2017.root",          "T5WG_2017"},
-        {"/uscms/home/tmishra/nobackup/signal_trees/resTree_T5Wg_2018.root",          "T5WG_2018"}
+        {anaSignalTreeDir() + "/resTree_TChiWG_2016postVFP.root", "TChiWG_2016postVFP"},
+        {anaSignalTreeDir() + "/resTree_TChiWG_2016preVFP.root",  "TChiWG_2016preVFP"},
+        {anaSignalTreeDir() + "/resTree_TChiWG_2017.root",        "TChiWG_2017"},
+        {anaSignalTreeDir() + "/resTree_TChiWG_2018.root",        "TChiWG_2018"},
+        {anaSignalTreeDir() + "/resTree_T5Wg_2016postVFP.root",   "T5WG_2016postVFP"},
+        {anaSignalTreeDir() + "/resTree_T5Wg_2016preVFP.root",    "T5WG_2016preVFP"},
+        {anaSignalTreeDir() + "/resTree_T5Wg_2017.root",          "T5WG_2017"},
+        {anaSignalTreeDir() + "/resTree_T5Wg_2018.root",          "T5WG_2018"}
     };
 
     const std::string isoBranchNameMuon     = "MuMiniIso";

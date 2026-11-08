@@ -143,7 +143,7 @@ void plot_invmass(int channel = 1)
     const TString     xTitle  = (channel == 1) ? "m_{e#gamma} (GeV)" : "m_{#mu#gamma} (GeV)";
     const std::string yearTag = std::to_string(RunYear) + whichVFP;
     const std::string uniq    = chPre + "_" + yearTag;              // keeps ROOT object names unique
-    const std::string outDir  = "/uscms_data/d3/tmishra/Output/";
+    const std::string outDir  = anaOutDir() + "/";
     cout << "Channel: " << chFile << "\tYear: " << RunYear << "\t" << whichVFP << endl;
 
     // =========================================================================

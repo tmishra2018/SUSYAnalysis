@@ -1,5 +1,6 @@
 // source : /uscms_data/d3/mengleis/CMSSW_Work/CMSSW_7_4_7/src/HiggsAnalysis/CombinedLimit/DataCard/TChiWG_Unblind_Data/test_limit.C
 #include<string>
+#include "../../include/analysis_paths.h"
 #include<iostream>
 #include<fstream>
 #include<sstream>
@@ -46,7 +47,7 @@ double xserror[]={26.3602,20.0201,15.4539,12.0956,9.61659,7.73547,6.2389,5.05005
 // Set kExpTag = "expected" to reproduce the old behaviour (expected from a
 // separate cards_Run2_splusb run) for a side-by-side comparison.
 // ============================================================================
-static const std::string kLimitDir = "/eos/uscms/store/user/tmishra/CombinedLimit/TChiWG/limits/limits_Run2/";
+static const std::string kLimitDir = anaEosDir() + "/CombinedLimit/TChiWG/limits/limits_Run2/";
 static const std::string kObsTag   = "observed";   // limit_<tag>_<mass>.txt from the unblind cards
 static const std::string kExpTag   = "observed";   // same file -> same run as the observed limit
 static const int  kMassStart = 300;
@@ -573,5 +574,5 @@ void plot_limit(){//main
 	 TLatex *leg_obs = new TLatex(0.62,0.2, "Observed");
 	 leg_obs->SetTextSize(0.12);
    leg_obs->Draw(); 
-	 thecanvas->SaveAs("/uscms_data/d3/tmishra/Output/TChiWG_Run2_2016-17-2018.pdf");
+	 thecanvas->SaveAs((anaOutDir() + "/TChiWG_Run2_2016-17-2018.pdf").c_str());
 }

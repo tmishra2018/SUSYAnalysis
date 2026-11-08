@@ -12,6 +12,9 @@ import os
 # run inside test/myResult (reads/writes its logs/: data logs, counting_exp templates)
 os.chdir(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../test/myResult')))
 import ROOT
+# storage locations: set by setup_paths.sh, cmslpc values otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
+ANA_SIGTREES = os.environ.get('ANA_SIGTREES', '/uscms/home/tmishra/nobackup/signal_trees')
 from os import system
 import sys
 
@@ -61,14 +64,14 @@ else:
 
 # NEW: output folder is mode-specific; datacard filename stays the same
 if RunYear == '2016':
-    base_path = f'/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_{RunYear}{whichVFP}'
+    base_path = f'{ANA_EOS}/CombinedLimit/T5WG/cards/cards_{RunYear}{whichVFP}'
 else:
-    base_path = f'/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/cards/cards_{RunYear}'
+    base_path = f'{ANA_EOS}/CombinedLimit/T5WG/cards/cards_{RunYear}'
 
 output_file_path = f'{base_path}_{obs_mode}/'
 os.makedirs(output_file_path, exist_ok=True)
 
-susy_in = ROOT.TFile(f'/uscms/home/tmishra/nobackup/signal_trees/signalTree_T5WG_{RunYear}{whichVFP}.root', 'read')
+susy_in = ROOT.TFile(f'{ANA_SIGTREES}/signalTree_T5WG_{RunYear}{whichVFP}.root', 'read')
 syst_names = ['jes','jer','esf','esfpho','scale','eleshape','jetshape','qcdshape','xs','lumi','isr','qcdscale']
 
 # Cross section uncertainty for rare process

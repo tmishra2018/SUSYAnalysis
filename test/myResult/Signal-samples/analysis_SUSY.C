@@ -86,7 +86,7 @@ void analysis_SUSY(int Year, bool ISpreVFP, const char *Sample){
 	char* inputfile = new char[300];
 
         TChain* es = new TChain("ggNtuplizer/EventTree");
-        sprintf(inputfile,"/eos/uscms/store/user/tmishra/InputFilesMC/%s/%s_%d%s.root",Sample,Sample,Year,whichVFP.c_str());
+        sprintf(inputfile,"%s/%s/%s_%d%s.root", lpcMCDir().c_str(),Sample,Sample,Year,whichVFP.c_str());
   	es->Add(inputfile);
 	//const unsigned nEvts = 10000;
 	const unsigned nEvts = es->GetEntries();
@@ -132,7 +132,7 @@ void analysis_SUSY(int Year, bool ISpreVFP, const char *Sample){
 
         RunType datatype(MC);
         std::ostringstream outputname;
-        outputname << "/uscms/home/tmishra/nobackup/signal_trees/resTree_"<<Sample<<"_"<<Year<<whichVFP<<".root";
+        outputname << anaSignalTreeDir() << "/resTree_"<<Sample<<"_"<<Year<<whichVFP<<".root";
 
 	int SUSYtype(-1);
 	if(strstr(inputfile, "T5Wg") != NULL){

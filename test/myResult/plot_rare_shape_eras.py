@@ -6,10 +6,13 @@
 import math
 import sys
 import ROOT
+import os
+# storage locations: set by setup_paths.sh, cmslpc values otherwise
+ANA_OUT = os.environ.get('ANA_OUT', '/uscms_data/d3/tmishra/Output')
 ROOT.gROOT.SetBatch(True)
 ROOT.gStyle.SetOptStat(0)
 
-OUT = "/uscms_data/d3/tmishra/Output"
+OUT = ANA_OUT
 outdir = sys.argv[1] if len(sys.argv) > 1 else "."
 ERAS = ["2016preVFP", "2016postVFP", "2017", "2018"]
 STYLE = {"2016preVFP": (ROOT.kBlue + 1, 20), "2016postVFP": (ROOT.kAzure + 7, 21), "2017": (ROOT.kGreen + 2, 22),

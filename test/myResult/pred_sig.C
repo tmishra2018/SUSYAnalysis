@@ -35,8 +35,8 @@ void pred_sig(){
 
 	//************ Signal Tree **********************//
 	TChain *sigtree = new TChain("signalTree");
-        if(channelType==1)sigtree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
-        if(channelType==2)sigtree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+        if(channelType==1)sigtree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+        if(channelType==2)sigtree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
   	int   run(0);
   	Long64_t  event(0);
@@ -117,7 +117,7 @@ void pred_sig(){
 	}
 
 	std::ostringstream outputname;
-  	outputname << "/uscms_data/d3/tmishra/Output/";
+  	outputname << anaOutDir() << "/";
 	switch(anatype){
 		case 0: outputname << "controlTree_";break;
 		case 1: outputname << "bkgTree_";break;	

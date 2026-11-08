@@ -136,20 +136,20 @@ void plot_newbkg(){
 	std::ostringstream rarename; rarename.str(""); 
 
 	 if(ichannel == 1){
-                        signame << "/uscms_data/d3/tmishra/Output/signalTree_egamma_signal_" << RunYear<<whichVFP <<".root";
-                        elename << "/uscms_data/d3/tmishra/Output/signalTree_egamma_eleBkg_" << RunYear<<whichVFP <<".root";
-                        jetname << "/uscms_data/d3/tmishra/Output/signalTree_egamma_jetbkg_" << RunYear<<whichVFP <<".root";
-                        qcdname << "/uscms_data/d3/tmishra/Output/signalTree_egamma_qcd_" << RunYear<<whichVFP <<".root";
-                        VGname  << "/uscms_data/d3/tmishra/Output/signalTree_egamma_VGBkg_" << RunYear<<whichVFP <<".root";
-                        rarename << "/uscms_data/d3/tmishra/Output/signalTree_egamma_rareBkg_" << RunYear<<whichVFP <<".root";
+                        signame << anaOutDir() << "/signalTree_egamma_signal_" << RunYear<<whichVFP <<".root";
+                        elename << anaOutDir() << "/signalTree_egamma_eleBkg_" << RunYear<<whichVFP <<".root";
+                        jetname << anaOutDir() << "/signalTree_egamma_jetbkg_" << RunYear<<whichVFP <<".root";
+                        qcdname << anaOutDir() << "/signalTree_egamma_qcd_" << RunYear<<whichVFP <<".root";
+                        VGname  << anaOutDir() << "/signalTree_egamma_VGBkg_" << RunYear<<whichVFP <<".root";
+                        rarename << anaOutDir() << "/signalTree_egamma_rareBkg_" << RunYear<<whichVFP <<".root";
         }
         else if(ichannel == 2){
-                        signame << "/uscms_data/d3/tmishra/Output/signalTree_mg_signal_" << RunYear<<whichVFP <<".root";
-                        elename << "/uscms_data/d3/tmishra/Output/signalTree_mg_eleBkg_" << RunYear<<whichVFP <<".root";
-                        jetname << "/uscms_data/d3/tmishra/Output/signalTree_mg_jetbkg_" << RunYear<<whichVFP <<".root";
-                        qcdname << "/uscms_data/d3/tmishra/Output/signalTree_mg_qcd_" << RunYear<<whichVFP <<".root";
-                        VGname  << "/uscms_data/d3/tmishra/Output/signalTree_mg_VGBkg_" << RunYear<<whichVFP <<".root";
-                        rarename << "/uscms_data/d3/tmishra/Output/signalTree_mg_rareBkg_" << RunYear<<whichVFP <<".root";
+                        signame << anaOutDir() << "/signalTree_mg_signal_" << RunYear<<whichVFP <<".root";
+                        elename << anaOutDir() << "/signalTree_mg_eleBkg_" << RunYear<<whichVFP <<".root";
+                        jetname << anaOutDir() << "/signalTree_mg_jetbkg_" << RunYear<<whichVFP <<".root";
+                        qcdname << anaOutDir() << "/signalTree_mg_qcd_" << RunYear<<whichVFP <<".root";
+                        VGname  << anaOutDir() << "/signalTree_mg_VGBkg_" << RunYear<<whichVFP <<".root";
+                        rarename << anaOutDir() << "/signalTree_mg_rareBkg_" << RunYear<<whichVFP <<".root";
         }
 
 
@@ -160,8 +160,8 @@ void plot_newbkg(){
 	TFile *file_VG  = TFile::Open(VGname.str().c_str());
 	TFile *file_rare= TFile::Open(rarename.str().c_str()); 
 
-	TFile *file_t5 = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/signalTree_T5WG_%d%s.root",RunYear, whichVFP.c_str()));
-	TFile *file_tchi = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/signalTree_TChiWG_%d%s.root",RunYear, whichVFP.c_str()));
+	TFile *file_t5 = TFile::Open(Form("%s/signalTree_T5WG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
+	TFile *file_tchi = TFile::Open(Form("%s/signalTree_TChiWG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
 	
 	TH1D *p_t5wg_MET_signal_1700_1000= (TH1D*)file_t5->Get("p_t5wg_MET_signal_1700_1000_mg");
 	TH1D *p_tchiwg_MET_signal_800  = (TH1D*)file_tchi->Get("p_tchiwg_MET_signal_mg");
@@ -388,18 +388,18 @@ const int nSigHTBins= sizeof(sigHTBins)/sizeof(sigHTBins[0]) -1;
 	std::ostringstream htplot;  htplot.str("");
 
 	if(ichannel == 1){
-                        etplot << "/eos/uscms/store/user/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_egamma_pt_" << RunYear<<whichVFP <<".pdf";
-                        ptplot << "/eos/uscms/store/user/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_egamma_leppt_" << RunYear<<whichVFP <<".pdf";
-                        metplot << "/eos/uscms/store/user/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_egamma_met_" << RunYear<<whichVFP <<".pdf";
-                        mtplot << "/eos/uscms/store/user/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_egamma_mt_" << RunYear<<whichVFP <<".pdf";
-                        htplot << "/eos/uscms/store/user/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_egamma_ht_" << RunYear<<whichVFP <<".pdf";
+                        etplot << anaEosDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_egamma_pt_" << RunYear<<whichVFP <<".pdf";
+                        ptplot << anaEosDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_egamma_leppt_" << RunYear<<whichVFP <<".pdf";
+                        metplot << anaEosDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_egamma_met_" << RunYear<<whichVFP <<".pdf";
+                        mtplot << anaEosDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_egamma_mt_" << RunYear<<whichVFP <<".pdf";
+                        htplot << anaEosDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_egamma_ht_" << RunYear<<whichVFP <<".pdf";
         }
         else if(ichannel == 2){
-                        etplot << "/eos/uscms/store/user/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_mg_pt_" << RunYear<<whichVFP <<".pdf";
-                        ptplot << "/eos/uscms/store/user/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_mg_leppt_" << RunYear<<whichVFP <<".pdf";
-                        metplot << "/eos/uscms/store/user/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_mg_met_" << RunYear<<whichVFP <<".pdf";
-                        mtplot << "/eos/uscms/store/user/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_mg_mt_" << RunYear<<whichVFP <<".pdf";
-                        htplot << "/eos/uscms/store/user/tmishra/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_mg_ht_" << RunYear<<whichVFP <<".pdf";
+                        etplot << anaEosDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_mg_pt_" << RunYear<<whichVFP <<".pdf";
+                        ptplot << anaEosDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_mg_leppt_" << RunYear<<whichVFP <<".pdf";
+                        metplot << anaEosDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_mg_met_" << RunYear<<whichVFP <<".pdf";
+                        mtplot << anaEosDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_mg_mt_" << RunYear<<whichVFP <<".pdf";
+                        htplot << anaEosDir() << "/Background/plots/"<<RunYear<<whichVFP<<"/"<<whichChannel<<"/"<<"SIGNAL_mg_ht_" << RunYear<<whichVFP <<".pdf";
         }
 	
 	const int col_ewk = TColor::GetColor("#b9ac70");

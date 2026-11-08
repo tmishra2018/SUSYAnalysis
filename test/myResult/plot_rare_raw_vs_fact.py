@@ -9,12 +9,15 @@ import math
 import os
 import sys
 import ROOT
+# storage locations: set by setup_paths.sh, cmslpc values otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
+ANA_OUT = os.environ.get('ANA_OUT', '/uscms_data/d3/tmishra/Output')
 ROOT.gROOT.SetBatch(True)
 ROOT.gStyle.SetOptStat(0)
 ROOT.gStyle.SetEndErrorSize(0)
 
-OUT = "/uscms_data/d3/tmishra/Output"
-outdir = sys.argv[1] if len(sys.argv) > 1 else "/eos/uscms/store/user/tmishra/SUSYAnalysis_out/test/myResult/rare_raw_vs_fact"
+OUT = ANA_OUT
+outdir = sys.argv[1] if len(sys.argv) > 1 else f"{ANA_EOS}/SUSYAnalysis_out/test/myResult/rare_raw_vs_fact"
 os.makedirs(outdir, exist_ok=True)
 ERAS = ["2016preVFP", "2016postVFP", "2017", "2018"]
 LABEL = {"mg": "#mu#gamma", "eg": "e#gamma"}

@@ -2,11 +2,15 @@ import os
 import numpy as np
 import re
 import ROOT
+# storage locations: set by setup_paths.sh, cmslpc values otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
+ANA_OUT = os.environ.get('ANA_OUT', '/uscms_data/d3/tmishra/Output')
+ANA_SIGTREES = os.environ.get('ANA_SIGTREES', '/uscms/home/tmishra/nobackup/signal_trees')
 import argparse
 
 import sys
 from pathlib import Path
-cmsstyle_path = Path("/uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src/cmsstyle/src")
+cmsstyle_path = Path(__file__).resolve().parents[3] / "cmsstyle" / "src"   # <CMSSW>/src/cmsstyle/src
 if str(cmsstyle_path) not in sys.path:
     sys.path.insert(0, str(cmsstyle_path))
 
@@ -24,12 +28,12 @@ args = parser.parse_args()
 year     = args.year
 
 # SUS-17-012 reference limits (observed only)
-limdirdata_SUS17012 = '/uscms_data/d3/mengleis/CMSSW_Work/CMSSW_7_4_7/src/HiggsAnalysis/CombinedLimit/DataCard/T5WG_Defense/Limit/'
+limdirdata_SUS17012 = f'{ANA_EOS}/SUS17012_limits/T5WG/'
 
 # Current Run-2 analysis
-limdirdata = f'/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/limits/limits_{year}_unblind/'   # observed
+limdirdata = f'{ANA_EOS}/CombinedLimit/T5WG/limits/limits_{year}_unblind/'   # observed
 
-file_in    = ROOT.TFile('/uscms/home/tmishra/nobackup/signal_trees/signalTree_T5WG_678.root', 'read')
+file_in    = ROOT.TFile(f'{ANA_SIGTREES}/signalTree_T5WG_678.root', 'read')
 h_SUSYmass = file_in.Get('SUSYMass')
 ROOT.gStyle.SetOptStat(0)
 
@@ -371,9 +375,9 @@ la_limit.DrawLatex(0.26, 0.855,
 
 
 ROOT.gPad.RedrawAxis('G')
-cmsstyle.SaveCanvas(c_limit, f'/uscms_data/d3/tmishra/Output/T5WG_Run2_2016-17-2018.pdf')
+cmsstyle.SaveCanvas(c_limit, f'{ANA_OUT}/T5WG_Run2_2016-17-2018.pdf')
 
-file_out = ROOT.TFile(f'/uscms_data/d3/tmishra/Output/T5WG_{year}.root', 'RECREATE')
+file_out = ROOT.TFile(f'{ANA_OUT}/T5WG_{year}.root', 'RECREATE')
 file_out.cd()
 for obj in [h_xSecLimit, h_xSecMerge,
             g_expMid, g_expDown, g_expUp, g_exp2Down, g_exp2Up,

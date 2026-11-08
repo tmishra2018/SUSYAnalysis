@@ -29,7 +29,7 @@ void loadSignalISRWeights(int year, bool isPreVFP){
 	for(int ch = 1; ch <= 2; ch++){
 		std::vector<double> &w = (ch == 1) ? isrW_eg : isrW_mg;
 		w.clear();
-		std::ifstream f(Form("/eos/uscms/store/user/tmishra/ISRweighting/ISRweights_%s_%s.txt", tag.c_str(), ch == 1 ? "egamma" : "mgamma"));
+		std::ifstream f(Form("%s/ISRweighting/ISRweights_%s_%s.txt", anaEosDir().c_str(), tag.c_str(), ch == 1 ? "egamma" : "mgamma"));
 		std::string line;
 		while(std::getline(f, line)){
 			if(line.empty() || line[0] == '#') continue;
@@ -83,15 +83,15 @@ void analysis_TChiWG(){//main
     		lumi_eg = lumi_678_DoubleEG;
     		lumi_mg = lumi_678_MuonEG;}
 
-  	gSystem->Load("/uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src/SUSYAnalysis/lib/libAnaClasses.so");
+  	gSystem->Load((anaBaseDir() + "/lib/libAnaClasses.so").c_str());
 
-	TFile xSecFile("/uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src/SUSYAnalysis/test/cross/ULsusyCrossSection.root");
+	TFile xSecFile((anaBaseDir() + "/test/cross/ULsusyCrossSection.root").c_str());
 	TH1D *p_crosssection_tchiwg = (TH1D*)xSecFile.Get("p_charginoSec");
 	TH1D *p_crosssection_t5wg   = (TH1D*)xSecFile.Get("p_gluinoxSec");
 	TH1D *p_crosssection_t6wg   = (TH1D*)xSecFile.Get("p_squarkxSec");
 
 	TChain *datachain = new TChain("signalTree");
-	datachain->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+	datachain->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 	TH1D *p_PU_data = new TH1D("p_PU_data",";N_{vtx};",100,0,100); 
   	datachain->Draw("nVertex >> p_PU_data");
 	p_PU_data->Scale(1.0/p_PU_data->Integral(1,101));
@@ -99,7 +99,7 @@ void analysis_TChiWG(){//main
 	std::ostringstream histname;
 	loadSignalISRWeights(RunYear, preVFP);
 	//**************   T5WG  *************************** //
-	TFile *file_t5wg = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/resTree_T5Wg_%d%s.root",RunYear, whichVFP.c_str()));
+	TFile *file_t5wg = TFile::Open(Form("%s/resTree_T5Wg_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
   	TTree *tree_t5wg = (TTree*)file_t5wg->Get("SUSYtree");
 	float Mgluino_t5wg(0);
   	float Mchargino_t5wg(0);
@@ -116,7 +116,7 @@ void analysis_TChiWG(){//main
 	TH2D *t5wg_isrSum[2] = {0, 0};
 	tree_t5wg->SetBranchAddress("ScaleSystWeight",&ScaleSystWeight_t5wg);
 
-	TFile *outputfile_t5wg = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/signalTree_T5WG_%d%s.root",RunYear, whichVFP.c_str()),"RECREATE");
+	TFile *outputfile_t5wg = TFile::Open(Form("%s/signalTree_T5WG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()),"RECREATE");
 	outputfile_t5wg->cd();
 
 	double xBins[] = {950, 1050, 1150, 1250, 1350, 1450, 1550, 1650, 1750, 1850, 1950, 2025, 2075, 2125 	 };
@@ -315,7 +315,7 @@ void analysis_TChiWG(){//main
 	
 	TChain *mgtree_t5wg;
   	mgtree_t5wg = new TChain("mgTree","mgTree");
-	mgtree_t5wg->Add(Form("/uscms/home/tmishra/nobackup/signal_trees/resTree_T5Wg_%d%s.root",RunYear, whichVFP.c_str()));
+	mgtree_t5wg->Add(Form("%s/resTree_T5Wg_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
   	float phoEt_t5wg_mg(0);
   	float phoEta_t5wg_mg(0);
   	float lepPt_t5wg_mg(0);
@@ -473,7 +473,7 @@ void analysis_TChiWG(){//main
 
   TChain *egtree_t5wg;
   egtree_t5wg = new TChain("egTree","egTree");
-  egtree_t5wg->Add(Form("/uscms/home/tmishra/nobackup/signal_trees/resTree_T5Wg_%d%s.root",RunYear, whichVFP.c_str()));
+  egtree_t5wg->Add(Form("%s/resTree_T5Wg_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
   float phoEt_t5wg_eg(0);
   float phoEta_t5wg_eg(0);
   float lepPt_t5wg_eg(0);
@@ -863,7 +863,7 @@ void analysis_TChiWG(){//main
 
 
 	// ****************   TChiWG ***************************
-	TFile *file_tchiwg = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/resTree_TChiWG_%d%s.root",RunYear, whichVFP.c_str()));
+	TFile *file_tchiwg = TFile::Open(Form("%s/resTree_TChiWG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
   	TTree *tree_tchiwg = (TTree*)file_tchiwg->Get("SUSYtree");
   	float Mchargino_tchiwg(0);
   	float Mneutralino_tchiwg(0);
@@ -878,7 +878,7 @@ void analysis_TChiWG(){//main
 	TH1D *tchiwg_isrSum[2] = {0, 0};
 	tree_tchiwg->SetBranchAddress("ScaleSystWeight",&ScaleSystWeight_tchiwg);
 
-	TFile *outputfile_tchiwg = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/signalTree_TChiWG_%d%s.root",RunYear, whichVFP.c_str()),"RECREATE");
+	TFile *outputfile_tchiwg = TFile::Open(Form("%s/signalTree_TChiWG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()),"RECREATE");
 	outputfile_tchiwg->cd();
 
 	TH1D *p_TChiWGMASS = new TH1D("p_TChiWGMASS","",40,287.5,1287.5);
@@ -1020,7 +1020,7 @@ void analysis_TChiWG(){//main
 
   TChain *mgtree_tchiwg;
   mgtree_tchiwg = new TChain("mgTree","mgTree");
-  mgtree_tchiwg->Add(Form("/uscms/home/tmishra/nobackup/signal_trees/resTree_TChiWG_%d%s.root",RunYear, whichVFP.c_str()));
+  mgtree_tchiwg->Add(Form("%s/resTree_TChiWG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
   float phoEt_tchiwg_mg(0);
   float phoEta_tchiwg_mg(0);
   float lepPt_tchiwg_mg(0);
@@ -1126,7 +1126,7 @@ void analysis_TChiWG(){//main
 	}
   TChain *egtree_tchiwg;
   egtree_tchiwg = new TChain("egTree","egTree");
-  egtree_tchiwg->Add(Form("/uscms/home/tmishra/nobackup/signal_trees/resTree_TChiWG_%d%s.root",RunYear, whichVFP.c_str()));
+  egtree_tchiwg->Add(Form("%s/resTree_TChiWG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
   float phoEt_tchiwg_eg(0);
   float phoEta_tchiwg_eg(0);
   float lepPt_tchiwg_eg(0);
@@ -1394,7 +1394,7 @@ void analysis_TChiWG(){//main
 
 	// ************   T6WG  ***************************
 
-  TFile *file_t6wg = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/resTree_T6WG_%d%s.root",RunYear, whichVFP.c_str()));
+  TFile *file_t6wg = TFile::Open(Form("%s/resTree_T6WG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
   TTree *tree_t6wg = (TTree*)file_t6wg->Get("SUSYtree");
 	float Msquark_t6wg(0);
   float Mchargino_t6wg(0);
@@ -1407,7 +1407,7 @@ void analysis_TChiWG(){//main
 	tree_t6wg->SetBranchAddress("ISRPt", &ISRPt_t6wg);
 	TH2D *t6wg_isrSum[2] = {0, 0};
 	tree_t6wg->SetBranchAddress("ScaleSystWeight",&ScaleSystWeight_t6wg);
-	TFile *outputfile_t6wg = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/signalTree_T6WG_%d%s.root",RunYear, whichVFP.c_str()),"RECREATE");
+	TFile *outputfile_t6wg = TFile::Open(Form("%s/signalTree_T6WG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()),"RECREATE");
 	outputfile_t6wg->cd();
 
 	TH2D *p_T6WGMASS = new TH2D("T6WGSUSYMass","",nXbins, xBins, nYbins, yBins);
@@ -1557,7 +1557,7 @@ void analysis_TChiWG(){//main
 
   TChain *mgtree_t6wg;
   mgtree_t6wg = new TChain("mgTree","mgTree");
-  mgtree_t6wg->Add(Form("/uscms/home/tmishra/nobackup/signal_trees/resTree_T6WG_%d%s.root",RunYear, whichVFP.c_str()));
+  mgtree_t6wg->Add(Form("%s/resTree_T6WG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
   float phoEt_t6wg_mg(0);
   float phoEta_t6wg_mg(0);
   float lepPt_t6wg_mg(0);
@@ -1672,7 +1672,7 @@ void analysis_TChiWG(){//main
 
   TChain *egtree_t6wg;
   egtree_t6wg = new TChain("egTree","egTree");
-  egtree_t6wg->Add(Form("/uscms/home/tmishra/nobackup/signal_trees/resTree_T6WG_%d%s.root",RunYear, whichVFP.c_str()));
+  egtree_t6wg->Add(Form("%s/resTree_T6WG_%d%s.root", anaSignalTreeDir().c_str(),RunYear, whichVFP.c_str()));
   float phoEt_t6wg_eg(0);
   float phoEta_t6wg_eg(0);
   float lepPt_t6wg_eg(0);

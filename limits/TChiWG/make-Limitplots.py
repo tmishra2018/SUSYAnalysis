@@ -5,6 +5,10 @@ import os
 import numpy as np
 import re
 import ROOT
+# storage locations: set by setup_paths.sh, cmslpc values otherwise
+ANA_EOS = os.environ.get('ANA_EOS', '/eos/uscms/store/user/tmishra')
+ANA_OUT = os.environ.get('ANA_OUT', '/uscms_data/d3/tmishra/Output')
+ANA_SIGTREES = os.environ.get('ANA_SIGTREES', '/uscms/home/tmishra/nobackup/signal_trees')
 import argparse
 import sys
 ROOT.gROOT.SetBatch(ROOT.kTRUE)
@@ -19,14 +23,14 @@ year = args.year
 met1 = args.METbin1
 met2 = args.METbin2
 
-limdirdata = '/uscms_data/d3/mengleis/CMSSW_Work/CMSSW_7_4_7/src/HiggsAnalysis/CombinedLimit/DataCard/T5WG_Defense/Limit/'
+limdirdata = f'{ANA_EOS}/SUS17012_limits/T5WG/'
 #limdir = '/uscms_data/d3/mengleis/CMSSW_Work/CMSSW_7_4_7/src/HiggsAnalysis/CombinedLimit/DataCard/T5WG_Defense/Limit/'
-limdir = f'/eos/uscms/store/user/tmishra/CombinedLimit/T5WG/limits/limits_{year}/'
+limdir = f'{ANA_EOS}/CombinedLimit/T5WG/limits/limits_{year}/'
 
 gluino_masses = np.array([])
 neutralino_masses = np.array([])
 
-file_in = ROOT.TFile(f'/uscms/home/tmishra/nobackup/signal_trees/signalTree_T5WG_{year}.root', 'read')  # seems correct
+file_in = ROOT.TFile(f'{ANA_SIGTREES}/signalTree_T5WG_{year}.root', 'read')  # seems correct
 # problem in datacards. diagnose more on differences in the datacards. 
 h_SUSYmass = file_in.Get('SUSYMass')
 
@@ -349,9 +353,9 @@ la_limit.DrawLatex(0.1, 0.85, 'pp #rightarrow #tilde{g}#tilde{g}, #tilde{g} #rig
 #la_limit.DrawLatex(0.2, 0.84, 'NLO + NLL exclusion')
 
 c_limit.Draw()
-c_limit.SaveAs(f'/uscms_data/d3/tmishra/Output/T5WG_{year}.png')
+c_limit.SaveAs(f'{ANA_OUT}/T5WG_{year}.png')
 
-file_out = ROOT.TFile(f'/uscms_data/d3/tmishra/Output/T5WG_{year}.root', 'RECREATE')
+file_out = ROOT.TFile(f'{ANA_OUT}/T5WG_{year}.root', 'RECREATE')
 file_out.cd()
 h_xSecLimit.Write()
 g_expectedLimit.Write()

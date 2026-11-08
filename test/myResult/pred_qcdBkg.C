@@ -48,8 +48,8 @@ void pred_qcdBkg(){
 
         if(!toDeriveScale){
                 if(useVarSF){
-                        if(channelType == 1)NormFile = TFile::Open(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/VGammaScaleHist_eg_%d%s.root",RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str() ));
-                        else if(channelType == 2)NormFile = TFile::Open(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/VGammaScaleHist_mg_%d%s.root",RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
+                        if(channelType == 1)NormFile = TFile::Open(Form("%s/VGamma/%d%s/VGammaScaleHist_eg_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str() ));
+                        else if(channelType == 2)NormFile = TFile::Open(Form("%s/VGamma/%d%s/VGammaScaleHist_mg_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str(),RunYear,whichVFP.c_str()));
                         hQCD = (TH1D*)NormFile->Get("QCDfake_ht");}
 
                         if(channelType == 1){
@@ -192,8 +192,8 @@ void pred_qcdBkg(){
 // ********** fake lepton tree ************** //
        TChain *fakeEtree = new TChain("fakeLepTree","fakeLepTree");
 
-       if(channelType==1)fakeEtree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
-       if(channelType==2)fakeEtree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+       if(channelType==1)fakeEtree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
+       if(channelType==2)fakeEtree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
        int   run(0);
        Long64_t event(0);
@@ -269,7 +269,7 @@ void pred_qcdBkg(){
 		if(!toDeriveScale and usePhoPtSF){
 			static TH1D *hQCDpho = nullptr, *hQCDphoDn = nullptr, *hQCDphoUp = nullptr;
 			static double fixQCD = factorQCD_fixed, fixQCDUP = factorQCDUP_fixed;
-			if(!hQCDpho){ TFile *fpho = TFile::Open(Form("/eos/uscms/store/user/tmishra/VGamma/%d%s/VGammaScaleHist_%s_%d%s.root",RunYear,whichVFP.c_str(),(channelType == 1 ? "eg" : "mg"),RunYear,whichVFP.c_str())); hQCDpho = (TH1D*)fpho->Get("QCDfake_pho");
+			if(!hQCDpho){ TFile *fpho = TFile::Open(Form("%s/VGamma/%d%s/VGammaScaleHist_%s_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str(),(channelType == 1 ? "eg" : "mg"),RunYear,whichVFP.c_str())); hQCDpho = (TH1D*)fpho->Get("QCDfake_pho");
 				hQCDphoDn = (TH1D*)fpho->Get("QCDfake_pho_errDown"); hQCDphoUp = (TH1D*)fpho->Get("QCDfake_pho_errUp");
 				if(!hQCDphoDn || !hQCDphoUp){ cout << "ERROR: QCDfake_pho_errDown/Up missing, rerun plotVGammaScales.C" << endl; return; }}
 			int phoBin = hQCDpho->FindBin(std::min<double>(phoEt, hQCDpho->GetXaxis()->GetXmax() - 1e-3));
@@ -446,7 +446,7 @@ void pred_qcdBkg(){
 	}
 
 	std::ostringstream outputname;
-	outputname << "/uscms_data/d3/tmishra/Output/";
+	outputname << anaOutDir() << "/";
 	switch(anatype){
 		case 0: outputname << "controlTree_";break;
 		case 1: outputname << "bkgTree_";break;	

@@ -173,20 +173,20 @@ void plot_eventct(int NBIN)
     //     VG   : V+gamma (Wgamma / Zgamma) background
     //     rare : rare electroweak backgrounds (ttgamma, WWgamma, WZgamma, ...)
     // =========================================================================
-    TFile *mgfile_ele  = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_mg_eleBkg_%d%s.root",    RunYear, whichVFP.c_str()));
-    TFile *mgfile_jet  = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_mg_jetbkg_%d%s.root",    RunYear, whichVFP.c_str()));
-    TFile *mgfile_qcd  = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_mg_qcd_%d%s.root",       RunYear, whichVFP.c_str()));
-    TFile *mgfile_VG   = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_mg_VGBkg_%d%s.root",     RunYear, whichVFP.c_str()));
-    TFile *mgfile_rare = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_mg_rareBkg_%d%s.root",   RunYear, whichVFP.c_str()));
-    TFile *egfile_ele  = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_egamma_eleBkg_%d%s.root",  RunYear, whichVFP.c_str()));
-    TFile *egfile_jet  = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_egamma_jetbkg_%d%s.root",  RunYear, whichVFP.c_str()));
-    TFile *egfile_qcd  = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_egamma_qcd_%d%s.root",     RunYear, whichVFP.c_str()));
-    TFile *egfile_VG   = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_egamma_VGBkg_%d%s.root",   RunYear, whichVFP.c_str()));
-    TFile *egfile_rare = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_egamma_rareBkg_%d%s.root", RunYear, whichVFP.c_str()));
+    TFile *mgfile_ele  = TFile::Open(Form("%s/signalTree_mg_eleBkg_%d%s.root", anaOutDir().c_str(),    RunYear, whichVFP.c_str()));
+    TFile *mgfile_jet  = TFile::Open(Form("%s/signalTree_mg_jetbkg_%d%s.root", anaOutDir().c_str(),    RunYear, whichVFP.c_str()));
+    TFile *mgfile_qcd  = TFile::Open(Form("%s/signalTree_mg_qcd_%d%s.root", anaOutDir().c_str(),       RunYear, whichVFP.c_str()));
+    TFile *mgfile_VG   = TFile::Open(Form("%s/signalTree_mg_VGBkg_%d%s.root", anaOutDir().c_str(),     RunYear, whichVFP.c_str()));
+    TFile *mgfile_rare = TFile::Open(Form("%s/signalTree_mg_rareBkg_%d%s.root", anaOutDir().c_str(),   RunYear, whichVFP.c_str()));
+    TFile *egfile_ele  = TFile::Open(Form("%s/signalTree_egamma_eleBkg_%d%s.root", anaOutDir().c_str(),  RunYear, whichVFP.c_str()));
+    TFile *egfile_jet  = TFile::Open(Form("%s/signalTree_egamma_jetbkg_%d%s.root", anaOutDir().c_str(),  RunYear, whichVFP.c_str()));
+    TFile *egfile_qcd  = TFile::Open(Form("%s/signalTree_egamma_qcd_%d%s.root", anaOutDir().c_str(),     RunYear, whichVFP.c_str()));
+    TFile *egfile_VG   = TFile::Open(Form("%s/signalTree_egamma_VGBkg_%d%s.root", anaOutDir().c_str(),   RunYear, whichVFP.c_str()));
+    TFile *egfile_rare = TFile::Open(Form("%s/signalTree_egamma_rareBkg_%d%s.root", anaOutDir().c_str(), RunYear, whichVFP.c_str()));
 
     // ----- Data (observed) signal-region event count files -----
-    TFile *mgfile_sig  = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_mg_signal_%d%s.root",      RunYear, whichVFP.c_str()));
-    TFile *egfile_sig  = TFile::Open(Form("/uscms_data/d3/tmishra/Output/signalTree_egamma_signal_%d%s.root",  RunYear, whichVFP.c_str()));
+    TFile *mgfile_sig  = TFile::Open(Form("%s/signalTree_mg_signal_%d%s.root", anaOutDir().c_str(),      RunYear, whichVFP.c_str()));
+    TFile *egfile_sig  = TFile::Open(Form("%s/signalTree_egamma_signal_%d%s.root", anaOutDir().c_str(),  RunYear, whichVFP.c_str()));
 
     // =========================================================================
     // Read data (observed) event count histograms and fill combined histogram
@@ -211,10 +211,10 @@ void plot_eventct(int NBIN)
     //   T5Wg  : gluino pair -> wino + photon, benchmark (m_gl=1700, m_LSP=1000 GeV)
     //   TChiWg: chargino-neutralino -> W + photon, benchmark (m=800 GeV)
     // =========================================================================
-    TFile *file_t5   = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/signalTree_T5WG_%d%s.root",    RunYear, whichVFP.c_str()));
+    TFile *file_t5   = TFile::Open(Form("%s/signalTree_T5WG_%d%s.root", anaSignalTreeDir().c_str(),    RunYear, whichVFP.c_str()));
     TH1D  *p_t5wg_signal_raw   = (TH1D*)file_t5->Get("p_t5wg_1700_1000_nom");
 
-    TFile *file_tchi = TFile::Open(Form("/uscms/home/tmishra/nobackup/signal_trees/signalTree_TChiWG_%d%s.root",  RunYear, whichVFP.c_str()));
+    TFile *file_tchi = TFile::Open(Form("%s/signalTree_TChiWG_%d%s.root", anaSignalTreeDir().c_str(),  RunYear, whichVFP.c_str()));
     TH1D  *p_tchiwg_signal_raw = (TH1D*)file_tchi->Get("p_tchiwg_800_nom");
 
     // BUG FIX: signal histograms from file are binned as (NBIN*2, 0, NBIN*2)
@@ -774,7 +774,7 @@ void plot_eventct(int NBIN)
     // kappa per channel and HT range, applied to V+gamma in bins 10-18 of each channel (HT order <100, 100-400, >400).
     std::map<std::string, double> ncKappa;
     {
-        std::ifstream fnc("/uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src/SUSYAnalysis/test/myResult/VGamma_nonclosure.txt");
+        std::ifstream fnc((anaBaseDir() + "/test/myResult/VGamma_nonclosure.txt").c_str());
         std::string line;
         while (std::getline(fnc, line)) {
             if (line.empty() || line[0] == '#') continue;
@@ -1094,7 +1094,7 @@ void plot_eventct(int NBIN)
     // Output: /uscms_data/d3/tmishra/Output/SignalSystematic_<year><VFP>.root
     // =========================================================================
     TFile *outputfile = TFile::Open(
-        Form("/uscms_data/d3/tmishra/Output/SignalSystematic_%d%s.root", RunYear, whichVFP.c_str()),
+        Form("%s/SignalSystematic_%d%s.root", anaOutDir().c_str(), RunYear, whichVFP.c_str()),
         "RECREATE");
     outputfile->cd();
     // -- e->gamma fake --
@@ -1389,8 +1389,8 @@ void plot_eventct(int NBIN)
     // Save canvas
     // =========================================================================
     can->Update();
-    can->SaveAs(Form("/uscms_data/d3/tmishra/Output/signalCount_%d%s.png", RunYear, whichVFP.c_str()));
-    can->SaveAs(Form("/uscms_data/d3/tmishra/Output/signalCount_%d%s.pdf", RunYear, whichVFP.c_str()));
+    can->SaveAs(Form("%s/signalCount_%d%s.png", anaOutDir().c_str(), RunYear, whichVFP.c_str()));
+    can->SaveAs(Form("%s/signalCount_%d%s.pdf", anaOutDir().c_str(), RunYear, whichVFP.c_str()));
 
     // =========================================================================
     // Validation test: cross-check gamma_quantile against TH1::kPoisson errors

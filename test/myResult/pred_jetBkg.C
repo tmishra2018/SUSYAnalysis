@@ -61,8 +61,8 @@ void pred_jetBkg(){
 	
 	std::stringstream JetFakeRateFile;
   	JetFakeRateFile.str();
-	if(channelType==1)JetFakeRateFile << "/eos/uscms/store/user/tmishra/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-DoubleEG-EB.txt";
-	if(channelType==2)JetFakeRateFile << "/eos/uscms/store/user/tmishra/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-MuonEG-EB.txt";
+	if(channelType==1)JetFakeRateFile << anaEosDir() << "/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-DoubleEG-EB.txt";
+	if(channelType==2)JetFakeRateFile << anaEosDir() << "/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-MuonEG-EB.txt";
 	std::ifstream jetfakefile(JetFakeRateFile.str().c_str());
 	std::string paratype;
 	float paravalue;	
@@ -90,8 +90,8 @@ void pred_jetBkg(){
 
 	std::stringstream AltJetFakeRateFile;
   	AltJetFakeRateFile.str();
-	if(channelType==1)AltJetFakeRateFile << "/eos/uscms/store/user/tmishra/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-DoubleEG-EB.txt";
-	if(channelType==2)AltJetFakeRateFile << "/eos/uscms/store/user/tmishra/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-MuonEG-EB.txt";
+	if(channelType==1)AltJetFakeRateFile << anaEosDir() << "/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-DoubleEG-EB.txt";
+	if(channelType==2)AltJetFakeRateFile << anaEosDir() << "/jetfakepho/txt"<<RunYear<<whichVFP<<"/JetFakeRate-transferfactor-MuonEG-EB.txt";
 	std::ifstream Altjetfakefile(AltJetFakeRateFile.str().c_str());
 	for(int i(0); i < 6; i++){
 		Altjetfakefile >> paratype >> paravalue;
@@ -219,9 +219,9 @@ void pred_jetBkg(){
 		/************ jet tree **************************/ 
 		TChain *jettree = new TChain("jetTree");
 		if(channelType==1)
-		jettree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root",RunYear,whichVFP.c_str()));
+		jettree->Add(Form("%s/eg_mg_treesData/resTree_egsignal_DoubleEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
                 if(channelType==2)
-		jettree->Add(Form("/eos/uscms/store/user/tmishra/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root",RunYear,whichVFP.c_str()));
+		jettree->Add(Form("%s/eg_mg_treesData/resTree_mgsignal_MuonEG_%d%s.root", anaEosDir().c_str(),RunYear,whichVFP.c_str()));
 
   		int   run(0);
   		Long64_t  event(0);
@@ -458,7 +458,7 @@ if(w_jet < 0) {
 	}
 		
 	std::ostringstream outputname;
-	outputname << "/uscms_data/d3/tmishra/Output/";
+	outputname << anaOutDir() << "/";
 	switch(anatype){
 		case 0: outputname << "controlTree_";break;
 		case 1: outputname << "bkgTree_";break;	

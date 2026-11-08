@@ -118,8 +118,8 @@ echo 'HTbin1' $HTbin1 >> binConfig.txt
 echo 'HTbin2' $HTbin2 >> binConfig.txt
 echo 'PHOETbin' $PHOETbin >> binConfig.txt
 
-OUTDIR="/uscms_data/d3/tmishra/Output"
-SIGDIR="/uscms/home/tmishra/nobackup/signal_trees"
+OUTDIR="${ANA_OUT:-/uscms_data/d3/tmishra/Output}"
+SIGDIR="${ANA_SIGTREES:-/uscms/home/tmishra/nobackup/signal_trees}"
 
 BKG_LIST=("eleBkg" "jetbkg" "qcd" "VGBkg" "rareBkg")
 YEARS=("2016preVFP" "2016postVFP" "2017" "2018")
