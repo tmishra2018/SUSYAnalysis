@@ -3,29 +3,30 @@
 #include<fstream>
 #include<sstream>
 #include<algorithm>
+#include "analysis_paths.h"
 
-#include	"/eos/uscms/store/user/tmishra/elefakepho/DATAResult2016preVFP/result_eta_dependence_Data.txt"
-#include	"/eos/uscms/store/user/tmishra/elefakepho/DATAResult2016postVFP/result_eta_dependence_Data.txt"
-#include	"/eos/uscms/store/user/tmishra/elefakepho/DATAResult2017/result_eta_dependence_Data.txt"
-#include	"/eos/uscms/store/user/tmishra/elefakepho/DATAResult2018/result_eta_dependence_Data.txt"
+#include	"../test/eleFakePho/results/DATAResult2016preVFP/result_eta_dependence_Data.txt"
+#include	"../test/eleFakePho/results/DATAResult2016postVFP/result_eta_dependence_Data.txt"
+#include	"../test/eleFakePho/results/DATAResult2017/result_eta_dependence_Data.txt"
+#include	"../test/eleFakePho/results/DATAResult2018/result_eta_dependence_Data.txt"
 
-#include	"/eos/uscms/store/user/tmishra/elefakepho/DATAResult2016preVFP/result_eta_dependence_Data_EE.txt"
-#include	"/eos/uscms/store/user/tmishra/elefakepho/DATAResult2016postVFP/result_eta_dependence_Data_EE.txt"
-#include	"/eos/uscms/store/user/tmishra/elefakepho/DATAResult2017/result_eta_dependence_Data_EE.txt"
-#include	"/eos/uscms/store/user/tmishra/elefakepho/DATAResult2018/result_eta_dependence_Data_EE.txt"
+#include	"../test/eleFakePho/results/DATAResult2016preVFP/result_eta_dependence_Data_EE.txt"
+#include	"../test/eleFakePho/results/DATAResult2016postVFP/result_eta_dependence_Data_EE.txt"
+#include	"../test/eleFakePho/results/DATAResult2017/result_eta_dependence_Data_EE.txt"
+#include	"../test/eleFakePho/results/DATAResult2018/result_eta_dependence_Data_EE.txt"
 
-#include        "/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult2016preVFP/result_eta_dependence_DY.txt"
-#include        "/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult2016postVFP/result_eta_dependence_DY.txt"
-#include        "/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult2017/result_eta_dependence_DY.txt"
-#include        "/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult2018/result_eta_dependence_DY.txt"
+#include        "../test/eleFakePho/results/DrellYanResult2016preVFP/result_eta_dependence_DY.txt"
+#include        "../test/eleFakePho/results/DrellYanResult2016postVFP/result_eta_dependence_DY.txt"
+#include        "../test/eleFakePho/results/DrellYanResult2017/result_eta_dependence_DY.txt"
+#include        "../test/eleFakePho/results/DrellYanResult2018/result_eta_dependence_DY.txt"
 
-#include        "/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult2016preVFP/result_eta_dependence_DY_EE.txt"
-#include        "/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult2016postVFP/result_eta_dependence_DY_EE.txt"
-#include        "/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult2017/result_eta_dependence_DY_EE.txt"
-#include        "/eos/uscms/store/user/tmishra/elefakepho/DrellYanResult2018/result_eta_dependence_DY_EE.txt"
+#include        "../test/eleFakePho/results/DrellYanResult2016preVFP/result_eta_dependence_DY_EE.txt"
+#include        "../test/eleFakePho/results/DrellYanResult2016postVFP/result_eta_dependence_DY_EE.txt"
+#include        "../test/eleFakePho/results/DrellYanResult2017/result_eta_dependence_DY_EE.txt"
+#include        "../test/eleFakePho/results/DrellYanResult2018/result_eta_dependence_DY_EE.txt"
 
 
-std::ifstream configfile("/uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src/SUSYAnalysis/test/myResult/SigConfig.txt");
+std::ifstream configfile((anaBaseDir() + "/test/myResult/SigConfig.txt").c_str());
 std::string conftype;
 double confvalue;
 

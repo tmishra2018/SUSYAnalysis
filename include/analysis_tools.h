@@ -772,6 +772,7 @@ int nSigHTBins= sizeof(sigHTBins)/sizeof(sigHTBins[0]) -1;
 // Usage: loadGolden(RunYear) once before the event loop, then
 //        if(!isMC && !passGolden(raw.run, raw.lumis)) continue;
 #include <map>
+#include "analysis_paths.h"
 #include <vector>
 #include <utility>
 #include <fstream>
@@ -782,7 +783,7 @@ inline std::map<int, std::vector<std::pair<int,int> > >& goldenMask(){
   return mask;
 }
 inline bool loadGolden(int year){
-  const char* path = Form("/uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src/SUSYAnalysis/test/golden/golden_%d.json", year);
+  const std::string path = anaBaseDir() + Form("/test/golden/golden_%d.json", year);
   std::ifstream in(path);
   if(!in.is_open()){ std::cerr << "Error: cannot open golden JSON " << path << std::endl; return false; }
   std::stringstream ss; ss << in.rdbuf(); const std::string s = ss.str();

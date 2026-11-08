@@ -13,6 +13,7 @@
 #include<iostream>
 #include<fstream>
 #include <filesystem>
+#include "analysis_paths.h"
 namespace fs = std::filesystem;
 
 class esfScaleFactor{
@@ -65,9 +66,9 @@ class esfScaleFactor{
 			electronIDFile = TFile::Open((anaBase + "/SFs/2016preVFP/egammaEffi.txt_Ele_Medium_EGM2D_UL16_preVFP.root").c_str());
 			photonIDFile   = TFile::Open((anaBase + "/SFs/2016preVFP/egammaEffi.txt_EGM2D_Pho_Loose_UL16_preVFP.root").c_str());
 			muonIDFile     = TFile::Open((anaBase + "/SFs/2016preVFP/Efficiencies_muon_generalTracks_Z_Run2016_UL_HIPM_ID.root").c_str());
-			photonTRGFile  = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/diphoton_pholeg_2016preVFP.root");
-			electronTRGFile = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/diphoton_eleg_2016preVFP.root");
-			muonTRGFile = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/muonphoton_trigger_2016preVFP.root");
+			photonTRGFile  = TFile::Open((anaEosDir() + "/Trigger/files/diphoton_pholeg_2016preVFP.root").c_str());
+			electronTRGFile = TFile::Open((anaEosDir() + "/Trigger/files/diphoton_eleg_2016preVFP.root").c_str());
+			muonTRGFile = TFile::Open((anaEosDir() + "/Trigger/files/muonphoton_trigger_2016preVFP.root").c_str());
 		}
 		else if(RunYear==2016 and preVFP==0){
 			// pt range 500 GeV and eta range 2.5
@@ -76,26 +77,26 @@ class esfScaleFactor{
 			photonIDFile   = TFile::Open((anaBase + "/SFs/2016/egammaEffi.txt_EGM2D_Pho_Loose_UL16_postVFP.root").c_str());
 			// pt range 120 GeV and eta range 2.4
 			muonIDFile     = TFile::Open((anaBase + "/SFs/2016/Efficiencies_muon_generalTracks_Z_Run2016_UL_ID.root").c_str());
-			photonTRGFile  = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/diphoton_pholeg_2016postVFP.root");
-			electronTRGFile = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/diphoton_eleg_2016postVFP.root");
-			muonTRGFile = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/muonphoton_trigger_2016postVFP.root");
+			photonTRGFile  = TFile::Open((anaEosDir() + "/Trigger/files/diphoton_pholeg_2016postVFP.root").c_str());
+			electronTRGFile = TFile::Open((anaEosDir() + "/Trigger/files/diphoton_eleg_2016postVFP.root").c_str());
+			muonTRGFile = TFile::Open((anaEosDir() + "/Trigger/files/muonphoton_trigger_2016postVFP.root").c_str());
 		}
 			
 		else if(RunYear==2017){
 			electronIDFile = TFile::Open((anaBase + "/SFs/2017/egammaEffi.txt_Ele_Medium_EGM2D_UL17.root").c_str());
 			photonIDFile   = TFile::Open((anaBase + "/SFs/2017/egammaEffi.txt_EGM2D_PHO_Loose_UL17.root").c_str());
 			muonIDFile     = TFile::Open((anaBase + "/SFs/2017/Efficiencies_muon_generalTracks_Z_Run2017_UL_ID.root").c_str());
-			photonTRGFile  = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/diphoton_pholeg_2017.root");
-			electronTRGFile = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/diphoton_eleg_2017.root");
-			muonTRGFile = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/muonphoton_trigger_2017.root");
+			photonTRGFile  = TFile::Open((anaEosDir() + "/Trigger/files/diphoton_pholeg_2017.root").c_str());
+			electronTRGFile = TFile::Open((anaEosDir() + "/Trigger/files/diphoton_eleg_2017.root").c_str());
+			muonTRGFile = TFile::Open((anaEosDir() + "/Trigger/files/muonphoton_trigger_2017.root").c_str());
 		}
 		else if(RunYear==2018){
 			electronIDFile = TFile::Open((anaBase + "/SFs/2018/egammaEffi.txt_Ele_Medium_EGM2D_UL18.root").c_str());
 			photonIDFile   = TFile::Open((anaBase + "/SFs/2018/egammaEffi.txt_EGM2D_Pho_Loose_UL18.root").c_str());
 			muonIDFile     = TFile::Open((anaBase + "/SFs/2018/Efficiencies_muon_generalTracks_Z_Run2018_UL_ID.root").c_str());
-			photonTRGFile  = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/diphoton_pholeg_2018.root");
-			electronTRGFile = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/diphoton_eleg_2018.root");
-			muonTRGFile = TFile::Open("/eos/uscms/store/user/tmishra/Trigger/files/muonphoton_trigger_2018.root");
+			photonTRGFile  = TFile::Open((anaEosDir() + "/Trigger/files/diphoton_pholeg_2018.root").c_str());
+			electronTRGFile = TFile::Open((anaEosDir() + "/Trigger/files/diphoton_eleg_2018.root").c_str());
+			muonTRGFile = TFile::Open((anaEosDir() + "/Trigger/files/muonphoton_trigger_2018.root").c_str());
 		}
 	
 		// UL electron R9 and miniIso SFs (egamma-tnp, test/ScaleFactor/tnp)
@@ -106,11 +107,11 @@ class esfScaleFactor{
 		// UL photon R9 > 0.5 SF (Z->ee probes reconstructed as photons, tnp/run_phoR9.sh)
 		TFile *phoR9File          = TFile::Open((tnpDir + "SF_phoR9_" + sfTag + "_hybrid.root").c_str());
 		
-		TFile *fastelectronIDFile = TFile::Open("/uscms/home/mengleis/work/SUSY2016/SUSYAnalysis/sf/sf_el_mediumCB.root");
-		TFile *fastelectronIsoFile= TFile::Open("/uscms/home/mengleis/work/SUSY2016/SUSYAnalysis/sf/sf_el_mini01.root");
-		TFile *fastmuonIDFile     = TFile::Open("/uscms/home/mengleis/work/SUSY2016/SUSYAnalysis/sf/sf_mu_mediumID.root");
-		TFile *fastmuonIsoFile    = TFile::Open("/uscms/home/mengleis/work/SUSY2016/SUSYAnalysis/sf/sf_mu_mediumID_mini02.root");
-		TFile *fastmuonIPFile     = TFile::Open("/uscms/home/mengleis/work/SUSY2016/SUSYAnalysis/sf/sf_mu_mediumID_tightIP2D.root");
+		TFile *fastelectronIDFile = TFile::Open((anaBase + "/sf/sf_el_mediumCB.root").c_str());
+		TFile *fastelectronIsoFile= TFile::Open((anaBase + "/sf/sf_el_mini01.root").c_str());
+		TFile *fastmuonIDFile     = TFile::Open((anaBase + "/sf/sf_mu_mediumID.root").c_str());
+		TFile *fastmuonIsoFile    = TFile::Open((anaBase + "/sf/sf_mu_mediumID_mini02.root").c_str());
+		TFile *fastmuonIPFile     = TFile::Open((anaBase + "/sf/sf_mu_mediumID_tightIP2D.root").c_str());
 
 		if(electronIDFile->IsZombie() || fastelectronIDFile->IsZombie() || fastelectronIsoFile->IsZombie()){
 			std::cout << "no electron ESF file" << std::endl;

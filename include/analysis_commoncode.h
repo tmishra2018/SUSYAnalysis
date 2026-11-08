@@ -26,6 +26,7 @@
 #include "TGraphErrors.h"
 #include "TVector2.h"
 
+#include "../include/analysis_paths.h"
 #include "../include/analysis_rawData.h"
 #include "../include/analysis_photon.h"
 #include "../include/analysis_muon.h"
@@ -102,20 +103,7 @@ double factorerror_egVGamma_2018(0.141647);
 
 
 
-// SUSYAnalysis area that contains the working directory: walk up until <dir>/include/analysis_commoncode.h exists.
-// Works from any folder inside the area (test/..., limits/...), so a copied or moved area reads its own config files.
-std::string anaBaseDir(){
-	std::string dir = gSystem->WorkingDirectory();
-	while(!dir.empty()){
-		std::ifstream probe((dir + "/include/analysis_commoncode.h").c_str());
-		if(probe.good()) return dir;
-		size_t pos = dir.find_last_of('/');
-		if(pos == std::string::npos) break;
-		dir = dir.substr(0, pos);
-	}
-	std::cerr << "analysis_commoncode.h: no SUSYAnalysis area above " << gSystem->WorkingDirectory() << std::endl;
-	return "";
-}
+// anaBaseDir() (SUSYAnalysis area of the working directory) is in analysis_paths.h
 
 bool SetRunConfig(){
 	
