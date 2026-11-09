@@ -58,7 +58,7 @@ done <<< "${FILES}"
 
 # 2. tarballs
 for name in eos_CombinedLimit eos_elefakepho eos_ISRweighting eos_Impacts eos_AN-21-007 eos_SUS17012_limits \
-            work_Output work_Background work_ISRnlo work_jetfakepho work_tnp_work work_vg_condor; do
+            work_Output work_Background work_ISRnlo work_jetfakepho work_tnp_work work_vg_condor work_tnp_tools; do
 	want ${name} || continue
 	case ${name} in eos_*) parent=${ANA_EOS} ;; work_*) parent=${ANA_WORK} ;; esac
 	if [ -f "${parent}/.copied_${name}" ]; then echo "${name}: already copied"; continue; fi

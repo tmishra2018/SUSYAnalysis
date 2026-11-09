@@ -20,7 +20,7 @@ SRC=/uscms/homes/t/tmishra/work/CMSSW_14_1_0_pre4/src
 HOST=root://cmseos.fnal.gov
 STAGE=/store/user/tmishra/lxplus_staging
 TMP=${W}/lxplus_staging_tmp; mkdir -p ${TMP}
-WORK_TARS="Output Background ISRnlo jetfakepho tnp_work vg_condor"
+WORK_TARS="Output Background ISRnlo jetfakepho tnp_work vg_condor tnp_tools"
 EOS_TARS="CombinedLimit elefakepho ISRweighting Impacts AN-21-007 SUS17012_limits"
 DRY=${DRY:-0}; REDO=${REDO:-0}
 nfail=0
